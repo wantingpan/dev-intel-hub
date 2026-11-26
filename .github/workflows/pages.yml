@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -30,7 +30,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          ref: main
+          fetch-depth: 0
+      - name: Sync data branch into main if updated
+        run: |
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch origin data
+            if ! git merge-base --is-ancestor origin/data HEAD; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git merge --no-edit -m "Sync data branch into main" origin/data
+              node scripts/validate-data.mjs
+              git push origin main
+            fi
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22

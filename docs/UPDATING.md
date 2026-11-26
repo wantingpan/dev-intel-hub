@@ -17,13 +17,19 @@
 
 門檻天數設定在 `src/data/meta.json` 的 `staleAfterDays`（一般內容）與 `developingStaleAfterDays`（發展中事件）。
 
-### 隨需更新（省 Token 模式）
+### 排程與隨需更新規則（每次排程必同步更新「技術事件 × 市場」）
 
-本專案已停用所有背景排程與自動部署，改為本機隨需更新：
+每次執行排程更新（如本機 Claude 排程）或手動請 AI 更新時，除了更新 `news.json` 與 `cves.json`，**必須同步實質更新 `src/data/events.json`（技術事件 × 市場）**：
 
-- **日常 0 Token 更新**：雙擊 `start-hub.cmd` 或執行 `npm start`（或 `npm run fetch`），一鍵本機抓取 `kev.json`、`ghsa.json`、`eol.json`、`feeds.json` 並驗證格式，完全不消耗 AI Token。
-- **需要整理重點新聞／事件時**：先跑完 `npm run fetch` 讓 `feeds.json` 保持最新，再手動請 AI 從 `feeds.json` 挑選 2～3 則重要條目查證並寫入 `news.json` / `events.json`，可大幅減少 AI 搜尋與消耗的 Token。
-- 想調整技術動態的來源或關注主題關鍵字，直接修改 `src/data/feed-sources.json` 即可。
+1. **檢查是否需新增近期重大事件**：若 `events.json` 最新一筆事件距今已超過 3 天，且近期有重大技術斷線、金融／支付系統異常、重大資安漏洞或關鍵科技巨頭變動，應新增一張事件卡片。
+2. **實質更新「處理中（`ongoing`）」「觀察中（`monitoring`）」事件（不可只改 `verifiedOn` 日期）**：
+   - 查證並補上最新進展至 `updates` 時間軸（如官方調查報告、董事會決議、檢警鑑識或修補進度）。
+   - **同步更新後續股價與市場實際反應（`market.us` / `market.tw`）**：若事件相關標的（如 NVDA、MSFT、金融股等）在事發後數日仍有顯著收盤波動，須將最新收盤價與漲跌幅補入 `market` 與 `updates`。
+3. **必填「職涯與系統架構啟示（`career`）」三欄**（由 `npm run check:data` 自動強制驗證）：
+   - `architecture`（**系統防禦設計**）：如果這件事發生在我們系統，架構哪裡會破？可帶回團隊、放進系統設計或 Code Review 的具體防禦原則。
+   - `growth`（**職涯與技術影響力**）：在資深工程師／Tech Lead 面試、架構審查或向主管提案時，如何展現超越一般看新聞的技術與商業判斷力。
+   - `signal`（**產業與市場風向**）：從事件與市場反應看出企業預算、工具選型與人才需求正往哪個技術領域移動（僅供資訊參考，不構成投資建議）。
+4. **提交流程**：通過 `npm run check:data` 與 `npm run build` 後，直接提交並推送至 **`main` 分支**（**請勿加上 `[skip ci]`**，讓 GitHub Actions `Publish site` 自動建置並發佈到 GitHub Pages）。
 
 ---
 
@@ -142,6 +148,25 @@
 至少要有兩方說法。
 
 **每次查證事件後**，都要把該事件的 `verifiedOn` 改成當天日期，即使內容沒有變化。這代表「我們確認過了，狀態仍是如此」。
+
+**必填「職涯與系統架構啟示（`career`）」**（放在 `brief` 下方，幫助軟體人將事件轉化為職涯與架構資產）：
+
+```json
+"career": {
+  "architecture": {
+    "zh-TW": "我們系統怎麼防：可帶回團隊或用於系統設計的具體防禦與高可用架構原則。",
+    "en": "How to defend our systems: concrete architectural and resilience principles to apply."
+  },
+  "growth": {
+    "zh-TW": "職涯與技術影響力：在面試、架構審查或跨部門提案時，如何展現資深工程師的判斷力。",
+    "en": "Career & leadership leverage: how to frame this in design reviews, proposals or interviews."
+  },
+  "signal": {
+    "zh-TW": "產業與市場風向：企業預算、工具選型與人才需求正往哪裡移動（僅供參考，不構成投資建議）。",
+    "en": "Industry & budget signal: where enterprise budgets, tooling and hiring demand are shifting."
+  }
+}
+```
 
 ### 新增名詞（`glossary.json`）
 

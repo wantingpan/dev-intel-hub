@@ -24,6 +24,7 @@ export interface ImpactEvent {
   updates: Update[];
   nextWatch: T;
   brief: { what: T; impact: T; action: T };
+  career?: { architecture: T; growth: T; signal: T };
   terms: string[];
   postmortem: Src | null;
   sources: Src[];

@@ -257,6 +257,20 @@
         "en": "Engineers should harden middle-office APIs and add velocity controls for overnight transfers; users should lower non-designated transfer limits and avoid sideloaded apps."
       }
     },
+    "career": {
+      "architecture": {
+        "zh-TW": "兩條可直接套用至團隊的架構守則：(1) 中台與內部微服務不可預設信任前台，須獨立實作零信任權杖校驗與帳號列舉速率限制（防範永豐案式的批次試誤）；(2) 當端點裝置可能中毒時，簡訊 OTP 不再構成獨立第二因子，核心帳務層須加入「異常時段與連續頻率（Velocity）行為風控」與 FIDO／Passkey 無釣魚驗證。",
+        "en": "Two architectural rules to bring to your team: (1) middle-office services must never implicitly trust the front end—enforce zero-trust token validation and enumeration rate-limiting at the middle layer; (2) when user endpoints may be compromised, SMS OTP is no longer an independent second factor—layer behavioral velocity checks (e.g., throttling rapid overnight transfers) and phishing-resistant FIDO/Passkey step-up."
+      },
+      "growth": {
+        "zh-TW": "在系統設計面試、架構審查或向主管提案時，能清楚區分「身分認證通過（Authentication）」與「交易意圖合法（Transaction Authorization & Risk Scoring）」是資深工程師的關鍵分水嶺；可主動檢視自家系統的中台 API 是否存在未限流的批量查詢或交易端點。",
+        "en": "In system-design interviews, architecture reviews or leadership proposals, distinguishing \"authentication passed\" from \"transaction intent verified via risk scoring\" is a hallmark of senior engineering judgment; proactively audit your own middle-office APIs for unthrottled enumeration or transaction endpoints."
+      },
+      "signal": {
+        "zh-TW": "金管會通令全面清查金融業「中台」與委外供應鏈後，台灣金融與支付產業在「中台 API 安全治理、FIDO 無密碼驗證、即時交易防詐風控引擎」的系統改版預算與資安架構人才需求將顯著升溫。",
+        "en": "Following the FSC's industry-wide middle-office and supply-chain mandate, Taiwan's banking and fintech budget and hiring demand will accelerate around middle-office API security governance, FIDO passwordless auth and real-time behavioral fraud engines."
+      }
+    },
     "terms": [
       "mfa",
       "supply-chain",
@@ -754,6 +768,20 @@
         "en": "Watch for the permanent CEO appointment and export-control updates; no stack changes needed."
       }
     },
+    "career": {
+      "architecture": {
+        "zh-TW": "AI 算力與推理架構設計上，即便單一供應商（Nvidia CUDA / Vera Rubin）市占與效能仍居絕對領先，企業級 AI 系統仍應透過標準化推論抽象層（如 vLLM、ONNX Runtime、OpenAI 相容閘道）隔離底層硬體相依，降低供應鏈地緣政治、出口管制或配貨波動的單點風險。",
+        "en": "Even with Nvidia's continued dominance in CUDA and Vera Rubin, enterprise AI systems should decouple application logic from hardware via standardized inference abstraction layers (such as vLLM, ONNX Runtime or OpenAI-compatible gateways) to hedge against export controls and allocation bottlenecks."
+      },
+      "growth": {
+        "zh-TW": "培養「看懂財報基本面與市場預期落差」的商業敏銳度：單季營收破千億美元仍連跌三日，反映資本市場定價的是「未來治理不確定性與估值預期差」。工程師在評估雇主、股權薪酬（RSU）或客戶產業景氣時，應同時看技術護城河與公司治理／法規風險。",
+        "en": "Build business literacy around fundamentals versus market expectations: a $115.8B revenue beat followed by a three-day stock drop shows markets price future governance uncertainty and expectation gaps. When evaluating employers, RSUs or customer budgets, weigh both technical moats and governance/regulatory exposure."
+      },
+      "signal": {
+        "zh-TW": "資料中心單季營收突破千億美元且上修下年度成長至 75%，證實各大企業的 AI 基建資本支出（CapEx）並未放緩；熟悉「推論效能最佳化（Inference Engineering）、GPU 叢集調度與成本控管（FinOps）」的軟體工程師在未來 1～2 年仍處於需求紅利期。",
+        "en": "Data Center revenue topping $107.6B and raised 75% growth guidance confirm enterprise AI CapEx is not slowing; engineers skilled in inference optimization, GPU cluster scheduling and AI FinOps remain in a strong multi-year demand window."
+      }
+    },
     "terms": []
   },
   {
@@ -923,6 +951,20 @@
       "action": {
         "zh-TW": "確認 11 月的 Office 更新已安裝。",
         "en": "Make sure November's Office update is installed."
+      }
+    },
+    "career": {
+      "architecture": {
+        "zh-TW": "任何會解析外部檔案或富文本（郵件、文件預覽、圖片轉檔）的元件，都必須遵循「預設拒絕外連（Egress Filtering）」與最小權限原則；企業內網與雲端工作負載應全面停用老舊的 NTLM 驗證，改用 Kerberos 或現代權杖（OIDC / OAuth 2.0）。",
+        "en": "Any component parsing external files or rich media (email, document previews, image pipelines) must enforce strict outbound egress filtering and least privilege; legacy NTLM authentication should be disabled in favor of Kerberos or modern OIDC/OAuth tokens."
+      },
+      "growth": {
+        "zh-TW": "別被「CVSS 分數高低」誤導優先順序：此漏洞 CVSS 僅 6.5（中度），卻因免互動外洩憑證雜湊而遭實際利用。在團隊資安排程中，應推行以「是否已遭實際利用（CISA KEV）＋本機暴露面」為核心的風險修補排序，展現實務資安判斷力。",
+        "en": "Don't let raw CVSS scores dictate patching priority: this flaw scored only 6.5 (Medium) yet was actively exploited to steal credential hashes. Advocating risk-based prioritization driven by active exploitation (CISA KEV) and actual exposure demonstrates mature security leadership."
+      },
+      "signal": {
+        "zh-TW": "CISA 與各國監管機構持續縮短已遭利用漏洞的強制修補期限（本次僅給予聯邦機構 14 天），企業對「自動化端點修補驗證、憑證中繼防禦與身分威脅偵測（ITDR）」的合規要求正快速收緊。",
+        "en": "With CISA enforcing tight 14-day remediation windows for exploited flaws, enterprise compliance spend is shifting toward automated patch verification, relay-attack prevention and Identity Threat Detection and Response (ITDR)."
       }
     },
     "terms": [
@@ -1243,6 +1285,20 @@
       "action": {
         "zh-TW": "查看服務狀態頁，留意假冒「重新登入」的釣魚信。",
         "en": "Check the status page and watch for fake \"sign in again\" phishing."
+      }
+    },
+    "career": {
+      "architecture": {
+        "zh-TW": "三大高可用性（HA）實戰教訓：(1) 服務恢復時必須實作「分批放流（Load Shedding / Token Bucket）」與客戶端指數退避加隨機抖動（Exponential Backoff + Jitter），避免微軟本次遭遇的「流量回流即再度壓垮伺服器」雪崩效應；(2) AI Agent 與自動化工作流串接外部 SaaS 連接器時，必須設計超時熔斷（Circuit Breaker）與非同步佇列降級。",
+        "en": "Three high-availability lessons: (1) service recovery requires load shedding and client-side exponential backoff with jitter to prevent returning traffic from re-crashing servers (thundering herd); (2) AI agents and workflows relying on external SaaS connectors must implement circuit breakers and asynchronous queue fallbacks."
+      },
+      "growth": {
+        "zh-TW": "注意「潛伏數月的變更風險」：微軟事後調查發現根因竟是 4 個月前（7 月）部署的閘道更新在特定高負載下才觸發。在主導事後檢討（Postmortem）或混沌工程（Chaos Engineering）時，能提出「長尾潛伏缺陷的壓測與灰階金絲雀演練」，是晉升 Staff / SRE 主管的亮點能力。",
+        "en": "Watch for latent change bugs: Microsoft traced the outage to a gateway update deployed four months earlier that triggered only under specific load conditions. Proposing load-testing and canary rehearsals for latent defects in postmortems is a standout Staff/SRE leadership skill."
+      },
+      "signal": {
+        "zh-TW": "當 OpenAI 與 Anthropic 的企業連接器也隨 M365 斷線而失效，證明「AI 代理的可靠性取決於底層 SaaS 與內部 API 的韌性」；企業將更重視具備分散式系統韌性（Resilience Engineering）與可觀測性（Observability）經驗的工程師。",
+        "en": "When OpenAI and Anthropic enterprise connectors failed alongside M365, it proved that AI agent reliability is bounded by underlying SaaS and API resilience—driving higher demand for engineers skilled in resilience engineering and observability."
       }
     },
     "terms": [

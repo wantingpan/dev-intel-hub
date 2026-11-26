@@ -63,6 +63,26 @@ const charts = markets
       </ul>
     </AltToggle>
   </div>
+
+  {e.career && (
+    <section class="career-box" aria-labelledby={`${e.id}-career-t`}>
+      <h3 id={`${e.id}-career-t`} class="career-head">{s.hCareer}</h3>
+      <dl class="career-grid">
+        <div><dt>{s.careerArch}</dt><dd>{e.career.architecture[lang]}</dd></div>
+        <div><dt>{s.careerGrowth}</dt><dd>{e.career.growth[lang]}</dd></div>
+        <div><dt>{s.careerSignal}</dt><dd>{e.career.signal[lang]}</dd></div>
+      </dl>
+      <div class="career-alt">
+        <AltToggle lang={lang} id={`${e.id}-career`}>
+          <ul>
+            <li><strong>{so.careerArch}</strong>{otherColon}{e.career.architecture[other]}</li>
+            <li><strong>{so.careerGrowth}</strong>{otherColon}{e.career.growth[other]}</li>
+            <li><strong>{so.careerSignal}</strong>{otherColon}{e.career.signal[other]}</li>
+          </ul>
+        </AltToggle>
+      </div>
+    </section>
+  )}
   {e.terms.length > 0 && <div class="terms"><TermLinks lang={lang} ids={e.terms} /></div>}
 
   {charts.length > 0 && (
@@ -258,6 +278,52 @@ const charts = markets
   .alt-list li + li { margin-top: .35rem; }
   .brief dd { margin: 0; }
 
+  .career-box {
+    margin: 0 0 1.1rem;
+    padding: .95rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    max-width: calc(var(--measure) + 5rem);
+  }
+  .career-head {
+    margin: 0 0 .6rem;
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .career-grid {
+    margin: 0;
+    display: grid;
+    gap: .55rem;
+  }
+  .career-grid div {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: .75rem;
+    padding-top: .5rem;
+    border-top: 1px solid var(--line);
+  }
+  .career-grid div:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .career-grid dt {
+    font-weight: 600;
+    font-size: .88rem;
+    color: var(--ink);
+  }
+  .career-grid dd {
+    margin: 0;
+    font-size: .94rem;
+    line-height: 1.55;
+  }
+  .career-alt {
+    margin-top: .45rem;
+  }
+
   .terms { margin: -.4rem 0 1rem; }
   .charts { margin: 0 0 1rem; }
   .charts .note { margin-top: -.4rem; }
@@ -292,6 +358,6 @@ const charts = markets
   .note { margin: .6rem 0 0; font-size: .88rem; color: var(--muted); }
   .sources { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; list-style: none; padding: 0; }
   @media (max-width: 560px) {
-    .brief div { grid-template-columns: 1fr; gap: 0; }
+    .brief div, .career-grid div { grid-template-columns: 1fr; gap: .15rem; }
   }
 </style>

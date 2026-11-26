@@ -87,6 +87,7 @@ for (const e of load('events.json')) {
   if (!isDate(e.verifiedOn)) errors.push(`${w}: verifiedOn must be YYYY-MM-DD`);
   checkText(`${w}.nextWatch`, e.nextWatch);
   for (const k of ['what', 'impact', 'action']) checkText(`${w}.brief.${k}`, e.brief?.[k]);
+  for (const k of ['architecture', 'growth', 'signal']) checkText(`${w}.career.${k}`, e.career?.[k]);
   if (e.postmortem) checkUrl(`${w}.postmortem`, e.postmortem.url);
   if (!Array.isArray(e.updates) || e.updates.length === 0) errors.push(`${w}: needs at least one update`);
   for (const [i, u] of (e.updates ?? []).entries()) {
