@@ -1,8 +1,8 @@
 {
-  "verifiedOn": "2026-11-23",
+  "verifiedOn": "2026-11-26",
   "coverage": {
     "from": "2026-10-20",
-    "to": "2026-11-23"
+    "to": "2026-11-26"
   },
   "staleAfterDays": 14,
   "developingStaleAfterDays": 7,

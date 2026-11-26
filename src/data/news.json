@@ -988,5 +988,47 @@
       "mfa",
       "supply-chain"
     ]
+  },
+  {
+    "id": "n41",
+    "date": "2026-11-10",
+    "category": "lang",
+    "hot": false,
+    "title": {
+      "zh-TW": ".NET 11 正式發佈：C# 15 聯合型別、Native AOT CLI 與 Runtime Async 預覽",
+      "en": ".NET 11 is released with C# 15 union types, a Native AOT CLI host and Runtime Async preview"
+    },
+    "summary": {
+      "zh-TW": "微軟宣布 .NET 11 正式推出，為標準期限支援（STS）版本，支援期 2 年。重點包括 C# 15 聯合型別與封閉階層、Native AOT 的 CLI 主機、ASP.NET Core 非同步驗證與預設 OpenAPI 3.2，以及 Runtime Async（預覽）。文中同時提醒 .NET 8 與 .NET 9 於 2026-11-10 結束支援，建議改用 .NET 10（LTS）或 .NET 11。",
+      "en": "Microsoft announced .NET 11 as a Standard Term Support release with two years of support. Highlights include C# 15 union types and closed hierarchies, a Native AOT CLI host, ASP.NET Core async validation with OpenAPI 3.2 by default, and a Runtime Async preview. The post also notes .NET 8 and .NET 9 reach end of support on 2026-11-10, so teams should move to .NET 10 (LTS) or .NET 11."
+    },
+    "originalTitle": "Announcing .NET 11",
+    "source": ".NET Blog",
+    "sourceLang": "en",
+    "url": "https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/",
+    "sourceType": "official",
+    "corroboration": [],
+    "terms": []
+  },
+  {
+    "id": "n42",
+    "date": "2026-11-20",
+    "category": "security",
+    "hot": false,
+    "title": {
+      "zh-TW": "nginx 修補 5 個新漏洞（nginx2root）：涵蓋 HTTP/2、HTTP/3、解析器與郵件代理",
+      "en": "nginx patches five new vulnerabilities (nginx2root) across HTTP/2, HTTP/3, the resolver and mail proxy"
+    },
+    "summary": {
+      "zh-TW": "Cloudflare 說明 F5 於 11 月 18 日揭露的 5 個 nginx 漏洞（CVE-2026-123007、123633、121810、123634、113425），含整數溢位與 use-after-free，F5 評為 CVSS 3.1 8.1／CVSS 4.0 9.2。請升級至 nginx 1.30.7 或 1.31.9（nginx Plus 37.0.8.1 或 37.3.0.1）。截至 11 月 19 日未列入 CISA KEV，Cloudflare 也未見在野利用。",
+      "en": "Cloudflare explains five nginx flaws disclosed by F5 on November 18 (CVE-2026-123007, 123633, 121810, 123634, 113425), including an integer overflow and use-after-free bugs, rated CVSS 3.1 8.1 and CVSS 4.0 9.2 by F5. Upgrade to nginx 1.30.7 or 1.31.9 (nginx Plus 37.0.8.1 or 37.3.0.1). As of November 19 none was in CISA KEV and Cloudflare had seen no in-the-wild exploitation."
+    },
+    "originalTitle": "nginx2root: five new nginx vulnerabilities, and how Cloudflare protects origins from the worst of them",
+    "source": "Cloudflare Blog",
+    "sourceLang": "en",
+    "url": "https://blog.cloudflare.com/nginx2root/",
+    "sourceType": "media",
+    "corroboration": [],
+    "terms": []
   }
 ]
