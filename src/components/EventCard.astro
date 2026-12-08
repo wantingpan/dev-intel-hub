@@ -148,13 +148,21 @@ const charts = markets
         <ol class="timeline">
           {e.updates.map((u) => {
             const href = safeUrl(u.source.url);
+            const dateText = u.endDate && u.endDate.slice(0, 7) === u.date.slice(0, 7)
+              ? (lang === 'en'
+                  ? `${formatDate(u.date, lang)}–${Number(u.endDate.split('-')[2])}`
+                  : `${Number(u.date.split('-')[1])} 月 ${Number(u.date.split('-')[2])}–${Number(u.endDate.split('-')[2])} 日`)
+              : (lang === 'en'
+                  ? formatDate(u.date, lang)
+                  : `${Number(u.date.split('-')[1])} 月 ${Number(u.date.split('-')[2])} 日`);
             return (
               <li class:list={{ upcoming: u.upcoming }}>
                 <span class="when num">
-                  {formatDate(u.date, lang)}{u.time && `${lang === 'en' ? ', ' : '，'}${u.time[lang]}`}
+                  <span>{dateText}</span>
+                  {u.time && <span class="when-time">{u.time[lang]}</span>}
                   {u.upcoming && <span class="up" data-upcoming-date={u.date} data-past-label={s.passed}>{s.upcoming}</span>}
                 </span>
-                <span>
+                <span class="tl-body">
                   {u.text[lang]}{' '}
                   {href ? <a class="src" href={href} target="_blank" rel="noopener noreferrer">{u.source.name}</a> : <span class="src">{u.source.name}</span>}
                 </span>
@@ -337,11 +345,28 @@ const charts = markets
   .kind { display: inline-block; font-size: .8rem; font-weight: 600; border: 1px solid currentColor; border-radius: 4px; padding: 0 .4rem; margin-right: .45rem; }
   .reported { color: var(--accent); }
   .pattern { color: var(--muted); }
-  .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
-  .timeline li { position: relative; padding: 0 0 .75rem 1rem; display: grid; gap: .1rem; }
-  .timeline li::before { content: ''; position: absolute; left: -6px; top: .55rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-  .timeline li.upcoming::before { background: var(--surface); border: 2px solid var(--accent); }
-  .when { font-size: .85rem; color: var(--muted); display: flex; gap: .5rem; align-items: center; }
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 7.4rem minmax(0, 1fr);
+    gap: .25rem 1rem;
+    padding: .65rem 0;
+    border-top: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .timeline li:first-child { border-top: 0; padding-top: .2rem; }
+  .when {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--c-lang);
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+    align-items: flex-start;
+  }
+  .when-time { font-size: .78rem; font-weight: 400; color: var(--muted); }
+  .tl-body { line-height: 1.6; }
+  .timeline li.upcoming .when { color: var(--accent); }
   .up { font-size: .8rem; color: var(--accent); border: 1px solid currentColor; border-radius: 4px; padding: 0 .35rem; }
   .up.past { color: var(--muted); }
   .src { font-size: .88rem; }
@@ -358,6 +383,7 @@ const charts = markets
   .note { margin: .6rem 0 0; font-size: .88rem; color: var(--muted); }
   .sources { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; list-style: none; padding: 0; }
   @media (max-width: 560px) {
-    .brief div, .career-grid div { grid-template-columns: 1fr; gap: .15rem; }
+    .brief div, .career-grid div, .timeline li { grid-template-columns: 1fr; gap: .15rem; }
+    .when { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .4rem; }
   }
 </style>

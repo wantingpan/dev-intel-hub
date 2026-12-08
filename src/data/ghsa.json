@@ -5,183 +5,189 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "items": [
     {
-      "ghsa": "GHSA-24pw-rf5p-mgp7",
-      "cve": "CVE-2026-77318",
-      "severity": "high",
-      "cvss": 7.3,
-      "ecosystem": "pip",
-      "packages": [
-        "jupyter-mcp-server"
-      ],
-      "patched": [
-        "1.0.3"
-      ],
-      "summary": "Jupyter MCP Server: Unauthenticated management routes can hijack the Jupyter backend in standalone HTTP mode",
-      "published": "2026-11-20"
-    },
-    {
-      "ghsa": "GHSA-25qc-m4pw-2w8r",
-      "cve": "CVE-2026-122247",
+      "ghsa": "GHSA-2756-j7rr-9464",
+      "cve": "CVE-2026-59972",
       "severity": "high",
       "cvss": null,
       "ecosystem": "npm",
       "packages": [
-        "@budibase/server"
-      ],
-      "patched": [],
-      "summary": "Budibase: Unauthenticated global-admin & database creation via tenant-confusion bypass of the one-time init guard (`POST /api/global/users/init`)",
-      "published": "2026-11-20"
-    },
-    {
-      "ghsa": "GHSA-2hjf-7455-w946",
-      "cve": "CVE-2026-104199",
-      "severity": "high",
-      "cvss": 8.7,
-      "ecosystem": "pip",
-      "packages": [
-        "amqtt"
+        "unzipper"
       ],
       "patched": [
-        "0.11.4"
+        "0.12.4"
       ],
-      "summary": "aMQTT: Inefficient Regular Expression Complexity and Uncontrolled Resource Consumption and Improper Input Validation",
-      "published": "2026-11-20"
+      "summary": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass",
+      "published": "2026-12-07"
     },
     {
-      "ghsa": "GHSA-2mr3-rxrq-238c",
-      "cve": "CVE-2026-77315",
+      "ghsa": "GHSA-343g-5v7x-x325",
+      "cve": "CVE-2026-140118",
+      "severity": "high",
+      "cvss": 7.1,
+      "ecosystem": "npm",
+      "packages": [
+        "tar"
+      ],
+      "patched": [
+        "8.0.0"
+      ],
+      "summary": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
+      "published": "2026-12-07"
+    },
+    {
+      "ghsa": "GHSA-374v-j3m9-frpm",
+      "cve": "CVE-2026-81193",
+      "severity": "high",
+      "cvss": null,
+      "ecosystem": "go",
+      "packages": [
+        "github.com/nyaruka/phonenumbers",
+        "github.com/nyaruka/phonenumbers/v2"
+      ],
+      "patched": [
+        "1.8.1",
+        "2.0.4"
+      ],
+      "summary": "phonenumbers: Remote panic in Parse() via crafted RFC3966 input with `tel:` after `;phone-context=`",
+      "published": "2026-12-07"
+    },
+    {
+      "ghsa": "GHSA-4j3m-92w4-89g3",
+      "cve": "CVE-2026-64853",
+      "severity": "high",
+      "cvss": null,
+      "ecosystem": "go",
+      "packages": [
+        "github.com/versity/versitygw"
+      ],
+      "patched": [
+        "1.7.0"
+      ],
+      "summary": "Versity Gateway: CopyObject/UploadPartCopy object-key path traversal",
+      "published": "2026-12-07"
+    },
+    {
+      "ghsa": "GHSA-5qxq-cgm8-6j7r",
+      "cve": "CVE-2026-140119",
+      "severity": "high",
+      "cvss": 7.1,
+      "ecosystem": "npm",
+      "packages": [
+        "tar"
+      ],
+      "patched": [
+        "8.0.0"
+      ],
+      "summary": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
+      "published": "2026-12-07"
+    },
+    {
+      "ghsa": "GHSA-5r4m-2pw8-7gvw",
+      "cve": "CVE-2026-85281",
+      "severity": "high",
+      "cvss": null,
+      "ecosystem": "npm",
+      "packages": [
+        "express-restify-mongoose"
+      ],
+      "patched": [
+        "9.0.13"
+      ],
+      "summary": "express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter",
+      "published": "2026-12-07"
+    },
+    {
+      "ghsa": "GHSA-647v-fx48-f595",
+      "cve": "CVE-2026-84991",
+      "severity": "high",
+      "cvss": null,
+      "ecosystem": "npm",
+      "packages": [
+        "whatsapp-api-js"
+      ],
+      "patched": [
+        "6.2.2"
+      ],
+      "summary": "whatsapp-api-js: Pre-auth Unbounded Webhook Body Buffering DoS",
+      "published": "2026-12-07"
+    },
+    {
+      "ghsa": "GHSA-c57w-9q2x-54pc",
+      "cve": "CVE-2026-77284",
+      "severity": "high",
+      "cvss": 7.7,
+      "ecosystem": "pip",
+      "packages": [
+        "morgan"
+      ],
+      "patched": [
+        "0.15.0"
+      ],
+      "summary": "Morgan: Path traversal via attacker-controlled filenames and URLs from a package index",
+      "published": "2026-12-07"
+    },
+    {
+      "ghsa": "GHSA-grm3-hcqf-hm28",
+      "cve": "CVE-2026-115875",
       "severity": "high",
       "cvss": null,
       "ecosystem": "pip",
       "packages": [
-        "flyto-core"
+        "everos"
       ],
       "patched": [
-        "2.26.8"
+        "1.1.4",
+        "1.2.1"
       ],
-      "summary": "Flyto2 Core: http.paginate follows server-supplied next-page URLs (Link header / cursor) without SSRF revalidation",
-      "published": "2026-11-20"
+      "summary": "EverOS: Path traversal in the knowledge document upload via unvalidated filename",
+      "published": "2026-12-07"
     },
     {
-      "ghsa": "GHSA-2pj4-v76f-wjvx",
-      "cve": "CVE-2026-62955",
-      "severity": "high",
-      "cvss": null,
-      "ecosystem": "composer",
-      "packages": [
-        "baserproject/baser-core"
-      ],
-      "patched": [
-        "5.3.0"
-      ],
-      "summary": "baserCMS: Path Traversal Bypass via realpath() in BcThemeFileService (CVE-2026-30940 Patch Bypass)",
-      "published": "2026-11-20"
-    },
-    {
-      "ghsa": "GHSA-3fhm-p725-h3g3",
-      "cve": "CVE-2026-63345",
-      "severity": "critical",
-      "cvss": 9.3,
-      "ecosystem": "nuget",
-      "packages": [
-        "Refitter"
-      ],
-      "patched": [
-        "2.1.2"
-      ],
-      "summary": "Refitter allows arbitrary code execution through unescaped OpenAPI paths",
-      "published": "2026-11-20"
-    },
-    {
-      "ghsa": "GHSA-4hrh-34w3-5ww8",
-      "cve": "CVE-2026-104099",
+      "ghsa": "GHSA-h9jm-vfr6-ppcp",
+      "cve": "CVE-2026-64854",
       "severity": "critical",
       "cvss": null,
       "ecosystem": "go",
       "packages": [
-        "github.com/fabiolb/fabio"
+        "github.com/versity/versitygw"
       ],
       "patched": [
-        "1.7.3"
+        "1.7.0"
       ],
-      "summary": "Fabio: Access-control bypass through unnormalized request paths",
-      "published": "2026-11-20"
+      "summary": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys",
+      "published": "2026-12-07"
     },
     {
-      "ghsa": "GHSA-555j-qj3j-c8jv",
-      "cve": "CVE-2026-132275",
+      "ghsa": "GHSA-q4wx-wj4j-4657",
+      "cve": "CVE-2026-62375",
       "severity": "high",
       "cvss": null,
-      "ecosystem": "pip",
+      "ecosystem": "maven",
       "packages": [
-        "svglib"
+        "org.openidentityplatform.opendj:opendj-server-legacy"
       ],
       "patched": [
-        "2.3.1"
+        "5.1.2"
       ],
-      "summary": "svglib: Exponential resource consumption via nested <use> references in svg2rlg",
-      "published": "2026-11-20"
+      "summary": "OpenDJ Unbounded VLV offset array allocation → memory-exhaustion DoS",
+      "published": "2026-12-07"
     },
     {
-      "ghsa": "GHSA-58x9-vjvp-6mx8",
-      "cve": "CVE-2026-63346",
+      "ghsa": "GHSA-rh46-vc3j-w2w3",
+      "cve": "CVE-2026-104088",
       "severity": "critical",
-      "cvss": 9.3,
-      "ecosystem": "nuget",
-      "packages": [
-        "Refitter"
-      ],
-      "patched": [
-        "2.1.2"
-      ],
-      "summary": "Refitter allows code execution through unescaped OpenAPI header parameter names",
-      "published": "2026-11-20"
-    },
-    {
-      "ghsa": "GHSA-66q9-mxf2-xqw6",
-      "cve": "CVE-2026-103035",
-      "severity": "high",
-      "cvss": null,
-      "ecosystem": "composer",
-      "packages": [
-        "nilsteampassnet/TeamPass"
-      ],
-      "patched": [
-        "3.2.2.0"
-      ],
-      "summary": "TeamPass folder re-parenting authorization bypass",
-      "published": "2026-11-20"
-    },
-    {
-      "ghsa": "GHSA-6pm8-6f34-9v3g",
-      "cve": "CVE-2026-77316",
-      "severity": "high",
-      "cvss": null,
-      "ecosystem": "pip",
-      "packages": [
-        "flyto-core"
-      ],
-      "patched": [
-        "2.26.8"
-      ],
-      "summary": "Flyto2 Core: SSRF guard bypass via DNS rebinding (validate_url_ssrf resolves-then-connects without pinning)",
-      "published": "2026-11-20"
-    },
-    {
-      "ghsa": "GHSA-7hvw-3c2q-45qg",
-      "cve": "CVE-2026-103025",
-      "severity": "high",
-      "cvss": 8.7,
+      "cvss": 9.2,
       "ecosystem": "go",
       "packages": [
-        "github.com/bep/imagemeta"
+        "github.com/openbao/openbao",
+        "github.com/openbao/openbao/v2"
       ],
       "patched": [
-        "0.17.3"
+        "2.6.2"
       ],
-      "summary": "bep/imagemeta: Unbounded memory allocation decoding PNG `zTXt` \"Raw profile type iptc\" chunks",
-      "published": "2026-11-20"
+      "summary": "OpenBao - Internal Operation Dispatching Leads to Token Creation",
+      "published": "2026-12-07"
     }
   ],
-  "fetchedAt": "2026-11-23T03:09:27.761Z"
+  "fetchedAt": "2026-12-08T07:27:41.181Z"
 }

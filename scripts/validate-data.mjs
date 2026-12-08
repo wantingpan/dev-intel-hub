@@ -92,6 +92,7 @@ for (const e of load('events.json')) {
   if (!Array.isArray(e.updates) || e.updates.length === 0) errors.push(`${w}: needs at least one update`);
   for (const [i, u] of (e.updates ?? []).entries()) {
     if (!isDate(u.date)) errors.push(`${w}.updates[${i}]: date must be YYYY-MM-DD`);
+    if (u.endDate !== undefined && !isDate(u.endDate)) errors.push(`${w}.updates[${i}]: endDate must be YYYY-MM-DD`);
     if (u.time) checkText(`${w}.updates[${i}].time`, u.time);
     checkText(`${w}.updates[${i}].text`, u.text);
     checkUrl(`${w}.updates[${i}]`, u.source?.url);

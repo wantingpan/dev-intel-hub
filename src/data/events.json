@@ -1,5 +1,248 @@
 [
   {
+    "id": "tw-vendor-breach-wave-2026-11",
+    "date": "2026-11-29",
+    "title": {
+      "zh-TW": "台灣零售、餐飲與物流委外供應鏈資安連環爆：BVShop、統一資訊、摩奇創意、PayNow、inline 接連波及多家上市櫃品牌",
+      "en": "Taiwan retail, dining & logistics supply-chain breach wave hits major brands via outsourced vendors"
+    },
+    "summary": {
+      "zh-TW": "11 月下旬短短一週內，台灣多起上市櫃重訊與會員通知指向同一結構性風險：品牌主站未必被攻破，但委外的開店平台、雲端電子發票、物流預約與餐廳訂位系統接連遭未經授權存取，波及葡眾、黑貓宅急便、瓦城、萬家福、王品與數百家電商，引發精準假客服詐騙潮。",
+      "en": "Within a single week in late November, a string of Taiwan exchange filings and customer notices pointed to the same structural flaw: brand core systems were not necessarily breached, yet outsourced e-commerce, e-invoice, delivery and restaurant booking vendors suffered unauthorized access—affecting Grape King/Pro-Partner, Black Cat Delivery, TTFB, Carrefour/Wanjiafu, Wowprime and hundreds of online merchants."
+    },
+    "facts": [
+      {
+        "zh-TW": "11/23–11/29 期間，包含開店平台 BVShop、電子發票加值商 PayNow（立吉富，估波及約 500 家商家與 281 萬張電子發票）、統一資訊（波及葡萄王旗下葡眾）、摩奇創意（波及統一速達黑貓宅急便官網預約寄件）、瓦城旗下泰味國際委外雲端發票平台、餐廳訂位平台 inline（樂排，11/25–26 遭攻擊並波及王品等餐飲品牌），以及統一集團旗下萬家福（康達盛通生活）委外網購系統接連公告異常資料存取。",
+        "en": "Between Nov 23 and Nov 29, unauthorized data access was disclosed across BVShop, e-invoice vendor PayNow (~500 merchants and 2.81M invoices), President Information Corp. (affecting Grape King subsidiary Pro-Partner), Moki Creative (affecting Black Cat Delivery's online pickup booking), TTFB subsidiary's outsourced e-invoice platform, dining booking platform inline (attacked Nov 25–26, affecting brands including Wowprime), and Wanjiafu's outsourced online store."
+      },
+      {
+        "zh-TW": "外洩資料多集中於會員姓名、電話、地址、電子郵件、訂單品項、電子發票與歷史訂位紀錄；多數業者公告未發現信用卡卡號或銀行帳戶等金融資料外洩。",
+        "en": "Exposed records centered on customer names, phone numbers, addresses, emails, order details, e-invoices and historical booking logs; most companies stated no credit card numbers or bank account credentials were found to be leaked."
+      },
+      {
+        "zh-TW": "外洩的訂單品項與發票明細讓詐騙集團得以精準掌握消費內容，隨即出現冒充品牌客服、物流或金流以「重複扣款、解除分期」為由的釣魚簡訊與詐騙電話。",
+        "en": "Because leaked order and invoice details reveal exact purchased items and amounts, scammers quickly launched targeted phishing SMS and fake customer-support calls citing duplicate charges or installment errors."
+      }
+    ],
+    "work": [
+      {
+        "zh-TW": "第三方 SaaS 與委外系統的資料最小化（Data Minimization）：串接外部發票、訂位、物流或行銷系統時，只同步完成該業務所需的最小欄位，並設定自動資料保留期限（TTL），避免外包商資料庫堆積多年歷史個資（如 PayNow 事件中橫跨 2019–2026 年的發票資料）。",
+        "en": "Enforce data minimization and retention TTLs with outsourced SaaS: sync only the minimum fields required by e-invoice, booking or logistics vendors, and purge historical PII automatically rather than letting vendor databases accumulate years of records."
+      },
+      {
+        "zh-TW": "API 與查詢頁面的防自動化擷取：針對訂單查詢、電子發票查詢與後台匯出端點，全面導入存取權杖授權檢查（防 IDOR）、單一 IP 速率限制、異常批次查詢告警，以及強制後台管理員啟用 2FA 與來源 IP 白名單。",
+        "en": "Harden lookup APIs and admin panels against automated scraping: enforce object-level authorization (anti-IDOR), per-IP rate limiting, bulk-query anomaly alerts, mandatory admin 2FA and IP allowlists."
+      }
+    ],
+    "securityFacts": [
+      {
+        "zh-TW": "多家上市櫃公司（葡萄王、瓦城、王品等）已依規定發布資安重大訊息，萬家福（康達盛通生活）一度暫停官網會員登入與線上購物進行檢修；各品牌同步發送反詐簡訊提醒消費者。",
+        "en": "Listed companies including Grape King, TTFB and Wowprime filed material security disclosures; Wanjiafu temporarily suspended online shopping and logins for remediation, and affected brands sent anti-scam alerts to customers."
+      }
+    ],
+    "securityPatterns": [
+      {
+        "zh-TW": "同一家委外 SaaS 廠商（如電子發票平台、訂位系統、開店平台）往往同時服務數百家企業，攻擊者只要攻破單一供應商 API 或後台，就能一次橫向收割跨品牌消費者的完整個資。",
+        "en": "A single outsourced SaaS vendor (e-invoice, booking or e-commerce platform) often serves hundreds of brands, letting attackers harvest cross-brand consumer PII from one compromised API or admin backend."
+      },
+      {
+        "zh-TW": "凡是能準確說出你購買品項與金額、卻要求操作 ATM、解除分期或點擊不明連結的客服來電與簡訊，極高機率是利用此類供應鏈外洩資料發動的精準詐騙。",
+        "en": "Calls or texts that accurately cite your past orders while asking you to cancel installments, use an ATM or click a verification link are classic follow-on scams powered by supply-chain leaks."
+      }
+    ],
+    "market": {
+      "us": [],
+      "tw": [],
+      "views": [
+        {
+          "zh-TW": "葡萄王、瓦城、王品等發布重訊的上市櫃公司均評估委外資安事件對財務與核心營運無重大影響，並保留對委外廠商求償權利。",
+          "en": "Listed companies filing disclosures (including Grape King, TTFB and Wowprime) assessed no material financial or operational impact and reserved the right to seek damages from their vendors."
+        }
+      ],
+      "caveats": [
+        {
+          "zh-TW": "本事件屬於多起跨品牌委外供應商的連鎖資安通報，各公司營收規模與受影響筆數差異極大，未見報導將單一上市櫃公司股價波動直接歸因於此波外洩。",
+          "en": "This wave spans many brands with widely varying exposure; no reporting directly linked individual stock moves to these vendor disclosures."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "name": "BVShop 官方資安說明",
+        "url": "https://bvshop.tw/teachInfo/438"
+      },
+      {
+        "name": "鉅亨網（葡萄王代葡眾公告統一資訊事件）",
+        "url": "https://news.cnyes.com/news/id/6672202"
+      },
+      {
+        "name": "上報（黑貓宅急便／摩奇創意後台遭存取）",
+        "url": "https://www.upmedia.mg/tw/focus/comprehensive/275228"
+      },
+      {
+        "name": "蕃新聞（PayNow 電子發票與 WACA 商家波及）",
+        "url": "https://n.yam.com/Article/20261203598653"
+      },
+      {
+        "name": "經濟日報（瓦城代泰味國際重訊）",
+        "url": "https://money.udn.com/money/story/5612/9902210"
+      },
+      {
+        "name": "知新聞（inline 訂位平台遭外部攻擊）",
+        "url": "https://www.knews.com.tw/news/B354ECA12C349D5844B25CE3379CA0A5"
+      },
+      {
+        "name": "ETtoday（萬家福／康達盛通生活網購遭攻擊）",
+        "url": "https://www.ettoday.net/news/20261127/3279658.htm"
+      },
+      {
+        "name": "鉅亨網（王品委外訂位系統重訊）",
+        "url": "https://news.cnyes.com/news/id/6675024"
+      }
+    ],
+    "status": "monitoring",
+    "verifiedOn": "2026-12-08",
+    "updates": [
+      {
+        "date": "2026-11-23",
+        "time": null,
+        "text": {
+          "zh-TW": "BVShop 更新進度：保守將事件發生時平台內所有商家列入潛在影響範圍，並呼籲商家分離登入信箱、全面啟用 2FA 與非台灣 IP 登入限制。",
+          "en": "BVShop updated its advisory, conservatively treating all merchants on the platform at the time as potentially impacted and urging 2FA and IP restrictions."
+        },
+        "source": {
+          "name": "BVShop",
+          "url": "https://bvshop.tw/teachInfo/438"
+        }
+      },
+      {
+        "date": "2026-11-24",
+        "time": null,
+        "text": {
+          "zh-TW": "葡萄王代子公司葡眾發布重訊：接獲委外廠商「統一資訊」通知，加密會員資料遭未經授權異常存取，影響範圍持續釐清中。",
+          "en": "Grape King filed a disclosure for subsidiary Pro-Partner after vendor President Information Corp. reported unauthorized access to encrypted member data."
+        },
+        "source": {
+          "name": "鉅亨網",
+          "url": "https://news.cnyes.com/news/id/6672202"
+        }
+      },
+      {
+        "date": "2026-11-24",
+        "time": null,
+        "text": {
+          "zh-TW": "統一速達證實：黑貓宅急便委外系統廠商「摩奇創意」後台遭未經授權存取，官網預約寄件民眾個資外洩，已發簡訊通知防詐。",
+          "en": "President Transnet confirmed unauthorized backend access at Black Cat Delivery vendor Moki Creative exposed personal data of online pickup booking customers."
+        },
+        "source": {
+          "name": "上報",
+          "url": "https://www.upmedia.mg/tw/focus/comprehensive/275228"
+        }
+      },
+      {
+        "date": "2026-11-24",
+        "time": null,
+        "text": {
+          "zh-TW": "香帥蛋糕、一事製菓與開店平台 WACA 陸續發布公告，說明電子發票服務商 PayNow（立吉富）遭異常自動化存取，波及約 500 家商家與 281 萬張發票資料。",
+          "en": "Merchants including Xiang Shuai Cake and platform WACA issued notices regarding PayNow's e-invoice incident affecting roughly 500 merchants and 2.81M invoices."
+        },
+        "source": {
+          "name": "蕃新聞",
+          "url": "https://n.yam.com/Article/20261203598653"
+        }
+      },
+      {
+        "date": "2026-11-25",
+        "time": null,
+        "text": {
+          "zh-TW": "瓦城代子公司泰味國際發布重訊：委外購物網站服務廠商通知，委外雲端發票平台發現異常資料存取，影響 290 人。",
+          "en": "TTFB filed a disclosure for subsidiary Taiwei International: an outsourced cloud e-invoice platform saw abnormal data access affecting 290 individuals."
+        },
+        "source": {
+          "name": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9902210"
+        }
+      },
+      {
+        "date": "2026-11-25",
+        "endDate": "2026-11-26",
+        "time": null,
+        "text": {
+          "zh-TW": "餐廳訂位平台 inline（樂排）系統自 11/25 起遭外部攻擊，26 日盤查發現部分訂位資料遭未經授權存取，事後發布公告並開放消費者查詢。",
+          "en": "Restaurant booking platform inline suffered an external attack starting Nov 25 and confirmed unauthorized access to partial reservation records on Nov 26."
+        },
+        "source": {
+          "name": "知新聞",
+          "url": "https://www.knews.com.tw/news/B354ECA12C349D5844B25CE3379CA0A5"
+        }
+      },
+      {
+        "date": "2026-11-27",
+        "time": null,
+        "text": {
+          "zh-TW": "量販店萬家福營運商康達盛通生活（統一集團）通知會員：委外網購系統遭攻擊，部分會員及訂單資料可能遭擷取（無信用卡／銀行帳戶），官網暫停維護。",
+          "en": "Wanjiafu operator Kangda Shengtong (Uni-President Group) notified members that an outsourced e-commerce system was attacked, exposing partial member/order data (no payment credentials) and prompting a temporary site shutdown."
+        },
+        "source": {
+          "name": "ETtoday",
+          "url": "https://www.ettoday.net/news/20261127/3279658.htm"
+        }
+      },
+      {
+        "date": "2026-11-29",
+        "time": null,
+        "text": {
+          "zh-TW": "王品發布重訊：委外訂位服務廠商系統發現異常資料存取，影響 11 位顧客約 5 個月前的歷史訂位紀錄，不涉及近期與未來訂位，網路訂位照常運作。",
+          "en": "Wowprime filed a disclosure that an outsourced reservation vendor saw abnormal access affecting 11 customers' five-month-old booking logs, with current bookings unaffected."
+        },
+        "source": {
+          "name": "鉅亨網",
+          "url": "https://news.cnyes.com/news/id/6675024"
+        }
+      }
+    ],
+    "nextWatch": {
+      "zh-TW": "主管機關對電子發票加值商與委外 SaaS 平台的資安稽核結果，以及是否仍有其他下游品牌陸續發布受波及公告。",
+      "en": "Regulatory audit findings on e-invoice and outsourced SaaS vendors, and whether additional downstream brands disclose exposure."
+    },
+    "postmortem": null,
+    "disputes": [],
+    "brief": {
+      "what": {
+        "zh-TW": "11/23–29 台灣多家零售、餐飲與物流品牌因委外系統（BVShop、統一資訊、摩奇創意、PayNow、inline 等）遭攻擊或異常存取，爆發連鎖個資外洩。",
+        "en": "From Nov 23–29, multiple major Taiwanese retail, dining and logistics brands suffered cascading customer data leaks via compromised outsourced vendors (BVShop, President Info, Moki Creative, PayNow, inline)."
+      },
+      "impact": {
+        "zh-TW": "主站沒被駭不代表安全；外洩的歷史訂單與發票明細正被用於精準假客服詐騙。",
+        "en": "Even secure core systems are exposed through third-party SaaS; leaked order and invoice details fuel targeted customer-support scams."
+      },
+      "action": {
+        "zh-TW": "盤點團隊串接的第三方 SaaS 最小個資欄位與資料 TTL；個人接到精準報出訂單卻要求操作分期或轉帳的電話一律掛斷查證。",
+        "en": "Audit third-party SaaS integrations for PII minimization and retention TTLs; verify any call citing order details that asks for payment actions."
+      }
+    },
+    "career": {
+      "architecture": {
+        "zh-TW": "把第三方委外系統（發票、物流、訂位、CRM）納入「不可信任邊界」設計：(1) 串接時落實資料最小化與欄位去識別化（僅傳送履約必要欄位，不回寫完整會員主檔）；(2) 在合約與系統架構中強制要求歷史個資自動清除週期（TTL）；(3) 所有查詢 API 實施嚴格物件層級授權（防 IDOR）與批次查詢限流告警。",
+        "en": "Treat outsourced SaaS (e-invoice, logistics, booking, CRM) as an untrusted boundary: (1) enforce data minimization and pseudonymization so only fulfillment-critical fields leave your core; (2) enforce automated PII retention TTLs; (3) protect all lookup APIs with object-level authorization (anti-IDOR) and bulk-scraping rate limits."
+      },
+      "growth": {
+        "zh-TW": "在導入外部 SaaS 或外包開發評選（RFP / Vendor Review）時，能提出具體的「供應商資安檢查清單（個資保留期限、API 權限隔離、外洩通報 SLA 與稽核權）」，是工程師從寫程式跨足架構師與技術主管的核心能力。",
+        "en": "Bringing a concrete vendor-security checklist (PII TTLs, API scope isolation, breach notification SLAs and audit rights) to SaaS procurement and vendor reviews is a key step from IC engineer to architect or tech lead."
+      },
+      "signal": {
+        "zh-TW": "這波連環重訊讓台灣零售、餐飲與電商集團直接看到「委外供應鏈＝單點核爆風險」，接下來企業在 API 安全閘道、第三方風險管理（TPRM）與個資去識別化架構的投入將大幅增加。",
+        "en": "This wave of disclosures shows Taiwan retail and dining groups that outsourced SaaS is a shared single point of failure—driving rising investment in API security gateways, third-party risk management (TPRM) and PII minimization."
+      }
+    },
+    "terms": [
+      "supply-chain",
+      "zero-trust",
+      "mfa",
+      "incident-response"
+    ]
+  },
+  {
     "id": "tw-bank-transfers-2026-11",
     "date": "2026-11-19",
     "title": {

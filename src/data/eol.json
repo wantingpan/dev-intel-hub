@@ -10,15 +10,15 @@
       "cycles": [
         {
           "cycle": "26",
-          "latest": "26.13.1",
-          "latestDate": "2026-11-11",
+          "latest": "26.14.0",
+          "latestDate": "2026-11-30",
           "lts": true,
           "eol": "2029-04-30"
         },
         {
           "cycle": "24",
-          "latest": "24.22.3",
-          "latestDate": "2026-11-11",
+          "latest": "24.23.0",
+          "latestDate": "2026-11-30",
           "lts": true,
           "eol": "2028-04-30"
         },
@@ -111,35 +111,35 @@
           "latest": "25.0.5.1+2",
           "latestDate": "2026-11-18",
           "lts": true,
-          "eol": "2031-09-30"
+          "eol": "2033-09-30"
         },
         {
           "cycle": "21",
           "latest": "21.0.13.1+2",
           "latestDate": "2026-11-18",
           "lts": true,
-          "eol": "2029-12-31"
+          "eol": "2031-09-30"
         },
         {
           "cycle": "17",
           "latest": "17.0.21.1+2",
           "latestDate": "2026-11-18",
           "lts": true,
-          "eol": "2027-10-31"
+          "eol": "2029-01-31"
         },
         {
           "cycle": "11",
           "latest": "11.0.33.1+1",
           "latestDate": "2026-11-20",
           "lts": true,
-          "eol": "2027-10-31"
+          "eol": "2032-01-31"
         },
         {
           "cycle": "8",
           "latest": "8u514-b01",
           "latestDate": "2026-11-19",
           "lts": true,
-          "eol": "2030-12-31"
+          "eol": "2032-12-31"
         }
       ]
     },
@@ -255,24 +255,17 @@
       "cycles": [
         {
           "cycle": "22",
-          "latest": "22.3.0",
-          "latestDate": "2026-11-18",
+          "latest": "22.3.2",
+          "latestDate": "2026-12-01",
           "lts": false,
           "eol": "2028-06-30"
         },
         {
           "cycle": "21",
-          "latest": "21.2.26",
-          "latestDate": "2026-11-02",
+          "latest": "21.2.27",
+          "latestDate": "2026-12-02",
           "lts": false,
           "eol": "2027-06-30"
-        },
-        {
-          "cycle": "20",
-          "latest": "20.3.35",
-          "latestDate": "2026-11-02",
-          "lts": false,
-          "eol": "2026-11-28"
         }
       ]
     },
@@ -283,8 +276,8 @@
       "cycles": [
         {
           "cycle": "3.5",
-          "latest": "3.5.46",
-          "latestDate": "2026-11-20",
+          "latest": "3.5.47",
+          "latestDate": "2026-12-03",
           "lts": false,
           "eol": null
         }
@@ -297,8 +290,8 @@
       "cycles": [
         {
           "cycle": "16",
-          "latest": "16.4.6",
-          "latestDate": "2026-11-09",
+          "latest": "16.5.0",
+          "latestDate": "2026-12-02",
           "lts": true,
           "eol": "2027-10-22"
         },
@@ -318,22 +311,22 @@
       "cycles": [
         {
           "cycle": "6.1",
-          "latest": "6.1.3",
-          "latestDate": "2026-11-03",
+          "latest": "6.1.4",
+          "latestDate": "2026-12-02",
           "lts": false,
           "eol": "2027-12-31"
         },
         {
           "cycle": "6.0",
-          "latest": "6.0.10",
-          "latestDate": "2026-11-03",
+          "latest": "6.0.11",
+          "latestDate": "2026-12-02",
           "lts": false,
           "eol": "2027-04-30"
         },
         {
           "cycle": "5.2",
-          "latest": "5.2.19",
-          "latestDate": "2026-11-03",
+          "latest": "5.2.20",
+          "latestDate": "2026-12-02",
           "lts": true,
           "eol": "2028-04-30"
         }
@@ -374,22 +367,22 @@
       "cycles": [
         {
           "cycle": "1.37",
-          "latest": "1.37.2",
-          "latestDate": "2026-10-27",
+          "latest": "1.37.3",
+          "latestDate": "2026-11-25",
           "lts": false,
           "eol": "2027-10-28"
         },
         {
           "cycle": "1.36",
-          "latest": "1.36.6",
-          "latestDate": "2026-10-27",
+          "latest": "1.36.7",
+          "latestDate": "2026-11-25",
           "lts": false,
           "eol": "2027-06-28"
         },
         {
           "cycle": "1.35",
-          "latest": "1.35.10",
-          "latestDate": "2026-10-27",
+          "latest": "1.35.11",
+          "latestDate": "2026-11-25",
           "lts": false,
           "eol": "2027-02-28"
         }
@@ -438,5 +431,5 @@
       ]
     }
   ],
-  "fetchedAt": "2026-11-23T03:09:28.296Z"
+  "fetchedAt": "2026-12-08T07:27:41.403Z"
 }

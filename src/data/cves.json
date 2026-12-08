@@ -1,5 +1,20 @@
 [
   {
+    "cve": "CVE-2026-145693",
+    "severity": "exploited",
+    "cvss": 9.3,
+    "product": {
+      "zh-TW": "Microsoft Exchange Server SE（OWA XSS 零時差）",
+      "en": "Microsoft Exchange Server SE (OWA XSS zero-day)"
+    },
+    "action": {
+      "zh-TW": "尚無正式修補；立即確認 EEMS 自動緩解或用 EOMT 套用緩解措施（CISA KEV）",
+      "en": "No patch yet; verify EEMS mitigation or apply manually via EOMT (CISA KEV)"
+    },
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html"
+  },
+  {
     "cve": "CVE-2026-123890",
     "severity": "exploited",
     "cvss": 9.8,

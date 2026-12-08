@@ -1030,5 +1030,111 @@
     "sourceType": "media",
     "corroboration": [],
     "terms": []
+  },
+  {
+    "id": "n43",
+    "date": "2026-12-08",
+    "category": "ai",
+    "hot": false,
+    "title": {
+      "zh-TW": "GitHub 推出 Copilot Fusion：逐輪動態路由多模型，以約三分之一成本拿下程式代理評測第一",
+      "en": "GitHub launches Copilot Fusion, routing across models turn-by-turn at roughly one-third the cost"
+    },
+    "summary": {
+      "zh-TW": "GitHub 正式推出多模型編排引擎 Copilot Fusion（原 Project HydraFusion），在單一代理開發任務中逐輪動態挑選 OpenAI、Anthropic 等不同模型與推理強度。在獨立評測 Coding Agent Index v2.1 中，Copilot Fusion Max 居 17 款代理之冠，單次任務平均 API 成本約 4.13 美元（約為單一頂規模型代理的三分之一），已於 VS Code、Visual Studio 與 Copilot CLI 提供。",
+      "en": "GitHub released Copilot Fusion (formerly Project HydraFusion), an orchestration engine that dynamically selects different models and reasoning effort on each turn of a coding agent session. On Artificial Analysis's Coding Agent Index v2.1, Copilot Fusion Max ranked #1 of 17 agents at an average estimated API cost of $4.13 per task—roughly one-third the cost of single-model frontier setups—and is now available across VS Code, Visual Studio and Copilot CLI."
+    },
+    "originalTitle": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+    "source": "The GitHub Blog",
+    "sourceLang": "en",
+    "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+    "sourceType": "official",
+    "corroboration": [],
+    "terms": []
+  },
+  {
+    "id": "n44",
+    "date": "2026-12-07",
+    "category": "security",
+    "hot": false,
+    "title": {
+      "zh-TW": "HashiCorp CI 機器人帳號遭入侵（HCSEC-2026-64）：軟體簽章與發布憑證疑外洩，籲暫停自動升級",
+      "en": "HashiCorp CI bot accounts compromised (HCSEC-2026-64); teams urged to pause automatic upgrades"
+    },
+    "summary": {
+      "zh-TW": "研究人員發現攻擊者於 12/5 入侵 HashiCorp 兩個 GitHub 自動化帳號並對 Vault、Packer 與多款 Terraform Provider 儲存庫推送惡意工作流，恐已外洩軟體簽章與發布憑證。HashiCorp 公告目前尚無證據顯示已發布版本遭竄改，但已暫時限制新版本發布；資安建議立即暫停 Dependabot／Renovate 與 terraform init -upgrade 等自動升級，並鎖定 12/5 前的版本與雜湊值。",
+      "en": "Researchers found attackers compromised two HashiCorp GitHub automation accounts on Dec 5 and pushed malicious workflows to repos including Vault, Packer and major Terraform providers, potentially exposing signing and release secrets. HashiCorp (HCSEC-2026-64) reported no evidence that already published releases were tampered with and restricted new releases; teams are advised to pause automated upgrades and pin pre-Dec 5 versions and lockfile hashes."
+    },
+    "originalTitle": null,
+    "source": "iThome",
+    "sourceLang": "zh",
+    "url": "https://www.ithome.com.tw/news/181099",
+    "sourceType": "media",
+    "corroboration": [],
+    "terms": [
+      "supply-chain",
+      "ci-cd"
+    ]
+  },
+  {
+    "id": "n45",
+    "date": "2026-12-07",
+    "category": "security",
+    "hot": true,
+    "title": {
+      "zh-TW": "微軟地端 Exchange Server 爆零時差漏洞 CVE-2026-145693（CVSS 9.3）：已遭利用且尚無修補程式",
+      "en": "On-premises Microsoft Exchange Server zero-day CVE-2026-145693 (CVSS 9.3) actively exploited with no patch yet"
+    },
+    "summary": {
+      "zh-TW": "微軟揭露地端 Exchange Server Subscription Edition（SE）的 OWA 跨站腳本與欺騙漏洞（CVE-2026-145693），未經身分驗證的攻擊者寄送特製郵件即可在使用者開啟時執行惡意 JavaScript 並劫持信箱工作階段；Exchange Online 不受影響。目前尚無正式修補程式，CISA 已列入 KEV，管理員應立即確認 EEMS 自動緩解或透過 EOMT 手動套用緊急緩解措施。",
+      "en": "Microsoft disclosed an actively exploited OWA XSS/spoofing zero-day (CVE-2026-145693, CVSS 9.3) in on-premises Exchange Server Subscription Edition (SE) that lets unauthenticated attackers execute JavaScript and hijack webmail sessions via a crafted email; Exchange Online is unaffected. No permanent patch is available yet and CISA has added it to KEV; admins should ensure EEMS mitigations are active or apply them manually via EOMT."
+    },
+    "originalTitle": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
+    "source": "The Hacker News",
+    "sourceLang": "en",
+    "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+    "sourceType": "media",
+    "corroboration": [
+      {
+        "name": "iThome",
+        "url": "https://www.ithome.com.tw/news/181092"
+      }
+    ],
+    "terms": [
+      "zero-day",
+      "kev",
+      "cve",
+      "cvss"
+    ]
+  },
+  {
+    "id": "n46",
+    "date": "2026-12-05",
+    "category": "ai",
+    "hot": true,
+    "title": {
+      "zh-TW": "OpenAI 與 Anthropic 聯合證實 AI 測試發現傳統密碼學弱點，大廠加速於 2027 年轉換至後量子密碼（PQC）",
+      "en": "OpenAI and Anthropic confirm classical cryptography weaknesses found in AI testing, accelerating 2027 PQC migration"
+    },
+    "summary": {
+      "zh-TW": "OpenAI 與 Anthropic 發表聯合聲明，證實雙方在安全測試未公開前沿模型時，獨立發現部分現行傳統網際網路密碼學協定的數學弱點（不影響 NIST 後量子密碼標準 PQC）。配合美國 NSA 與 CISA 緊急建議，兩家公司宣布加速於 2027 年上半年完成 PQC 轉換，Cloudflare 等雲端大廠也同步推進 2027 年全面後量子化。",
+      "en": "OpenAI and Anthropic issued a joint statement confirming that safety tests on unreleased frontier models independently uncovered mathematical weaknesses in some classical internet cryptography protocols (NIST post-quantum cryptography standards are unaffected). Following urgent NSA and CISA guidance, both labs moved their internal and commercial PQC transition up to the first half of 2027, alongside Cloudflare's Project Quantum Leap for full PQC in 2027."
+    },
+    "originalTitle": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+    "source": "OpenAI",
+    "sourceLang": "en",
+    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+    "sourceType": "official",
+    "corroboration": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html"
+      },
+      {
+        "name": "Cloudflare（Project Quantum Leap）",
+        "url": "https://blog.cloudflare.com/project-quantum-leap/"
+      }
+    ],
+    "terms": []
   }
 ]

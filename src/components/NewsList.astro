@@ -19,7 +19,10 @@ const sorted = [...news].sort((a, b) => Number(b.hot) - Number(a.hot) || b.date.
 <section class="panel" aria-labelledby="news-title">
   <div class="head">
     <h2 id="news-title">{s.newsTitle}</h2>
-    <Legend lang={lang} />
+    <div class="head-right">
+      <a class="digest-link" href="#monthly-digest">{s.digestJump}</a>
+      <Legend lang={lang} />
+    </div>
   </div>
   <div class="tabs" role="group" aria-label={s.newsTitle}>
     <button type="button" class="tab" data-cat="" aria-pressed="true">{s.all}</button>
@@ -80,6 +83,9 @@ const sorted = [...news].sort((a, b) => Number(b.hot) - Number(a.hot) || b.date.
 
 <style>
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; margin-bottom: .75rem; }
+  .head-right { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; }
+  .digest-link { font-size: .88rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .digest-link:hover { text-decoration: underline; }
   .head :global(.legend) { margin: 0; }
   .tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem; }
   .tab { font: inherit; font-size: .9rem; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; padding: .25rem .9rem .25rem .3rem; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }

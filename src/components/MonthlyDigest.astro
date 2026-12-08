@@ -1,0 +1,330 @@
+---
+// 本月大事記：自動結合 news.json（新聞動態）與 events.json（事件追蹤時間軸），
+// 依月份彙整成「左欄日期、右欄重點摘要」兩欄表格式速覽（0 額外維護成本、0 AI Token）。
+// Monthly Digest: automatically merges news.json and events.json timelines into a two-column monthly table.
+import news from '../data/news.json';
+import events from '../data/events.json';
+import { t, categories, href, type Lang, type Category } from '../i18n/ui';
+import type { ImpactEvent } from '../types';
+import { safeUrl } from '../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+
+interface DigestRow {
+  month: string;       // YYYY-MM
+  date: string;        // YYYY-MM-DD
+  dateLabel: string;   // e.g. 12 月 8 日 / Dec 8
+  kind: 'news' | 'event';
+  category: string;    // news category or 'event'
+  major: boolean;
+  headline: string;
+  body: string;
+  tagLabel: string;
+  sourceName: string;
+  sourceUrl?: string;
+  internalUrl: string;
+  internalLabel?: string;
+}
+
+function fmtDigestDate(iso: string, endIso?: string): string {
+  const [, mStr, dStr] = iso.split('-');
+  const m = Number(mStr);
+  const d = Number(dStr);
+  if (lang === 'en') {
+    const mon = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' })
+      .format(new Date(`${iso}T00:00:00Z`));
+    if (endIso && endIso.slice(0, 7) === iso.slice(0, 7)) {
+      return `${mon} ${d}–${Number(endIso.split('-')[2])}`;
+    }
+    return `${mon} ${d}`;
+  }
+  if (endIso && endIso.slice(0, 7) === iso.slice(0, 7)) {
+    return `${m} 月 ${d}–${Number(endIso.split('-')[2])} 日`;
+  }
+  return `${m} 月 ${d} 日`;
+}
+
+function fmtMonthLabel(ym: string): string {
+  const [y, mStr] = ym.split('-');
+  const m = Number(mStr);
+  if (lang === 'en') {
+    const mon = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' })
+      .format(new Date(`${ym}-01T00:00:00Z`));
+    return `${mon} ${y}`;
+  }
+  return `${y} 年 ${m} 月`;
+}
+
+const rows: DigestRow[] = [];
+
+// 1. 匯入新聞動態 / Include stories from news.json
+for (const n of news) {
+  rows.push({
+    month: n.date.slice(0, 7),
+    date: n.date,
+    dateLabel: fmtDigestDate(n.date),
+    kind: 'news',
+    category: n.category,
+    major: Boolean(n.hot),
+    headline: n.title[lang],
+    body: n.summary[lang],
+    tagLabel: s.cat[n.category as Category],
+    sourceName: n.source,
+    sourceUrl: safeUrl(n.url),
+    internalUrl: `#news-${n.id}`,
+  });
+}
+
+// 2. 匯入事件影響時間軸 / Include timeline milestones from events.json
+for (const e of events as ImpactEvent[]) {
+  for (const u of e.updates) {
+    if (u.upcoming) continue;
+    rows.push({
+      month: u.date.slice(0, 7),
+      date: u.date,
+      dateLabel: fmtDigestDate(u.date, (u as { endDate?: string }).endDate),
+      kind: 'event',
+      category: 'event',
+      major: true,
+      headline: e.title[lang].split(/[：:]/)[0],
+      body: u.text[lang],
+      tagLabel: s.digestEventTag,
+      sourceName: u.source.name,
+      sourceUrl: safeUrl(u.source.url),
+      internalUrl: href(`${lang}/impact/#${e.id}`),
+      internalLabel: s.digestEventLink,
+    });
+  }
+}
+
+// 預設新到舊，同日事件與焦點優先 / Default newest first; major items first within the same date
+rows.sort(
+  (a, b) =>
+    b.date.localeCompare(a.date) ||
+    Number(b.major) - Number(a.major) ||
+    (a.kind === b.kind ? 0 : a.kind === 'event' ? -1 : 1)
+);
+
+const monthCounts = new Map<string, number>();
+for (const r of rows) {
+  monthCounts.set(r.month, (monthCounts.get(r.month) ?? 0) + 1);
+}
+const months = [...monthCounts.keys()].sort((a, b) => b.localeCompare(a));
+const defaultMonth = months[0] ?? '';
+const colon = lang === 'en' ? ': ' : '：';
+---
+{rows.length > 0 && (
+  <section class="panel digest" id="monthly-digest" aria-labelledby="digest-title" data-digest>
+    <div class="d-head">
+      <div>
+        <h2 id="digest-title">{s.digestTitle}</h2>
+        <p class="d-lede">{s.digestLede}</p>
+      </div>
+      <div class="d-months" role="group" aria-label={s.digestTitle}>
+        {months.map((m) => (
+          <button
+            type="button"
+            class="m-btn"
+            data-digest-month={m}
+            aria-pressed={m === defaultMonth ? 'true' : 'false'}
+          >
+            {fmtMonthLabel(m)} <span class="num cnt">({monthCounts.get(m)})</span>
+          </button>
+        ))}
+        <button
+          type="button"
+          class="sort-btn"
+          data-digest-sort="desc"
+          data-label-desc={s.digestSortDesc}
+          data-label-asc={s.digestSortAsc}
+          title={s.digestSortDesc}
+        >
+          {s.digestSortDesc}
+        </button>
+      </div>
+    </div>
+
+    <div class="d-filters" role="group" aria-label={s.digestTitle}>
+      <button type="button" class="f-btn" data-digest-filter="all" aria-pressed="true">{s.all}</button>
+      <button type="button" class="f-btn" data-digest-filter="major" aria-pressed="false">{s.digestHighlights}</button>
+      <button type="button" class="f-btn" data-digest-filter="event" aria-pressed="false">{s.digestEventTag}</button>
+      {categories.map((c) => (
+        <button type="button" class="f-btn" data-digest-filter={c} aria-pressed="false">{s.cat[c]}</button>
+      ))}
+    </div>
+
+    <ol class="d-table" data-digest-list>
+      {rows.map((r, idx) => (
+        <li
+          class="d-row"
+          data-month={r.month}
+          data-date={r.date}
+          data-idx={idx}
+          data-cat={r.category}
+          data-major={r.major ? '1' : '0'}
+          hidden={r.month !== defaultMonth}
+        >
+          <div class="d-date num">
+            <time datetime={r.date}>{r.dateLabel}</time>
+          </div>
+          <div class="d-content">
+            <p class="d-text">
+              <a class="d-headline" href={r.internalUrl}>{r.headline}</a>{colon}{r.body}
+            </p>
+            <p class="d-meta">
+              <span class:list={['d-tag', `t-${r.category}`]}>{r.tagLabel}</span>
+              {r.kind === 'news' && r.major && <span class="d-hot">{s.hot}</span>}
+              {r.sourceUrl ? (
+                <a class="d-src" href={r.sourceUrl} target="_blank" rel="noopener noreferrer">{r.sourceName}</a>
+              ) : (
+                <span class="d-src">{r.sourceName}</span>
+              )}
+              {r.internalLabel && (
+                <a class="d-jump" href={r.internalUrl}>{r.internalLabel} →</a>
+              )}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <p class="d-empty" data-digest-empty hidden>{s.digestEmpty}</p>
+    <button type="button" class="d-more" data-digest-more hidden></button>
+  </section>
+)}
+
+<script is:inline src={href('js/digest.js')} defer></script>
+
+<style>
+  .digest { margin-bottom: 1.25rem; scroll-margin-top: 1rem; }
+  .d-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: .6rem 1rem; margin-bottom: .75rem; }
+  h2 { margin: 0; }
+  .d-lede { margin: .2rem 0 0; font-size: .9rem; color: var(--muted); }
+  .d-months { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .m-btn, .sort-btn {
+    font: inherit;
+    font-size: .88rem;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: .3rem .85rem;
+    cursor: pointer;
+    min-height: 2.2rem;
+  }
+  .m-btn[aria-pressed='true'] {
+    background: var(--c-lang);
+    color: #fff;
+    border-color: var(--c-lang);
+    font-weight: 600;
+  }
+  .m-btn .cnt { opacity: .82; font-size: .82rem; }
+  .sort-btn { color: var(--muted); border-style: dashed; }
+  .sort-btn:hover { color: var(--ink); border-color: var(--ink); }
+
+  .d-filters { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .75rem; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
+  .f-btn {
+    font: inherit;
+    font-size: .84rem;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: .22rem .75rem;
+    cursor: pointer;
+  }
+  .f-btn[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  /* 兩欄速覽時間軸表：左欄粗體日期、右欄重點摘要 / Two-column scannable timeline table */
+  .d-table { list-style: none; margin: 0; padding: 0; }
+  .d-row {
+    display: grid;
+    grid-template-columns: 7.2rem minmax(0, 1fr);
+    gap: .35rem 1.25rem;
+    padding: .85rem .25rem;
+    border-top: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .d-row:first-child { border-top: 0; padding-top: .35rem; }
+  .d-row:hover { background: var(--bg); border-radius: var(--radius-sm); }
+
+  .d-date {
+    font-weight: 600;
+    font-size: .94rem;
+    color: var(--c-lang);
+    white-space: nowrap;
+  }
+  .d-content { min-width: 0; }
+  .d-text {
+    margin: 0;
+    font-size: .95rem;
+    line-height: 1.62;
+    color: var(--ink);
+  }
+  .d-headline {
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .d-headline:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .d-meta {
+    margin: .3rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .6rem;
+    font-size: .8rem;
+    color: var(--muted);
+  }
+  .d-tag {
+    font-weight: 600;
+    border-radius: 4px;
+    padding: 0 .4rem;
+    line-height: 1.55;
+    border: 1px solid currentColor;
+  }
+  .t-event { color: var(--accent); background: var(--c-cloud-bg); }
+  .t-security { color: var(--c-security); background: var(--c-security-bg); }
+  .t-ai { color: var(--c-ai); background: var(--c-ai-bg); }
+  .t-cloud { color: var(--c-cloud); background: var(--c-cloud-bg); }
+  .t-lang { color: var(--c-lang); background: var(--c-lang-bg); }
+  .t-industry { color: var(--c-industry); background: var(--c-industry-bg); }
+  .d-hot {
+    font-weight: 600;
+    color: var(--alert);
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    padding: 0 .35rem;
+    line-height: 1.55;
+  }
+  .d-src { color: var(--muted); }
+  .d-jump { color: var(--accent); font-weight: 500; text-decoration: none; }
+  .d-jump:hover { text-decoration: underline; }
+  .d-empty { color: var(--muted); margin: .75rem 0; }
+  .d-more {
+    margin-top: .75rem;
+    font: inherit;
+    font-size: .9rem;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: .45rem 1.15rem;
+    min-height: 2.5rem;
+    cursor: pointer;
+  }
+
+  @media (max-width: 600px) {
+    .d-row { grid-template-columns: 1fr; gap: .2rem; padding: .75rem .15rem; }
+  }
+</style>

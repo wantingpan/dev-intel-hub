@@ -7,7 +7,7 @@ export type Dispute = {
   verdict: T;
 };
 export type EventStatus = 'ongoing' | 'monitoring' | 'patched' | 'resolved';
-export type Update = { date: string; time: T | null; upcoming?: boolean; text: T; source: Src };
+export type Update = { date: string; endDate?: string; time: T | null; upcoming?: boolean; text: T; source: Src };
 export interface ImpactEvent {
   id: string;
   date: string;
