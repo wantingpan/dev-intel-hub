@@ -1,34 +1,40 @@
 ---
-// 本月大事記：自動結合 news.json（新聞動態）與 events.json（事件追蹤時間軸），
-// 依月份彙整成「左欄日期、右欄重點摘要」兩欄表格式速覽（0 額外維護成本、0 AI Token）。
-// Monthly Digest: automatically merges news.json and events.json timelines into a two-column monthly table.
+// 本月大事記總表：自動整合 timeline.json（獨立資安／重訊大事記）、news.json（新聞動態）與 events.json（事件時間軸），
+// 自動依來源網址去重，並以「左日期、右重點摘要」兩欄表格式呈現。
+// Monthly Digest table: combines timeline.json, news.json and events.json (deduped by source URL) in a two-column scannable layout.
+import timeline from '../data/timeline.json';
 import news from '../data/news.json';
 import events from '../data/events.json';
 import { t, categories, href, type Lang, type Category } from '../i18n/ui';
-import type { ImpactEvent } from '../types';
+import type { ImpactEvent, TimelineEntry } from '../types';
 import { safeUrl } from '../lib/url';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props {
+  lang: Lang;
+  compact?: boolean;
+  hideTitle?: boolean;
+}
+const { lang, compact = false, hideTitle = false } = Astro.props;
 const s = t(lang);
 
 interface DigestRow {
   month: string;       // YYYY-MM
   date: string;        // YYYY-MM-DD
-  dateLabel: string;   // e.g. 12 月 8 日 / Dec 8
-  kind: 'news' | 'event';
-  category: string;    // news category or 'event'
+  dateLabel: string;
+  kind: 'timeline' | 'news' | 'event';
+  category: string;    // news/timeline category or 'event'
   major: boolean;
+  tags: string[];
   headline: string;
   body: string;
   tagLabel: string;
   sourceName: string;
   sourceUrl?: string;
-  internalUrl: string;
+  internalUrl?: string;
   internalLabel?: string;
 }
 
-function fmtDigestDate(iso: string, endIso?: string): string {
+function fmtDigestDate(iso: string, endIso?: string | null): string {
   const [, mStr, dStr] = iso.split('-');
   const m = Number(mStr);
   const d = Number(dStr);
@@ -58,8 +64,29 @@ function fmtMonthLabel(ym: string): string {
 }
 
 const rows: DigestRow[] = [];
+const timelineUrls = new Set<string>();
 
-// 1. 匯入新聞動態 / Include stories from news.json
+// 1. 獨立大事記（timeline.json，優先顯示與附重點標籤）/ Standalone disclosures (timeline.json)
+for (const item of timeline as TimelineEntry[]) {
+  const srcUrl = safeUrl(item.source.url);
+  if (srcUrl) timelineUrls.add(srcUrl);
+  rows.push({
+    month: item.date.slice(0, 7),
+    date: item.date,
+    dateLabel: fmtDigestDate(item.date, item.endDate),
+    kind: 'timeline',
+    category: item.category,
+    major: true,
+    tags: item.tags ?? [],
+    headline: item.title[lang],
+    body: item.detail[lang],
+    tagLabel: s.digestTimelineTag,
+    sourceName: item.source.name,
+    sourceUrl: srcUrl,
+  });
+}
+
+// 2. 新聞動態（news.json）/ News stories
 for (const n of news) {
   rows.push({
     month: n.date.slice(0, 7),
@@ -68,43 +95,48 @@ for (const n of news) {
     kind: 'news',
     category: n.category,
     major: Boolean(n.hot),
+    tags: [],
     headline: n.title[lang],
     body: n.summary[lang],
     tagLabel: s.cat[n.category as Category],
     sourceName: n.source,
     sourceUrl: safeUrl(n.url),
-    internalUrl: `#news-${n.id}`,
+    internalUrl: compact ? `#news-${n.id}` : href(`${lang}/#news-${n.id}`),
   });
 }
 
-// 2. 匯入事件影響時間軸 / Include timeline milestones from events.json
+// 3. 事件影響時間軸（events.json，若同一出處已收錄於 timeline.json 則不重複）/ Event milestones (deduped against timeline.json)
 for (const e of events as ImpactEvent[]) {
   for (const u of e.updates) {
     if (u.upcoming) continue;
+    const srcUrl = safeUrl(u.source.url);
+    if (srcUrl && timelineUrls.has(srcUrl)) continue;
     rows.push({
       month: u.date.slice(0, 7),
       date: u.date,
-      dateLabel: fmtDigestDate(u.date, (u as { endDate?: string }).endDate),
+      dateLabel: fmtDigestDate(u.date, u.endDate),
       kind: 'event',
       category: 'event',
       major: true,
+      tags: [],
       headline: e.title[lang].split(/[：:]/)[0],
       body: u.text[lang],
       tagLabel: s.digestEventTag,
       sourceName: u.source.name,
-      sourceUrl: safeUrl(u.source.url),
+      sourceUrl: srcUrl,
       internalUrl: href(`${lang}/impact/#${e.id}`),
       internalLabel: s.digestEventLink,
     });
   }
 }
 
-// 預設新到舊，同日事件與焦點優先 / Default newest first; major items first within the same date
+// 預設新到舊，同日依「資安重訊 → 事件追蹤 → 焦點新聞」排序
+const kindRank = { timeline: 0, event: 1, news: 2 } as const;
 rows.sort(
   (a, b) =>
     b.date.localeCompare(a.date) ||
     Number(b.major) - Number(a.major) ||
-    (a.kind === b.kind ? 0 : a.kind === 'event' ? -1 : 1)
+    kindRank[a.kind] - kindRank[b.kind]
 );
 
 const monthCounts = new Map<string, number>();
@@ -114,14 +146,23 @@ for (const r of rows) {
 const months = [...monthCounts.keys()].sort((a, b) => b.localeCompare(a));
 const defaultMonth = months[0] ?? '';
 const colon = lang === 'en' ? ': ' : '：';
+const rowLimit = compact ? 6 : 0; // 0 = 獨立專頁顯示該月全部 / 0 = show entire month on standalone page
 ---
 {rows.length > 0 && (
-  <section class="panel digest" id="monthly-digest" aria-labelledby="digest-title" data-digest>
+  <section
+    class="panel digest"
+    id="monthly-digest"
+    aria-labelledby="digest-title"
+    data-digest
+    data-limit={String(rowLimit)}
+  >
     <div class="d-head">
-      <div>
-        <h2 id="digest-title">{s.digestTitle}</h2>
-        <p class="d-lede">{s.digestLede}</p>
-      </div>
+      {!hideTitle && (
+        <div>
+          <h2 id="digest-title">{s.digestTitle}</h2>
+          <p class="d-lede">{s.digestLede}</p>
+        </div>
+      )}
       <div class="d-months" role="group" aria-label={s.digestTitle}>
         {months.map((m) => (
           <button
@@ -148,6 +189,7 @@ const colon = lang === 'en' ? ': ' : '：';
 
     <div class="d-filters" role="group" aria-label={s.digestTitle}>
       <button type="button" class="f-btn" data-digest-filter="all" aria-pressed="true">{s.all}</button>
+      <button type="button" class="f-btn" data-digest-filter="timeline" aria-pressed="false">{s.digestTimelineTag}</button>
       <button type="button" class="f-btn" data-digest-filter="major" aria-pressed="false">{s.digestHighlights}</button>
       <button type="button" class="f-btn" data-digest-filter="event" aria-pressed="false">{s.digestEventTag}</button>
       {categories.map((c) => (
@@ -162,6 +204,7 @@ const colon = lang === 'en' ? ': ' : '：';
           data-month={r.month}
           data-date={r.date}
           data-idx={idx}
+          data-kind={r.kind}
           data-cat={r.category}
           data-major={r.major ? '1' : '0'}
           hidden={r.month !== defaultMonth}
@@ -171,17 +214,24 @@ const colon = lang === 'en' ? ': ' : '：';
           </div>
           <div class="d-content">
             <p class="d-text">
-              <a class="d-headline" href={r.internalUrl}>{r.headline}</a>{colon}{r.body}
+              {r.internalUrl ? (
+                <a class="d-headline" href={r.internalUrl}>{r.headline}</a>
+              ) : r.sourceUrl ? (
+                <a class="d-headline" href={r.sourceUrl} target="_blank" rel="noopener noreferrer">{r.headline}</a>
+              ) : (
+                <strong class="d-headline">{r.headline}</strong>
+              )}{colon}{r.body}
             </p>
             <p class="d-meta">
-              <span class:list={['d-tag', `t-${r.category}`]}>{r.tagLabel}</span>
+              <span class:list={['d-tag', r.kind === 'timeline' ? 't-timeline' : `t-${r.category}`]}>{r.tagLabel}</span>
               {r.kind === 'news' && r.major && <span class="d-hot">{s.hot}</span>}
+              {r.tags.map((tg) => <span class="d-key">{tg}</span>)}
               {r.sourceUrl ? (
                 <a class="d-src" href={r.sourceUrl} target="_blank" rel="noopener noreferrer">{r.sourceName}</a>
               ) : (
                 <span class="d-src">{r.sourceName}</span>
               )}
-              {r.internalLabel && (
+              {r.internalLabel && r.internalUrl && (
                 <a class="d-jump" href={r.internalUrl}>{r.internalLabel} →</a>
               )}
             </p>
@@ -191,7 +241,12 @@ const colon = lang === 'en' ? ': ' : '：';
     </ol>
 
     <p class="d-empty" data-digest-empty hidden>{s.digestEmpty}</p>
-    <button type="button" class="d-more" data-digest-more hidden></button>
+    <div class="d-foot">
+      <button type="button" class="d-more" data-digest-more hidden></button>
+      {compact && (
+        <a class="d-full" href={href(`${lang}/digest/`)}>{s.digestFullPage}</a>
+      )}
+    </div>
   </section>
 )}
 
@@ -241,13 +296,12 @@ const colon = lang === 'en' ? ': ' : '：';
     border-color: var(--ink);
   }
 
-  /* 兩欄速覽時間軸表：左欄粗體日期、右欄重點摘要 / Two-column scannable timeline table */
   .d-table { list-style: none; margin: 0; padding: 0; }
   .d-row {
     display: grid;
-    grid-template-columns: 7.2rem minmax(0, 1fr);
+    grid-template-columns: 7.4rem minmax(0, 1fr);
     gap: .35rem 1.25rem;
-    padding: .85rem .25rem;
+    padding: .85rem .35rem;
     border-top: 1px solid var(--line);
     align-items: baseline;
   }
@@ -272,7 +326,7 @@ const colon = lang === 'en' ? ': ' : '：';
     color: var(--ink);
     text-decoration: none;
   }
-  .d-headline:hover {
+  a.d-headline:hover {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -282,7 +336,7 @@ const colon = lang === 'en' ? ': ' : '：';
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: .25rem .6rem;
+    gap: .25rem .5rem;
     font-size: .8rem;
     color: var(--muted);
   }
@@ -293,6 +347,7 @@ const colon = lang === 'en' ? ': ' : '：';
     line-height: 1.55;
     border: 1px solid currentColor;
   }
+  .t-timeline { color: var(--alert); background: var(--alert-bg); }
   .t-event { color: var(--accent); background: var(--c-cloud-bg); }
   .t-security { color: var(--c-security); background: var(--c-security-bg); }
   .t-ai { color: var(--c-ai); background: var(--c-ai-bg); }
@@ -307,12 +362,27 @@ const colon = lang === 'en' ? ': ' : '：';
     padding: 0 .35rem;
     line-height: 1.55;
   }
+  .d-key {
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--bg);
+    border-bottom: 2px solid var(--alert);
+    border-radius: 3px 3px 0 0;
+    padding: 0 .35rem;
+    line-height: 1.5;
+  }
   .d-src { color: var(--muted); }
   .d-jump { color: var(--accent); font-weight: 500; text-decoration: none; }
   .d-jump:hover { text-decoration: underline; }
   .d-empty { color: var(--muted); margin: .75rem 0; }
-  .d-more {
+  .d-foot {
     margin-top: .75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1.25rem;
+  }
+  .d-more {
     font: inherit;
     font-size: .9rem;
     color: var(--accent);
@@ -323,6 +393,14 @@ const colon = lang === 'en' ? ': ' : '：';
     min-height: 2.5rem;
     cursor: pointer;
   }
+  .d-full {
+    font-size: .92rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    padding: .35rem 0;
+  }
+  .d-full:hover { text-decoration: underline; }
 
   @media (max-width: 600px) {
     .d-row { grid-template-columns: 1fr; gap: .2rem; padding: .75rem .15rem; }

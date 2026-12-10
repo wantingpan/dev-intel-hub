@@ -1,0 +1,154 @@
+[
+  {
+    "id": "tl-2026-11-23-bvshop",
+    "date": "2026-11-23",
+    "endDate": null,
+    "category": "security",
+    "tags": ["BVShop", "開店平台"],
+    "title": {
+      "zh-TW": "BVShop 更新進度",
+      "en": "BVShop incident update"
+    },
+    "detail": {
+      "zh-TW": "無法排除任何商家受影響的可能，保守將事件發生時平台內所有商家列入潛在影響範圍；業者強調這不代表已確認所有商家的資料都遭擷取，並呼籲全面啟用 2FA 與非台灣 IP 登入限制。",
+      "en": "Conservatively listed all merchants on the platform at the time as potentially affected while clarifying that not all merchant data was confirmed exfiltrated; urged 2FA and IP restrictions."
+    },
+    "source": {
+      "name": "BVShop 官方公告",
+      "url": "https://bvshop.tw/teachInfo/438"
+    }
+  },
+  {
+    "id": "tl-2026-11-24-propartner",
+    "date": "2026-11-24",
+    "endDate": null,
+    "category": "security",
+    "tags": ["葡萄王／葡眾", "統一資訊"],
+    "title": {
+      "zh-TW": "葡萄王代子公司葡眾發布重大訊息",
+      "en": "Grape King discloses Pro-Partner vendor incident"
+    },
+    "detail": {
+      "zh-TW": "接獲委外服務廠商「統一資訊」通知，葡眾經加密的會員資料遭未經授權異常存取，是否受影響及範圍尚無法釐清，已啟動資安應變並發簡訊提醒會員防詐。",
+      "en": "Notified by outsourced vendor President Information Corp. of unauthorized access to encrypted member data; impact scope under investigation, with anti-scam alerts sent to members."
+    },
+    "source": {
+      "name": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6672202"
+    }
+  },
+  {
+    "id": "tl-2026-11-24-tcat",
+    "date": "2026-11-24",
+    "endDate": null,
+    "category": "security",
+    "tags": ["統一速達", "黑貓宅急便", "摩奇創意"],
+    "title": {
+      "zh-TW": "統一速達證實黑貓宅急便委外系統外洩",
+      "en": "Black Cat Delivery confirms vendor backend breach"
+    },
+    "detail": {
+      "zh-TW": "黑貓宅急便委外系統廠商「摩奇創意」的後台遭未經授權存取，導致官網預約寄件民眾的個資外洩，統一速達已發簡訊通知提醒防範假客服詐騙。",
+      "en": "Unauthorized backend access at outsourced vendor Moki Creative exposed personal data of customers who used Black Cat Delivery's online pickup booking; SMS warnings issued."
+    },
+    "source": {
+      "name": "上報",
+      "url": "https://www.upmedia.mg/tw/focus/comprehensive/275228"
+    }
+  },
+  {
+    "id": "tl-2026-11-24-paynow",
+    "date": "2026-11-24",
+    "endDate": null,
+    "category": "security",
+    "tags": ["PayNow", "WACA", "電子發票"],
+    "title": {
+      "zh-TW": "PayNow 電子發票外洩波及多家品牌與 WACA 商家",
+      "en": "PayNow e-invoice exposure impacts merchants and WACA stores"
+    },
+    "detail": {
+      "zh-TW": "香帥蛋糕公開 PayNow 於 11 月 23 日發給商家的事件說明，一事製菓、開店平台 WACA 亦發布公告；PayNow 遭異常自動化存取估波及約 500 家商家與 281 萬張電子發票（不含信用卡號）。",
+      "en": "Merchants including Xiang Shuai Cake and platform WACA published advisories after automated access hit PayNow, impacting ~500 merchants and 2.81M e-invoices (no card numbers)."
+    },
+    "source": {
+      "name": "蕃新聞",
+      "url": "https://n.yam.com/Article/20261203598653"
+    }
+  },
+  {
+    "id": "tl-2026-11-25-ttfb",
+    "date": "2026-11-25",
+    "endDate": null,
+    "category": "security",
+    "tags": ["瓦城／泰味國際", "雲端發票"],
+    "title": {
+      "zh-TW": "瓦城代子公司泰味國際發布重大訊息",
+      "en": "TTFB discloses subsidiary cloud e-invoice incident"
+    },
+    "detail": {
+      "zh-TW": "接獲委外購物網站服務廠商通知，委外雲端發票平台近期發現異常資料存取，初步清查影響 290 人；重大訊息未揭露廠商名稱。",
+      "en": "Notified by its outsourced e-commerce vendor of abnormal access on a third-party cloud e-invoice platform affecting 290 customers; vendor name not disclosed in the filing."
+    },
+    "source": {
+      "name": "經濟日報",
+      "url": "https://money.udn.com/money/story/5612/9902210"
+    }
+  },
+  {
+    "id": "tl-2026-11-25-inline",
+    "date": "2026-11-25",
+    "endDate": "2026-11-26",
+    "category": "security",
+    "tags": ["inline（樂排）", "訂位平台"],
+    "title": {
+      "zh-TW": "餐廳訂位平台 inline（樂排）遭外部攻擊",
+      "en": "Dining booking platform inline suffers external attack"
+    },
+    "detail": {
+      "zh-TW": "系統自 11 月 25 日起遭外部攻擊，26 日盤查發現部分訂位資料遭未經授權存取，事後發布事件公告並開放消費者查詢受影響情形。",
+      "en": "Attacked starting Nov 25; investigation on Nov 26 confirmed unauthorized access to partial reservation records, followed by public notice and a customer lookup portal."
+    },
+    "source": {
+      "name": "知新聞",
+      "url": "https://www.knews.com.tw/news/B354ECA12C349D5844B25CE3379CA0A5"
+    }
+  },
+  {
+    "id": "tl-2026-11-27-wanjiafu",
+    "date": "2026-11-27",
+    "endDate": null,
+    "category": "security",
+    "tags": ["萬家福", "康達盛通生活（統一集團）", "網購系統"],
+    "title": {
+      "zh-TW": "量販店萬家福（康達盛通生活）通知會員網購遭攻擊",
+      "en": "Wanjiafu (Uni-President Group) notifies members of e-commerce attack"
+    },
+    "detail": {
+      "zh-TW": "系統委外廠商發現網購系統遭攻擊，部分會員及訂單資料可能遭不當擷取，未發現信用卡卡號、銀行帳戶等金融資料外洩；官網會員登入與線上購物暫停維護，委外廠商名稱未公開。",
+      "en": "Outsourced e-commerce system was attacked, potentially exposing member and order data (no payment credentials); online login and shopping suspended for maintenance."
+    },
+    "source": {
+      "name": "ETtoday",
+      "url": "https://www.ettoday.net/news/20261127/3279658.htm"
+    }
+  },
+  {
+    "id": "tl-2026-11-29-wowprime",
+    "date": "2026-11-29",
+    "endDate": null,
+    "category": "security",
+    "tags": ["王品", "委外訂位"],
+    "title": {
+      "zh-TW": "王品發布重大訊息：委外訂位系統異常存取",
+      "en": "Wowprime discloses abnormal access at reservation vendor"
+    },
+    "detail": {
+      "zh-TW": "委外訂位服務廠商的系統發現異常資料存取，影響 11 位顧客約 5 個月前的部分歷史訂位紀錄，不涉及近期與未來訂位；網路訂位照常運作。",
+      "en": "An outsourced reservation vendor reported abnormal access affecting 11 customers' five-month-old historical booking records; recent and upcoming reservations were unaffected."
+    },
+    "source": {
+      "name": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6675024"
+    }
+  }
+]

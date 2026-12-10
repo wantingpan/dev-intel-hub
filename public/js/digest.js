@@ -1,10 +1,10 @@
-// 本月大事記：月份切換、分類篩選、排序切換與展開全部（獨立檔案，符合 CSP script-src 'self'）
-// Monthly digest: month switcher, category filter, sort order toggle and show-all (CSP-safe)
+// 本月大事記：月份切換、來源與分類篩選、排序切換與展開全部（獨立檔案，符合 CSP script-src 'self'）
+// Monthly digest: month switcher, source/category filter, sort order toggle and show-all (CSP-safe)
 (function () {
-  var LIMIT = 12;
   document.querySelectorAll('[data-digest]').forEach(function (sec) {
     var list = sec.querySelector('[data-digest-list]');
     if (!list) return;
+    var limit = Number(sec.getAttribute('data-limit') || '0');
     var monthBtns = sec.querySelectorAll('[data-digest-month]');
     var filterBtns = sec.querySelectorAll('[data-digest-filter]');
     var sortBtn = sec.querySelector('[data-digest-sort]');
@@ -18,7 +18,7 @@
     });
     var activeFilter = 'all';
     var sortDir = 'desc';
-    var expanded = false;
+    var expanded = limit <= 0;
     var isEn = document.documentElement.lang === 'en';
 
     function sortRows() {
@@ -35,10 +35,12 @@
       var matched = 0;
       rows.forEach(function (r) {
         var mOk = !activeMonth || r.getAttribute('data-month') === activeMonth;
+        var kind = r.getAttribute('data-kind') || '';
         var cat = r.getAttribute('data-cat') || '';
         var major = r.getAttribute('data-major') === '1';
         var fOk =
           activeFilter === 'all' ||
+          (activeFilter === 'timeline' && kind === 'timeline') ||
           (activeFilter === 'major' && major) ||
           cat === activeFilter;
         if (!mOk || !fOk) {
@@ -46,11 +48,11 @@
           return;
         }
         matched++;
-        r.hidden = !expanded && matched > LIMIT;
+        r.hidden = limit > 0 && !expanded && matched > limit;
       });
       if (empty) empty.hidden = matched > 0;
       if (moreBtn) {
-        var rest = matched - LIMIT;
+        var rest = limit > 0 ? matched - limit : 0;
         if (!expanded && rest > 0) {
           moreBtn.hidden = false;
           moreBtn.textContent = isEn ? 'Show ' + rest + ' more' : '展開其餘 ' + rest + ' 筆';
@@ -63,7 +65,7 @@
     monthBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         activeMonth = btn.getAttribute('data-digest-month') || '';
-        expanded = false;
+        expanded = limit <= 0;
         monthBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === btn)); });
         apply();
       });
@@ -72,7 +74,7 @@
     filterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         activeFilter = btn.getAttribute('data-digest-filter') || 'all';
-        expanded = false;
+        expanded = limit <= 0;
         filterBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === btn)); });
         apply();
       });

@@ -31,6 +31,17 @@ export interface ImpactEvent {
 }
 export type SourceType = 'official' | 'media' | 'secondary';
 
+export interface TimelineEntry {
+  id: string;
+  date: string;
+  endDate: string | null;
+  category: 'industry' | 'ai' | 'lang' | 'cloud' | 'security';
+  tags: string[];
+  title: T;
+  detail: T;
+  source: Src;
+}
+
 export interface GlossaryTerm {
   id: string;
   category: 'industry' | 'ai' | 'lang' | 'cloud' | 'security';

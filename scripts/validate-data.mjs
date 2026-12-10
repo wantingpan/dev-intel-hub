@@ -102,6 +102,22 @@ for (const e of load('events.json')) {
   for (const [i, d] of (e.disputes ?? []).entries()) checkDispute(`${w}.disputes[${i}]`, d);
 }
 
+// 獨立大事記時間軸 / Standalone timeline digest entries
+const timelineIds = new Set();
+for (const item of load('timeline.json')) {
+  const w = `timeline.json#${item.id}`;
+  if (!/^[a-z0-9-]+$/.test(item.id ?? '')) errors.push(`${w}: id must use lowercase letters, digits and hyphens`);
+  if (timelineIds.has(item.id)) errors.push(`${w}: duplicate id`);
+  timelineIds.add(item.id);
+  if (!isDate(item.date)) errors.push(`${w}: date must be YYYY-MM-DD`);
+  if (item.endDate !== null && !isDate(item.endDate)) errors.push(`${w}: endDate must be YYYY-MM-DD or null`);
+  if (!categories.includes(item.category)) errors.push(`${w}: unknown category "${item.category}"`);
+  if (!Array.isArray(item.tags)) errors.push(`${w}: tags must be an array`);
+  checkText(`${w}.title`, item.title);
+  checkText(`${w}.detail`, item.detail);
+  checkUrl(`${w}.source`, item.source?.url);
+}
+
 // 名詞小教室 / Glossary
 const glossary = load('glossary.json');
 const termIds = new Set();

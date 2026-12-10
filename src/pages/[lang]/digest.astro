@@ -1,0 +1,26 @@
+---
+// 獨立「本月大事」專頁：整頁呈現兩欄表格式大事記總表（整合 timeline.json + news.json + events.json）
+// Standalone Monthly Digest page: full two-column scannable timeline table combining timeline.json, news.json and events.json.
+import Base from '../../layouts/Base.astro';
+import MonthlyDigest from '../../components/MonthlyDigest.astro';
+import { langs, t, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+---
+<Base lang={lang} page="digest" title={s.digestTitle}>
+  <header class="digest-page-head">
+    <h1>{s.digestTitle}</h1>
+    <p class="lede">{s.digestLede}</p>
+  </header>
+  <MonthlyDigest lang={lang} hideTitle />
+</Base>
+
+<style>
+  .digest-page-head { margin: .5rem 0 1rem; }
+  h1 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); font-weight: 600; letter-spacing: -0.01em; }
+</style>
