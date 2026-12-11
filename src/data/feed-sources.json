@@ -28,15 +28,20 @@
     { "id": "simonw", "name": "Simon Willison's Weblog", "group": "ai", "lang": "en", "mode": "all", "feedUrl": "https://simonwillison.net/atom/everything/", "siteUrl": "https://simonwillison.net/" },
     { "id": "openai", "name": "OpenAI News", "group": "ai", "lang": "en", "mode": "all", "feedUrl": "https://openai.com/news/rss.xml", "siteUrl": "https://openai.com/news/" },
     { "id": "huggingface", "name": "Hugging Face Blog", "group": "ai", "lang": "en", "mode": "all", "feedUrl": "https://huggingface.co/blog/feed.xml", "siteUrl": "https://huggingface.co/blog" },
+    { "id": "techcrunch", "name": "TechCrunch", "group": "ai", "lang": "en", "mode": "filter", "feedUrl": "https://techcrunch.com/feed/", "siteUrl": "https://techcrunch.com/" },
 
     { "id": "cisa-advisories", "name": "CISA Advisories (US)", "group": "security", "lang": "en", "mode": "all", "feedUrl": "https://www.cisa.gov/cybersecurity-advisories/all.xml", "siteUrl": "https://www.cisa.gov/news-events/cybersecurity-advisories" },
     { "id": "cisa-news", "name": "CISA Official News (US)", "group": "security", "lang": "en", "mode": "all", "feedUrl": "https://www.cisa.gov/news.xml", "siteUrl": "https://www.cisa.gov/news-events/news" },
     { "id": "cert-cc", "name": "CERT/CC Vulnerability Notes (US)", "group": "security", "lang": "en", "mode": "all", "feedUrl": "https://kb.cert.org/vulfeed/", "siteUrl": "https://kb.cert.org/vuls/" },
+    { "id": "twcert-news", "name": "TWCERT/CC 台灣資安警訊", "group": "security", "lang": "zh-TW", "mode": "all", "feedUrl": "https://www.twcert.org.tw/tw/rss-104-1.xml", "siteUrl": "https://www.twcert.org.tw/tw/lp-104-1.html" },
     { "id": "thehackernews", "name": "The Hacker News", "group": "security", "lang": "en", "mode": "filter", "feedUrl": "https://feeds.feedburner.com/TheHackersNews", "siteUrl": "https://thehackernews.com/" },
     { "id": "krebs", "name": "Krebs on Security", "group": "security", "lang": "en", "mode": "all", "feedUrl": "https://krebsonsecurity.com/feed/", "siteUrl": "https://krebsonsecurity.com/" },
     { "id": "mssecurity", "name": "Microsoft Security Blog", "group": "security", "lang": "en", "mode": "all", "feedUrl": "https://www.microsoft.com/en-us/security/blog/feed/", "siteUrl": "https://www.microsoft.com/en-us/security/blog/" },
 
-    { "id": "ithome", "name": "iThome", "group": "taiwan", "lang": "zh-TW", "mode": "filter", "feedUrl": "https://www.ithome.com.tw/rss", "siteUrl": "https://www.ithome.com.tw/" }
+    { "id": "ithome", "name": "iThome", "group": "taiwan", "lang": "zh-TW", "mode": "filter", "feedUrl": "https://www.ithome.com.tw/rss", "siteUrl": "https://www.ithome.com.tw/" },
+    { "id": "inside", "name": "INSIDE 硬塞的網路趨勢觀察", "group": "taiwan", "lang": "zh-TW", "mode": "filter", "feedUrl": "https://www.inside.com.tw/feed/rss", "siteUrl": "https://www.inside.com.tw/" },
+    { "id": "technews", "name": "科技新報 TechNews", "group": "taiwan", "lang": "zh-TW", "mode": "filter", "feedUrl": "https://technews.tw/feed/", "siteUrl": "https://technews.tw/" },
+    { "id": "mashdigi", "name": "Mashdigi", "group": "taiwan", "lang": "zh-TW", "mode": "filter", "feedUrl": "https://mashdigi.com/feed/", "siteUrl": "https://mashdigi.com/" }
   ],
   "interests": [
     {
@@ -66,8 +71,8 @@
     {
       "id": "ai",
       "name": { "zh-TW": "AI", "en": "AI" },
-      "keywords": ["LLM", "Claude", "GPT", "AI agent", "agentic", "Copilot", "MCP", "OpenAI", "Anthropic", "人工智慧"],
-      "caseSensitive": []
+      "keywords": ["LLM", "Claude", "GPT", "Gemini", "Muse", "Meta", "DeepSeek", "Grok", "AI agent", "agentic", "Copilot", "MCP", "OpenAI", "Anthropic", "Nvidia", "AI代理", "人工智慧", "生成式", "模型", "台灣開放", "在台開放"],
+      "caseSensitive": ["AI"]
     },
     {
       "id": "architecture",

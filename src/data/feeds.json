@@ -4,6 +4,14 @@
       "id": "hn",
       "items": [
         {
+          "title": "Artex: AI autonomous penetration testing system",
+          "url": "https://github.com/BaaRai/ARTEX",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
           "title": "The vulnerability flood is 40 years of technical debt [pdf]",
           "url": "https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf",
           "date": "2026-12-11",
@@ -22,26 +30,16 @@
       ],
       "more": [
         {
-          "title": "pi_agent_rust – Native AI coding agent CLI written in Rust",
-          "url": "https://github.com/Dicklesworthstone/pi_agent_rust",
-          "date": "2026-12-11",
-          "matches": []
-        },
-        {
           "title": "Artex: AI autonomous penetration testing system",
           "url": "https://github.com/BaaRai/ARTEX",
           "date": "2026-12-11",
-          "matches": []
+          "matches": [
+            "ai"
+          ]
         },
         {
           "title": "Breaking HDCP 2.x – Part 1: Keys in the Firmware",
           "url": "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html",
-          "date": "2026-12-11",
-          "matches": []
-        },
-        {
-          "title": "Foreign Hackers Reportedly Breached U.S. Cyber Command",
-          "url": "https://www.forbes.com/sites/maryroeloffs/2026/12/10/foreign-hackers-reportedly-breached-us-cyber-command/",
           "date": "2026-12-11",
           "matches": []
         },
@@ -80,6 +78,18 @@
           "url": "https://wiki.tcl-lang.org/page/MyTcl+2",
           "date": "2026-12-11",
           "matches": []
+        },
+        {
+          "title": "German restaurant serves up the full grandma experience",
+          "url": "https://apnews.com/article/germany-restaurant-grandma-kitchen-1054ef17ad8dcc039f136046e5ed72c9",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "Attention really is all you need",
+          "url": "https://nickalexander.org/attention-really-is-all-you-need.html",
+          "date": "2026-12-11",
+          "matches": []
         }
       ]
     },
@@ -112,6 +122,12 @@
         }
       ],
       "more": [
+        {
+          "title": "Formal Methods Theater",
+          "url": "https://buttondown.com/hillelwayne/archive/formal-methods-theater/",
+          "date": "2026-12-11",
+          "matches": []
+        },
         {
           "title": "VAGUE Desktop Project",
           "url": "https://vague-desktop.org/",
@@ -167,12 +183,6 @@
           "matches": [
             "security"
           ]
-        },
-        {
-          "title": "CertCheck: Firefox extension to quickly identify websites using ECC P-256",
-          "url": "https://addons.mozilla.org/en-US/firefox/addon/certchecker/",
-          "date": "2026-12-11",
-          "matches": []
         }
       ]
     },
@@ -180,24 +190,24 @@
       "id": "devto",
       "items": [
         {
-          "title": "Modeling 195-Country Trademark Timelines and EU 25-Country EPR Rules as Read-Only MCP Resources",
-          "url": "https://dev.to/mike_ng_b84356eec927e0786/modeling-195-country-trademark-timelines-and-eu-25-country-epr-rules-as-read-only-mcp-resources-5bmf",
+          "title": "Your AI Agents Are Busy. Why Is Nothing Getting Finished?",
+          "url": "https://dev.to/suirindo/your-ai-agents-are-busy-why-is-nothing-getting-finished-3f28",
           "date": "2026-12-11",
           "matches": [
             "ai"
           ]
         },
         {
-          "title": "Google Gemini Ads: How LLM Contextual Targeting Changes AI Engineering Forever",
-          "url": "https://dev.to/claudecraftai/google-gemini-ads-how-llm-contextual-targeting-changes-ai-engineering-forever-leb",
+          "title": "Your AI Agent Was Canceled. Can It Still Write?",
+          "url": "https://dev.to/suirindo/your-ai-agent-was-canceled-can-it-still-write-1lam",
           "date": "2026-12-11",
           "matches": [
             "ai"
           ]
         },
         {
-          "title": "Surfacing Agentic AI Pilot Burnout and Tech Debt Without Formal Authority",
-          "url": "https://dev.to/denlava/surfacing-agentic-ai-pilot-burnout-and-tech-debt-without-formal-authority-35h6",
+          "title": "AI Coding Harnesses Are Hitting Functional Parity",
+          "url": "https://dev.to/jamie_duncan_3738b0805ed5/ai-coding-harnesses-are-hitting-functional-parity-5h52",
           "date": "2026-12-11",
           "matches": [
             "ai"
@@ -206,72 +216,72 @@
       ],
       "more": [
         {
-          "title": "TIL: The Four-Piece Evidence Kit for GBase Database Anomaly Reporting",
-          "url": "https://dev.to/mmllllzcn/til-the-four-piece-evidence-kit-for-gbase-database-anomaly-reporting-11oa",
+          "title": "My deadline agent was fast, cached, and wrong",
+          "url": "https://dev.to/dswenterprises/my-deadline-agent-was-fast-cached-and-wrong-jdh",
           "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "Where to Launch and Promote Your Indie App for Free in Korea and Asia (2026 Guide)",
-          "url": "https://dev.to/cpcai_studio/where-to-launch-and-promote-your-indie-app-for-free-in-korea-and-asia-2026-guide-3fhg",
+          "title": "The Output Contract: From \"What\" to \"Done When\"",
+          "url": "https://dev.to/skill123/the-output-contract-from-what-to-done-when-epd",
           "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "Modeling 195-Country Trademark Timelines and EU 25-Country EPR Rules as Read-Only MCP Resources",
-          "url": "https://dev.to/mike_ng_b84356eec927e0786/modeling-195-country-trademark-timelines-and-eu-25-country-epr-rules-as-read-only-mcp-resources-5bmf",
+          "title": "Your AI Agents Are Busy. Why Is Nothing Getting Finished?",
+          "url": "https://dev.to/suirindo/your-ai-agents-are-busy-why-is-nothing-getting-finished-3f28",
           "date": "2026-12-11",
           "matches": [
             "ai"
           ]
         },
         {
-          "title": "Google Gemini Ads: How LLM Contextual Targeting Changes AI Engineering Forever",
-          "url": "https://dev.to/claudecraftai/google-gemini-ads-how-llm-contextual-targeting-changes-ai-engineering-forever-leb",
+          "title": "Your AI Agent Was Canceled. Can It Still Write?",
+          "url": "https://dev.to/suirindo/your-ai-agent-was-canceled-can-it-still-write-1lam",
           "date": "2026-12-11",
           "matches": [
             "ai"
           ]
         },
         {
-          "title": "TIL: Understanding sqlhosts Entries and DBSERVERNAME in GBase Database",
-          "url": "https://dev.to/mmllllzcn/til-understanding-sqlhosts-entries-and-dbservername-in-gbase-database-k33",
+          "title": "ex-mark1: An E-commerce API in Express",
+          "url": "https://dev.to/thedarkartist/ex-mark1-an-e-commerce-api-in-express-2h",
           "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "Surfacing Agentic AI Pilot Burnout and Tech Debt Without Formal Authority",
-          "url": "https://dev.to/denlava/surfacing-agentic-ai-pilot-burnout-and-tech-debt-without-formal-authority-35h6",
+          "title": "AI Coding Harnesses Are Hitting Functional Parity",
+          "url": "https://dev.to/jamie_duncan_3738b0805ed5/ai-coding-harnesses-are-hitting-functional-parity-5h52",
           "date": "2026-12-11",
           "matches": [
             "ai"
           ]
         },
         {
-          "title": "Node.js 2026 User Profile Metadata API Approach: Update Auth Safely Against Login Abuse",
-          "url": "https://dev.to/brockfletcher1438/nodejs-2026-user-profile-metadata-api-approach-update-auth-safely-against-login-abuse-bg4",
+          "title": "Certified Mail API: Send USPS Certified Mail from Code",
+          "url": "https://dev.to/mailmanapi/certified-mail-api-send-usps-certified-mail-from-code-2bd",
           "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "Presence Snapshot Threat Modeling: Controls for Helpdesk Chat Fan-Out",
-          "url": "https://dev.to/rivenor85/presence-snapshot-threat-modeling-controls-for-helpdesk-chat-fan-out-afc",
+          "title": "Python Service Discovery: Registry over DNS Records for Auditable Fintech Cutovers",
+          "url": "https://dev.to/prestoncole1111/python-service-discovery-registry-over-dns-records-for-auditable-fintech-cutovers-44jk",
           "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "Claude Code engineering guide: install, pricing, API keys, usage & workflows",
-          "url": "https://dev.to/developervinay1/claude-code-engineering-guide-install-pricing-api-keys-usage-workflows-5gkh",
+          "title": "GLM-5.3-Flash: โมเดล 320B สัญญา MIT ที่เปิดภาพและวิดีโอได้ แต่รันบนเครื่องเดียวยาก",
+          "url": "https://dev.to/sarantoon/glm-53-flash-omedl-320b-sayyaa-mit-thiiepidphaaphaelawidiioaid-aetranbnekhruuengediiywyaak-hak",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "I Pointed an AI Coding Agent at a Tank Battle. It Wrote the Commander.",
+          "url": "https://dev.to/johnelectrondev/i-pointed-an-ai-coding-agent-at-a-tank-battle-it-wrote-the-commander-b46",
           "date": "2026-12-11",
           "matches": [
             "ai"
           ]
-        },
-        {
-          "title": "Automatización CI/CD y despliegue en la nube de un chatbot SQL inteligente con Node.js",
-          "url": "https://dev.to/majo_coa0922/automatizacion-cicd-y-despliegue-en-la-nube-de-un-chatbot-sql-inteligente-con-nodejs-10g4",
-          "date": "2026-12-11",
-          "matches": []
         }
       ]
     },
@@ -323,7 +333,8 @@
           "url": "https://devblogs.microsoft.com/dotnet/jellyfin-semantic-search-dotnet-ai-stack/",
           "date": "2026-12-08",
           "matches": [
-            "dotnet"
+            "dotnet",
+            "ai"
           ]
         }
       ],
@@ -372,7 +383,9 @@
           "title": "Engineering AI Discover",
           "url": "https://netflixtechblog.com/engineering-ai-discover-e244944cdc38",
           "date": "2026-11-18",
-          "matches": []
+          "matches": [
+            "ai"
+          ]
         }
       ],
       "more": []
@@ -580,6 +593,107 @@
       "more": []
     },
     {
+      "id": "techcrunch",
+      "items": [
+        {
+          "title": "Nvidia’s stock gives back its Huang bump entirely",
+          "url": "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "Here is Jensen Huang’s plan to stop Nvidia chip diversion",
+          "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "Google engineer resigns over ‘reckless pace of AI development’",
+          "url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        }
+      ],
+      "more": [
+        {
+          "title": "Nvidia’s stock gives back its Huang bump entirely",
+          "url": "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "It shouldn’t be this easy to launch an online smear campaign",
+          "url": "https://techcrunch.com/2026/12/10/it-shouldnt-be-this-easy-to-launch-an-online-smear-campaign/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "StrictlyVC’s going to the Googleplex: Join Astro Teller and Gideon Yu February 4",
+          "url": "https://techcrunch.com/2026/12/10/strictlyvcs-going-to-the-googleplex-join-astro-teller-and-gideon-yu-february-4/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "Runlayer nabs $90M from Iconiq, Satya Nadella, and Mustafa Suleyman",
+          "url": "https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "Rocket Money promised subscription savings. Now it’s paying $27.5M to settle FTC claims",
+          "url": "https://techcrunch.com/2026/12/10/rocket-money-promised-subscription-savings-now-its-paying-27-5m-to-settle-ftc-claims/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "Here is Jensen Huang’s plan to stop Nvidia chip diversion",
+          "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "Google engineer resigns over ‘reckless pace of AI development’",
+          "url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "AI fintech Rogo hits $3.75B valuation 8 months after its last mega-raise",
+          "url": "https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise/",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "FBI data breach exposed personal information of 100,000 people, lawmaker says",
+          "url": "https://techcrunch.com/2026/12/10/fbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says/",
+          "date": "2026-12-11",
+          "matches": [
+            "security"
+          ]
+        },
+        {
+          "title": "Allstate’s website is down again, while agents complain of continued outages",
+          "url": "https://techcrunch.com/2026/12/10/allstates-website-is-down-again-while-agents-complain-of-continued-outages/",
+          "date": "2026-12-11",
+          "matches": []
+        }
+      ]
+    },
+    {
       "id": "cisa-advisories",
       "items": [
         {
@@ -658,6 +772,33 @@
       "more": []
     },
     {
+      "id": "twcert-news",
+      "items": [
+        {
+          "title": "因應微軟IIS/ASP.NET重大遠端程式碼執行漏洞(CVE-2026-142748)，資安院呼籲各界儘速盤點並完成安全性更新",
+          "url": "https://www.twcert.org.tw/tw/cp-104-11573-5a952-1.html",
+          "date": "2026-12-10",
+          "matches": [
+            "dotnet",
+            "security"
+          ]
+        },
+        {
+          "title": "TWCERT/CC已通知國內疑似受Operation ShadowCloud攻擊行動影響之組織，持續掌握事件發展",
+          "url": "https://www.twcert.org.tw/tw/cp-104-11514-17781-1.html",
+          "date": "2026-12-04",
+          "matches": []
+        },
+        {
+          "title": "Google行事曆邀請暗藏釣魚攻擊，多因子驗證仍難防帳號劫持",
+          "url": "https://www.twcert.org.tw/tw/cp-104-11504-5a391-1.html",
+          "date": "2026-11-30",
+          "matches": []
+        }
+      ],
+      "more": []
+    },
+    {
       "id": "thehackernews",
       "items": [
         {
@@ -673,7 +814,8 @@
           "url": "https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html",
           "date": "2026-12-11",
           "matches": [
-            "security"
+            "security",
+            "ai"
           ]
         },
         {
@@ -705,7 +847,8 @@
           "url": "https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html",
           "date": "2026-12-11",
           "matches": [
-            "security"
+            "security",
+            "ai"
           ]
         },
         {
@@ -738,7 +881,9 @@
           "title": "Hackers Turn OpenCode AI Coding Agent Into an Attack Tool Using Fake CAPTCHAs",
           "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
           "date": "2026-12-10",
-          "matches": []
+          "matches": [
+            "ai"
+          ]
         },
         {
           "title": "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
@@ -797,7 +942,9 @@
           "title": "ClickFix campaign targets crypto users with AI coding agent",
           "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
           "date": "2026-12-09",
-          "matches": []
+          "matches": [
+            "ai"
+          ]
         },
         {
           "title": "What’s new in Microsoft Security: December 2026",
@@ -812,6 +959,14 @@
       "id": "ithome",
       "items": [
         {
+          "title": "ServiceNow推出開源CSP協定，讓AI代理人共享解決問題的經驗",
+          "url": "https://www.ithome.com.tw/news/181215",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
           "title": "Anthropic導入WAG授權機制，讓AI代理以獨立身分存取企業系統",
           "url": "https://www.ithome.com.tw/news/181172",
           "date": "2026-12-11",
@@ -824,16 +979,8 @@
           "url": "https://www.ithome.com.tw/news/181159",
           "date": "2026-12-11",
           "matches": [
-            "security"
-          ]
-        },
-        {
-          "title": "CrowdStrike示警NemesIIS漏洞利用肆虐全球，駭客藉此竊取ASP.NET機器金鑰",
-          "url": "https://www.ithome.com.tw/news/181195",
-          "date": "2026-12-10",
-          "matches": [
-            "dotnet",
-            "security"
+            "security",
+            "ai"
           ]
         }
       ],
@@ -842,7 +989,9 @@
           "title": "ServiceNow推出開源CSP協定，讓AI代理人共享解決問題的經驗",
           "url": "https://www.ithome.com.tw/news/181215",
           "date": "2026-12-11",
-          "matches": []
+          "matches": [
+            "ai"
+          ]
         },
         {
           "title": "Anthropic導入WAG授權機制，讓AI代理以獨立身分存取企業系統",
@@ -863,7 +1012,8 @@
           "url": "https://www.ithome.com.tw/news/181159",
           "date": "2026-12-11",
           "matches": [
-            "security"
+            "security",
+            "ai"
           ]
         },
         {
@@ -893,13 +1043,17 @@
           "title": "Niantic Spatial推出空間智慧模型Vega，加速真實世界3D重建",
           "url": "https://www.ithome.com.tw/news/181198",
           "date": "2026-12-10",
-          "matches": []
+          "matches": [
+            "ai"
+          ]
         },
         {
           "title": "Meta Muse AI代理人在臺灣上線，整合到FB、Messenger",
           "url": "https://www.ithome.com.tw/news/181196",
           "date": "2026-12-10",
-          "matches": []
+          "matches": [
+            "ai"
+          ]
         },
         {
           "title": "NemesIIS漏洞攻擊活動迅速擴大，已波及逾2,200臺主機，超過2,000個組織受影響",
@@ -910,7 +1064,310 @@
           ]
         }
       ]
+    },
+    {
+      "id": "inside",
+      "items": [
+        {
+          "title": "Nvidia 季報稱台灣出貨「有可能」違反出口規定面臨大額罰款",
+          "url": "https://www.inside.com.tw/article/43135-nvidia-10-q-taiwan-shipments-review-fines-reasonably-possible-material-megaspeed-sec-doj-commerce",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "把 AI 錄音放進耳機盒！Nothing Ear (note) ，美國售價 199 美元起，訂閱方案同步公布",
+          "url": "https://www.inside.com.tw/article/43134-nothing-ear-note-ai-recording-earbuds-case-super-mic-essential-subscription-199-usd",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "Adobe FY26 營收 266.4 億美元，AI-first 營收逾 4.5 億美元，明年訂閱業務改分三類",
+          "url": "https://www.inside.com.tw/article/43133-adobe-fy26-ai-first-revenue-450-million-fy27-three-subscription-categories-creativity-productivity-cxo",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        }
+      ],
+      "more": [
+        {
+          "title": "Spotify 裁員約 400 人、占員工約 5%，擬關閉荷蘭辦公室並重整領導層",
+          "url": "https://www.inside.com.tw/article/43142-spotify-lays-off-400-five-percent-netherlands-office-250-more-roles-2027-leadership-restructuring",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "Nvidia 季報稱台灣出貨「有可能」違反出口規定面臨大額罰款",
+          "url": "https://www.inside.com.tw/article/43135-nvidia-10-q-taiwan-shipments-review-fines-reasonably-possible-material-megaspeed-sec-doj-commerce",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "把 AI 錄音放進耳機盒！Nothing Ear (note) ，美國售價 199 美元起，訂閱方案同步公布",
+          "url": "https://www.inside.com.tw/article/43134-nothing-ear-note-ai-recording-earbuds-case-super-mic-essential-subscription-199-usd",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "物聯智慧引進印度安防龍頭 Aditya Infotech為策略股東",
+          "url": "https://www.inside.com.tw/article/43143-Aditya%20Infotech",
+          "date": "2026-12-10",
+          "matches": []
+        },
+        {
+          "title": "Adobe FY26 營收 266.4 億美元，AI-first 營收逾 4.5 億美元，明年訂閱業務改分三類",
+          "url": "https://www.inside.com.tw/article/43133-adobe-fy26-ai-first-revenue-450-million-fy27-three-subscription-categories-creativity-productivity-cxo",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "當 AI 算力走向邊緣端，為什麼機器人仍然需要雲端？AWS 解讀 Physical AI 商機",
+          "url": "https://www.inside.com.tw/article/43141-aws-reinvent-2026-physical-ai-cloud-edge-computing",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "傳南韓最大海外併購！三星電子 145 億美元全現金收購 Modexus，瞄準全球資料中心冷卻市場",
+          "url": "https://www.inside.com.tw/article/43140-samsung-modexus-acquisition-data-center-cooling",
+          "date": "2026-12-10",
+          "matches": []
+        },
+        {
+          "title": "Hyundai NEXO 單次加氫行駛 1,469 公里，打破 Toyota 保持五年的金氏世界紀錄",
+          "url": "https://www.inside.com.tw/article/43139-hyundai-nexo-fcev-record",
+          "date": "2026-12-10",
+          "matches": []
+        },
+        {
+          "title": "Google 加入 AI Agent 可愛化戰局，但 minis 究竟長什麼樣子？",
+          "url": "https://www.inside.com.tw/article/43136-google-gemini-minis-ai-agent-workspace",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "ChatGPT 暴力對話可被強制結束、帳號停權 24 小時！Dots 同步測試替你打電話",
+          "url": "https://www.inside.com.tw/article/43137-openai-chatgpt-violence-interventions-dots-phone-calls",
+          "date": "2026-12-10",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "id": "technews",
+      "items": [
+        {
+          "title": "駭客組織入侵 FBI 竊逾 10 萬人個資，美白宮官員及法官皆受害",
+          "url": "https://infosecu.technews.tw/2026/12/11/hackers-breach-fbi-steal-100k-personal-data-white-house-officials-judges/",
+          "date": "2026-12-11",
+          "matches": [
+            "security"
+          ]
+        },
+        {
+          "title": "Neocloud、AI 基建股慘綠 馬斯克：債務危機已至",
+          "url": "https://finance.technews.tw/2026/12/11/neocloud-ai-infrastructure-stocks-plunge-musk-debt-crisis/",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "AI 時代最難找的人才，近半雇主說批判性思考最難招募",
+          "url": "https://technews.tw/2026/12/11/employers-ranked-ai-tool-skills-last-of-8-in-a-gallup-survey-of-2500-hiring-managers/",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        }
+      ],
+      "more": [
+        {
+          "title": "Megaspeed 撇清與中國商人關係！路透揭七筆交易紀錄，雙方早有業務往來",
+          "url": "https://technews.tw/2026/12/11/megaspeed-chinese-exec/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "普丁提議美俄合作 將北極煤礦改建資料中心",
+          "url": "https://technews.tw/2026/12/11/putin-wants-to-convert-arctic-coal-mines-into-underground-data-centres-with-us/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "駭客組織入侵 FBI 竊逾 10 萬人個資，美白宮官員及法官皆受害",
+          "url": "https://infosecu.technews.tw/2026/12/11/hackers-breach-fbi-steal-100k-personal-data-white-house-officials-judges/",
+          "date": "2026-12-11",
+          "matches": [
+            "security"
+          ]
+        },
+        {
+          "title": "北極年度體檢報告拉警報，首次出現大範圍高度腐蝕性海域",
+          "url": "https://technews.tw/2026/12/11/arctic-annual-physical-sounds-alarm-large-scale-highly-corrosive-marine-zones-detected-for-the-first-time/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "黃仁勳再赴美國會聲明全文一次看，為婚外情致歉允諾嚴控晶片",
+          "url": "https://technews.tw/2026/12/11/jensen-huang-us-statement-affair-apology-chip-control/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "Neocloud、AI 基建股慘綠 馬斯克：債務危機已至",
+          "url": "https://finance.technews.tw/2026/12/11/neocloud-ai-infrastructure-stocks-plunge-musk-debt-crisis/",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "EUV 光罩 30 年首度規格革命，台廠供應鏈布局規範搶攻升級龐大商機",
+          "url": "https://finance.technews.tw/2026/12/11/euv-photomask-first-specification-revolution-in-30-years/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "IBM 重押量子運算技術 CEO 喊千億美元營收願景",
+          "url": "https://technews.tw/2026/12/11/ibm-sees-30-billion-in-annual-quantum-revenue-potential-within-a-decade/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "年增 103%！力積電 11 月營收站上 83 億元，續刷新高",
+          "url": "https://technews.tw/2026/12/11/psmc-2026-november-revenue/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "Ciena 財報好壞參半、毛利率降 股價重挫",
+          "url": "https://finance.technews.tw/2026/12/11/ciena-reports-fiscal-fourth-quarter-2026-and-year-end-financial-results/",
+          "date": "2026-12-11",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "id": "mashdigi",
+      "items": [
+        {
+          "title": "OpenAI攜手馬自達展現「多AI代理協作」工程設計成果，模擬將CX-5風阻降低9.3%",
+          "url": "https://mashdigi.com/openai-mazda-cx5-multi-agent-aerodynamic-design/",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "最強標準版小米18與旗艦級小米AI眼鏡Pro於中國發表，同步推出小米手錶6與多款澎湃生態新品",
+          "url": "https://mashdigi.com/xiaomi-18-launch-and-specs/",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "Google雙線推進AI代理布局：個人版AI Ultra開放綁定第三方工具，企業版Gemini Agent推專用子代理",
+          "url": "https://mashdigi.com/google-ai-ultra-gemini-agent-ai-tools/",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        }
+      ],
+      "more": [
+        {
+          "title": "OpenAI攜手馬自達展現「多AI代理協作」工程設計成果，模擬將CX-5風阻降低9.3%",
+          "url": "https://mashdigi.com/openai-mazda-cx5-multi-agent-aerodynamic-design/",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "最強標準版小米18與旗艦級小米AI眼鏡Pro於中國發表，同步推出小米手錶6與多款澎湃生態新品",
+          "url": "https://mashdigi.com/xiaomi-18-launch-and-specs/",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "Google雙線推進AI代理布局：個人版AI Ultra開放綁定第三方工具，企業版Gemini Agent推專用子代理",
+          "url": "https://mashdigi.com/google-ai-ultra-gemini-agent-ai-tools/",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "蘋果首度揭秘法國格勒諾布爾技術中心，主導iPhone 18 Pro螢幕下Face ID與iPhone Duo感測元件研發",
+          "url": "https://mashdigi.com/iphone-18-pro-under-display-face-id-grenoble/",
+          "date": "2026-12-10",
+          "matches": []
+        },
+        {
+          "title": "博通營收近翻倍達354億美元，執行長直言客製化XPU正快速搶佔NVIDIA GPU市場份額",
+          "url": "https://mashdigi.com/broadcom-q4-revenue-xpu-ai-chip/",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "技鋼科技GAIFA算力中心正式啟用，以4MW規模搶攻AI規模化應用、回應近期合規與算力管制爭議",
+          "url": "https://mashdigi.com/gaifa-compute-center-gigabyte-gb300/",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "AMD公布高層調整：李飛飛擔任執行副總裁暨首席科學家、Mark Papermaster升任總裁暨技術長",
+          "url": "https://mashdigi.com/amd-executive-changes-fei-fei-li-mark-papermaster/",
+          "date": "2026-12-10",
+          "matches": []
+        },
+        {
+          "title": "NVIDIA壓線補交第三季財報：揭露「重大」出口罰款風險、執行長黃仁勳基本年薪驟降至1美元",
+          "url": "https://mashdigi.com/nvidia-third-quarter-financial-report-jensen-huang/",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "解析／從Meta Muse登台看AI代理戰局：電商與隱私業者的權限牆攻防、蘋果與各巨頭下一步？",
+          "url": "https://mashdigi.com/meta-muse-ai-agent-war-apple-ecommerce/",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "Meta個人AI代理服務「Muse」正式登台！攜手momo、Klook等在地夥伴、Muse Charm未開放訂購",
+          "url": "https://mashdigi.com/meta-muse-ai-agent-taiwan-launch/",
+          "date": "2026-12-10",
+          "matches": [
+            "ai"
+          ]
+        }
+      ]
     }
   ],
-  "fetchedAt": "2026-12-11T01:24:56.145Z"
+  "fetchedAt": "2026-12-11T01:59:49.332Z"
 }

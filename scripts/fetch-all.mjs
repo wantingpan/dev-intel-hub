@@ -15,7 +15,7 @@ const TASKS = [
   { name: 'CISA KEV（已遭利用漏洞）', script: 'fetch-kev.mjs' },
   { name: 'GitHub 套件漏洞（GHSA）', script: 'fetch-ghsa.mjs' },
   { name: '語言與框架版本（endoflife.date）', script: 'fetch-eol.mjs' },
-  { name: '技術動態與美國資安公告 RSS（22 個來源）', script: 'fetch-feeds.mjs' },
+  { name: '技術動態、台灣科技與美台官方資安公告 RSS（27 個來源）', script: 'fetch-feeds.mjs' },
 ];
 
 function runScript(script) {

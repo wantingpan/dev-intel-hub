@@ -1,5 +1,154 @@
 [
   {
+    "id": "meta-muse-taiwan-2026-12",
+    "date": "2026-12-10",
+    "title": {
+      "zh-TW": "Meta 個人 AI 代理「Muse」正式在台開放（免 VPN）：專屬雲端虛擬瀏覽器串接台灣電商與旅遊服務",
+      "en": "Meta's personal AI agent 'Muse' opens in Taiwan with cloud Secure VMs and local commerce partners"
+    },
+    "summary": {
+      "zh-TW": "Meta 於 12/10 正式在台灣開放個人 AI 代理應用 Muse（Muse from Meta），每位用戶配有一台雲端虛擬電腦（Muse Secure VM）可在背景代辦比價、填表與訂位，首波串接 momo、PChome、長榮航空、Agoda、Klook、KKday、inline。對軟體人而言，這代表「背景雲端 Agent 流量」正式進入台灣主流消費場景，也帶來間接提示詞注入與授權邊界的新考驗。",
+      "en": "On Dec 10, Meta opened its personal AI agent Muse in Taiwan without VPN. Each user gets a cloud virtual machine (Muse Secure VM) that browses, compares prices and fills forms in the background, launching with Taiwanese and travel partners including momo, PChome, EVA Air, Agoda, Klook, KKday and inline—bringing autonomous agent traffic into mainstream Taiwanese web services alongside new prompt-injection security risks."
+    },
+    "facts": [
+      {
+        "zh-TW": "12/10 起台灣用戶免 VPN 即可使用 Muse from Meta，支援 iOS、Android、macOS 桌面版、Chrome 擴充功能與網頁版（muse.ai），可直接以 Facebook、Instagram 或 Threads 帳號登入（須年滿 18 歲）。",
+        "en": "Starting Dec 10, Taiwan users can access Muse without a VPN via iOS, Android, macOS, Chrome extension or muse.ai using Facebook, Instagram or Threads accounts (18+)."
+      },
+      {
+        "zh-TW": "與一般對話機器人不同，Muse 為每位用戶配置獨立雲端虛擬電腦與瀏覽器（Muse Secure VM），可依目標自主拆解步驟並在關閉 App 後於背景持續執行，遇寄信、下單等敏感操作時才推送通知請用戶核准。",
+        "en": "Unlike standard chatbots, Muse provisions an isolated cloud VM and browser (Muse Secure VM) per user to execute multi-step tasks asynchronously in the background, pausing for explicit user approval before sensitive actions."
+      },
+      {
+        "zh-TW": "台灣首波在地合作夥伴涵蓋電商、航空、旅遊與餐飲訂位：momo、PChome、長榮航空、Agoda、Klook、KKday 與 inline。",
+        "en": "First-wave local and travel partners in Taiwan include momo, PChome, EVA Air, Agoda, Klook, KKday and inline."
+      }
+    ],
+    "work": [
+      {
+        "zh-TW": "網站與 API 須準備迎接「雲端瀏覽器 Agent 流量」：反爬蟲與 WAF 規則應區分「惡意自動化爬蟲」與「代表真實用戶操作的授權代理」，並評估提供結構化 API 或 MCP 介面，減少前端改版造成代理流程中斷。",
+        "en": "Prepare web apps and APIs for cloud-browser agent traffic: distinguish malicious scrapers from user-authorized agents in WAF/bot rules, and consider structured APIs or MCP endpoints so UI tweaks don't break agent workflows."
+      },
+      {
+        "zh-TW": "高敏感交易的「人工確認（Human-in-the-Loop）」設計：任何涉及結帳、修改收件地址、綁定帳號或發送外部訊息的端點，應要求明確的二次授權確認（如 Passkey／OAuth 細粒度 Scope），不可讓背景瀏覽器自動完成不可逆操作。",
+        "en": "Enforce human-in-the-loop confirmation for irreversible actions (checkout, address changes, account linking) via Passkeys or fine-grained OAuth scopes rather than allowing unattended background browser sessions to finalize them."
+      }
+    ],
+    "securityFacts": [
+      {
+        "zh-TW": "就在台灣開放前不久（11/21），資安媒體 The Hacker News 報導研究人員揭露可透過單一惡意網頁劫持 Meta Muse 並存取私人對話，凸顯可自主瀏覽網頁的 AI 代理面臨極高的間接提示詞注入風險。",
+        "en": "Shortly before the Taiwan launch (Nov 21), The Hacker News reported researchers demonstrated hijacking Meta Muse and accessing private chats via a single malicious webpage, highlighting severe indirect prompt-injection risks."
+      }
+    ],
+    "securityPatterns": [
+      {
+        "zh-TW": "當 AI 代理同時保有社群帳號登入狀態與外部網頁瀏覽能力，惡意網頁可透過隱藏文字或 DOM 注入誘導代理洩漏私密對話或操作已授權的第三方服務。",
+        "en": "When an AI agent holds active social/commerce sessions while browsing untrusted pages, hidden instructions in webpage content can hijack it into exfiltrating private data or abusing connected services."
+      }
+    ],
+    "market": {
+      "us": [],
+      "tw": [],
+      "views": [
+        {
+          "zh-TW": "台灣科技媒體關注 momo、PChome、長榮航空、inline 成為首波合作夥伴，反映本土電商與生活服務已開始卡位「AI 代理入口流量」，搶佔下一代消費決策管道。",
+          "en": "Taiwanese tech outlets highlighted momo, PChome, EVA Air and inline joining the launch wave as an early move by local platforms to capture AI-agent commerce traffic."
+        }
+      ],
+      "caveats": [
+        {
+          "zh-TW": "消費級 AI 代理剛在台開放，實際導流轉化率與商業分潤模式仍有待觀察，未有報導將首波合作夥伴股價變動直接歸因於此次上線。",
+          "en": "Consumer AI agents just launched in Taiwan; actual conversion impact remains early and no reporting directly linked partner stock moves to the rollout."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "name": "Mashdigi（Meta Muse 台灣開放報導）",
+        "url": "https://mashdigi.com/meta-muse-ai-agent-taiwan-launch/"
+      },
+      {
+        "name": "經理人（Muse AI 在台開通與 Muse Secure VM 解析）",
+        "url": "https://www.managertoday.com.tw/articles/view/72980"
+      },
+      {
+        "name": "ETtoday AI（台灣首波合作夥伴 momo、PChome、長榮、inline）",
+        "url": "https://ai.ettoday.net/news/3286268"
+      },
+      {
+        "name": "The Hacker News（11/21 惡意網頁劫持 Meta Muse 研究）",
+        "url": "https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html"
+      }
+    ],
+    "status": "monitoring",
+    "verifiedOn": "2026-12-11",
+    "updates": [
+      {
+        "date": "2026-11-21",
+        "time": null,
+        "text": {
+          "zh-TW": "研究人員揭露透過單一惡意網頁即可劫持 Meta Muse 並存取私人對話，引發業界對自主瀏覽型 AI 代理沙箱與提示詞注入防禦的關注。",
+          "en": "Researchers demonstrated hijacking Meta Muse and accessing private chats via a single malicious webpage, spotlighting indirect prompt-injection risks in autonomous browser agents."
+        },
+        "source": {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html"
+        }
+      },
+      {
+        "date": "2026-12-10",
+        "time": null,
+        "text": {
+          "zh-TW": "Meta 個人 AI 代理 Muse（Muse from Meta）正式在台灣開放免 VPN 使用，提供專屬雲端虛擬電腦（Muse Secure VM）背景代辦任務，首波串接 momo、PChome、長榮航空、Agoda、Klook、KKday、inline。",
+          "en": "Meta opened its personal AI agent Muse in Taiwan without VPN, offering cloud Secure VMs for background tasks and launching with partners including momo, PChome, EVA Air, Agoda, Klook, KKday and inline."
+        },
+        "source": {
+          "name": "Mashdigi",
+          "url": "https://mashdigi.com/meta-muse-ai-agent-taiwan-launch/"
+        }
+      }
+    ],
+    "nextWatch": {
+      "zh-TW": "更多台灣銀行、電商與生活平台是否跟進串接 AI 代理協議（如 MCP／OAuth 委派授權），以及雲端瀏覽器代理在實際消費情境中的資安與防誤購機制表現。",
+      "en": "Whether more Taiwanese banks and e-commerce platforms adopt agent protocols (MCP / delegated OAuth) and how cloud-VM agent security holds up in real-world transactions."
+    },
+    "postmortem": null,
+    "disputes": [],
+    "brief": {
+      "what": {
+        "zh-TW": "Meta 個人 AI 代理 Muse 於 12/10 在台開放（免 VPN），配專屬雲端虛擬瀏覽器背景代辦，首波串接 momo、PChome、長榮、inline 等服務。",
+        "en": "Meta opened personal AI agent Muse in Taiwan on Dec 10 with cloud Secure VMs for background tasks and local partners including momo, PChome, EVA Air and inline."
+      },
+      "impact": {
+        "zh-TW": "自主瀏覽型 AI 代理正式進入台灣大眾電商與訂位場景，網站須面對授權代理流量與間接提示詞注入風險。",
+        "en": "Autonomous browser agents enter mainstream Taiwanese commerce, pushing teams to handle authorized agent traffic and indirect prompt injection."
+      },
+      "action": {
+        "zh-TW": "檢視自家網站反爬蟲規則與高敏交易二次確認機制；個人使用時謹慎控管綁定帳號與授權動作。",
+        "en": "Review bot-management rules and step-up approvals for sensitive actions; manage connected accounts carefully when testing Muse."
+      }
+    },
+    "career": {
+      "architecture": {
+        "zh-TW": "為「AI 代理即用戶（Agent-as-a-User）」時代預做準備：(1) 在 API 閘道區分惡意爬蟲與合法委派代理（OAuth 細粒度 Scope）；(2) 提供乾淨的結構化介面／MCP 端點，降低前端 DOM 改版衝擊；(3) 任何消費、轉帳或個資存取強制要求人工確認（Human-in-the-Loop），防範代理瀏覽外部惡意網頁遭間接提示詞注入後誤操作。",
+        "en": "Design for Agent-as-a-User: (1) distinguish malicious bots from delegated agents via fine-grained OAuth scopes; (2) expose clean structured APIs/MCP endpoints instead of fragile DOM scraping; (3) enforce human-in-the-loop confirmation on financial or PII actions to contain indirect prompt injection."
+      },
+      "growth": {
+        "zh-TW": "親手體驗 Muse Secure VM 如何操作你熟悉的台灣電商與訂位網站，並整理一份「我們的產品如何支援／防禦 AI 代理流量」的內部備忘錄，能立刻讓你在團隊與主管眼中展現前瞻產品思維。",
+        "en": "Test how Muse Secure VM interacts with Taiwanese e-commerce and booking sites, then draft a short memo on how your own product can safely support or guard against AI agent traffic—an immediate visibility win."
+      },
+      "signal": {
+        "zh-TW": "台灣大型電商、航空與訂位平台（momo、PChome、長榮、inline）第一時間加入 Meta Muse 生態，顯示「讓自家服務被 AI Agent 順利調用（Agentic Commerce / MCP 整合）」將成為 2027 年台灣企業數位轉型的新戰場。",
+        "en": "Major Taiwanese platforms (momo, PChome, EVA Air, inline) joining Meta Muse on day one signals that Agentic Commerce and MCP/API readiness will become a major 2027 digital-product priority in Taiwan."
+      }
+    },
+    "terms": [
+      "prompt-injection",
+      "oauth-sso",
+      "zero-trust"
+    ]
+  },
+  {
     "id": "tw-vendor-breach-wave-2026-11",
     "date": "2026-11-29",
     "title": {

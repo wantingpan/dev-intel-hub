@@ -1,5 +1,24 @@
 [
   {
+    "id": "tl-2026-12-10-meta-muse-tw",
+    "date": "2026-12-10",
+    "endDate": null,
+    "category": "ai",
+    "tags": ["Meta Muse", "AI Agent", "台灣開放", "momo／PChome／inline"],
+    "title": {
+      "zh-TW": "Meta 個人 AI 代理「Muse」正式在台開放（免 VPN）",
+      "en": "Meta personal AI agent 'Muse' opens in Taiwan without VPN"
+    },
+    "detail": {
+      "zh-TW": "支援 iOS／Android／macOS 與 muse.ai，以 FB／IG／Threads 帳號即可登入；每位用戶配專屬雲端虛擬電腦（Muse Secure VM）可於背景比價、填表與訂位，首波合作包含 momo、PChome、長榮航空、Agoda、Klook、KKday 與 inline。",
+      "en": "Available on iOS, Android, macOS and muse.ai via FB/IG/Threads login; provides a cloud Muse Secure VM for background tasks with launch partners momo, PChome, EVA Air, Agoda, Klook, KKday and inline."
+    },
+    "source": {
+      "name": "Mashdigi",
+      "url": "https://mashdigi.com/meta-muse-ai-agent-taiwan-launch/"
+    }
+  },
+  {
     "id": "tl-2026-11-23-bvshop",
     "date": "2026-11-23",
     "endDate": null,
