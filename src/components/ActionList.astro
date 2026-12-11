@@ -88,7 +88,14 @@ if (stackItems.length < 3) {
   );
 }
 
-// 4. 常用套件與環境警報（優先挑選 npm / nuget / pip / go 等常用生態系的高風險漏洞 + 90 天內到期版本）
+// 4. 美國官方資安公告（各挑最新 1 則 CISA ＋ 1 則 CERT/CC，避免工控單一來源洗版）＋常用套件與環境警報
+const usAdvisories = [
+  ...pickFeeds((it) => it.srcId === 'cisa-advisories' || it.srcId === 'cisa-news', 1),
+  ...pickFeeds((it) => it.srcId === 'cert-cc', 1),
+];
+const usBadge = (srcId: string) =>
+  srcId === 'cert-cc' ? 'CERT/CC' : srcId === 'cisa-news' ? 'CISA News' : 'CISA';
+
 interface GhsaItem {
   ghsa: string;
   cve: string | null;
@@ -108,7 +115,7 @@ const ecoPriority: Record<string, number> = {
   rust: 5,
 };
 const soonEol = endingSoon(90).slice(0, 1);
-const pkgLimit = soonEol.length > 0 ? 2 : 3;
+const pkgLimit = usAdvisories.length > 0 ? 1 : (soonEol.length > 0 ? 2 : 3);
 const ghsaLink = (id: string) =>
   /^GHSA(-[23456789cfghjmpqrvwx]{4}){3}$/.test(id) ? `https://github.com/advisories/${id}` : undefined;
 
@@ -169,6 +176,27 @@ const feedColumns = [
         <h3>{s.radarPkg}</h3>
       </header>
       <ul class="card-list">
+        {usAdvisories.map((it) => {
+          const u = safeUrl(it.url);
+          return (
+            <li>
+              <div class="pkg-line">
+                <span class="sev-tag critical">{usBadge(it.srcId)}</span>
+                {u ? (
+                  <a class="item-title" href={u} target="_blank" rel="noopener noreferrer" lang="en">
+                    {it.title}
+                  </a>
+                ) : (
+                  <span class="item-title" lang="en">{it.title}</span>
+                )}
+              </div>
+              <span class="item-meta">
+                <span>{it.srcName}</span>
+                {it.date && <time datetime={it.date} class="num">{formatDate(it.date, lang)}</time>}
+              </span>
+            </li>
+          );
+        })}
         {pkgAlerts.map((v) => {
           const u = ghsaLink(v.ghsa);
           const pkgName = v.packages.slice(0, 2).join(', ');

@@ -1,15 +1,15 @@
-# 每天自動抓取最新公開資料並發佈到 GitHub Pages（免費、不耗 AI Token）
-# Daily: fetch the latest public data and publish to GitHub Pages (free, no AI tokens)
+# 每天 4 次自動抓取最新公開資料（含美國 CISA / CERT/CC 資安公告）並發佈到 GitHub Pages（免費、不耗 AI Token）
+# Four times daily: fetch the latest public data (including US CISA / CERT/CC advisories) and publish to GitHub Pages (free, no AI tokens)
 #
-# - 每天台灣時間 07:30 自動執行一次；也可在 GitHub → Actions → Publish site → Run workflow 手動執行
+# - 每天台灣時間 07:30、12:30、17:30、22:30 自動執行（對齊美東白天發布時段）；也可在 Actions → Publish site → Run workflow 手動執行
 # - 資料只在建置時抓取，不會提交回 repo，所以不會產生自動 commit
-# - Runs daily at 07:30 Taiwan time, or manually from Actions → Publish site → Run workflow
+# - Runs at 07:30, 12:30, 17:30 and 22:30 Taiwan time (aligned with US East Coast business hours), or manually via Run workflow
 # - Data is fetched at build time only and never committed back, so no automatic commits
 name: Publish site
 
 on:
   schedule:
-    - cron: '30 23 * * *' # UTC 23:30 = 台灣時間 07:30 / 07:30 Taiwan time (UTC+8)
+    - cron: '30 23,4,9,14 * * *' # UTC 23:30, 04:30, 09:30, 14:30 = 台灣時間 07:30, 12:30, 17:30, 22:30 (UTC+8)
   push:
     branches: [main]
   workflow_dispatch:
@@ -39,9 +39,13 @@ jobs:
             if ! git merge-base --is-ancestor origin/data HEAD; then
               git config user.name "github-actions[bot]"
               git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-              git merge --no-edit -m "Sync data branch into main" origin/data
-              node scripts/validate-data.mjs
-              git push origin main
+              if git merge --no-edit -m "Sync data branch into main" origin/data; then
+                node scripts/validate-data.mjs
+                git push origin main
+              else
+                git merge --abort || true
+                echo "Skipped syncing data branch due to merge conflict; continuing build on main."
+              fi
             fi
           fi
       - uses: actions/setup-node@v4

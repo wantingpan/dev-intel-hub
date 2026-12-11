@@ -4,96 +4,82 @@
       "id": "hn",
       "items": [
         {
-          "title": "Finding a zero-day RCE in Zoom's custom video codec",
-          "url": "https://mrbruh.com/zoom/",
-          "date": "2026-12-08",
+          "title": "The vulnerability flood is 40 years of technical debt [pdf]",
+          "url": "https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf",
+          "date": "2026-12-11",
           "matches": [
             "security"
           ]
         },
         {
-          "title": "Building a theorem prover in pure TypeScript Types and proving Riemann with it",
-          "url": "https://github.com/FrickHazard/typescript-riemann-hypothesis",
-          "date": "2026-12-08",
+          "title": "CSS Wrapped 2026",
+          "url": "https://developer.chrome.com/blog/css-wrapped-2026",
+          "date": "2026-12-11",
           "matches": [
             "frontend"
-          ]
-        },
-        {
-          "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
-          "url": "https://getfrostbyte.dev/?via=hn",
-          "date": "2026-12-08",
-          "matches": [
-            "ai"
           ]
         }
       ],
       "more": [
         {
-          "title": "Zeit AI (YC S24) is hiring a product engineer (London)",
-          "url": "https://jobs.ashbyhq.com/zeit-ai/92c655b7-3369-4a8d-8bff-07c53beda593",
-          "date": "2026-12-08",
+          "title": "pi_agent_rust – Native AI coding agent CLI written in Rust",
+          "url": "https://github.com/Dicklesworthstone/pi_agent_rust",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
-          "url": "https://zhoujingyu.com/nedo/",
-          "date": "2026-12-08",
+          "title": "Artex: AI autonomous penetration testing system",
+          "url": "https://github.com/BaaRai/ARTEX",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "Show HN: Postbird – Lightweight Postgres GUI for Mac, Linux and Windows",
-          "url": "https://postbirdapp.com/",
-          "date": "2026-12-08",
+          "title": "Breaking HDCP 2.x – Part 1: Keys in the Firmware",
+          "url": "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "Allstate CEO: widespread tech outage was 'necessary' and done 'intentionally'",
-          "url": "https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally/",
-          "date": "2026-12-08",
+          "title": "Foreign Hackers Reportedly Breached U.S. Cyber Command",
+          "url": "https://www.forbes.com/sites/maryroeloffs/2026/12/10/foreign-hackers-reportedly-breached-us-cyber-command/",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "Finding a zero-day RCE in Zoom's custom video codec",
-          "url": "https://mrbruh.com/zoom/",
-          "date": "2026-12-08",
-          "matches": [
-            "security"
-          ]
-        },
-        {
-          "title": "Building a theorem prover in pure TypeScript Types and proving Riemann with it",
-          "url": "https://github.com/FrickHazard/typescript-riemann-hypothesis",
-          "date": "2026-12-08",
-          "matches": [
-            "frontend"
-          ]
-        },
-        {
-          "title": "Beyond the Theorem Economy",
-          "url": "https://davidbessis.substack.com/p/beyond-the-theorem-economy",
-          "date": "2026-12-08",
+          "title": "Multifactor (YC F25) is hiring an agent infrastructure engineer in San Francisco",
+          "url": "https://www.ycombinator.com/companies/multifactor/jobs/JR7YPJD-senior-software-engineer-agent-infrastructure",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "The life and times of \"Colorless green ideas sleep furiously\"",
-          "url": "https://thereader.mitpress.mit.edu/the-life-and-times-of-colorless-green-ideas-sleep-furiously/",
-          "date": "2026-12-08",
+          "title": "Bring back netbooks please",
+          "url": "https://jetgirl.art/bring-back-netbooks-please/",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "Let's Make a Theremin",
-          "url": "https://blog.coredump.cx/p/lets-make-a-theremin",
-          "date": "2026-12-08",
+          "title": "Benjamin Netanyahu ousted as Gadi Eisenkot becomes prime minister of Israel",
+          "url": "https://www.bbc.com/news/articles/cvj6lg1nk2p2o",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
-          "url": "https://getfrostbyte.dev/?via=hn",
-          "date": "2026-12-08",
-          "matches": [
-            "ai"
-          ]
+          "title": "Visualizing code helps a lot",
+          "url": "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "GitLab pushes a prompt injection to every instance",
+          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "MyTcl Is a Tcl/Tk IDE",
+          "url": "https://wiki.tcl-lang.org/page/MyTcl+2",
+          "date": "2026-12-11",
+          "matches": []
         }
       ]
     },
@@ -101,85 +87,91 @@
       "id": "lobsters",
       "items": [
         {
-          "title": "Finding a zero-day RCE in Zoom's custom video codec",
-          "url": "https://mrbruh.com/zoom/",
-          "date": "2026-12-08",
+          "title": "Post-quantum MLS",
+          "url": "https://blog.phoenixrd.com/post-quantum-mls/",
+          "date": "2026-12-11",
           "matches": [
             "security"
           ]
         },
         {
-          "title": "Unprivileged Linux TCP port hijack (CVE-2026-143532)",
-          "url": "https://agus.red/writeups/tcp-port-hijack/",
-          "date": "2026-12-08",
+          "title": "Unpatched critical vulnerabilities in orjson",
+          "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+          "date": "2026-12-10",
           "matches": [
             "security"
+          ]
+        },
+        {
+          "title": "Pure CSS Windows Solitaire (no JavaScript)",
+          "url": "https://codepen.io/editor/alowpoly/pen/01a232a7-0734-77bf-910e-63958135b9fa",
+          "date": "2026-12-10",
+          "matches": [
+            "frontend"
           ]
         }
       ],
       "more": [
         {
-          "title": "Beyond the theorem economy",
-          "url": "https://davidbessis.substack.com/p/beyond-the-theorem-economy",
-          "date": "2026-12-08",
+          "title": "VAGUE Desktop Project",
+          "url": "https://vague-desktop.org/",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "The Stacks: How Far Can an Instruction See?",
-          "url": "https://speakinginswift.substack.com/p/the-stacks-how-far-can-an-instruction",
-          "date": "2026-12-08",
+          "title": "A 10x faster Hebrew Date algorithm",
+          "url": "https://www.benjoffe.com/fast-hebrew-date",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "Practical recommendations from the NSA cryptography advisory",
-          "url": "https://hashman.ca/nsa-advisory/",
-          "date": "2026-12-08",
+          "title": "The More Dependencies, the Better",
+          "url": "https://home.expurple.me/posts/the-more-dependencies-the-better/",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "Gödel’s letter to von Neumann",
-          "url": "https://www.cs.cmu.edu/~cdm/resources/GoedelvonNeumann.pdf",
-          "date": "2026-12-08",
+          "title": "God Mode at the Border: Compromising Global Passport, Visa, and Immigration Systems",
+          "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "Finding a zero-day RCE in Zoom's custom video codec",
-          "url": "https://mrbruh.com/zoom/",
-          "date": "2026-12-08",
+          "title": "Rust Tokio Mutex vs Std Mutex: It's not about performance",
+          "url": "https://pdiffley.dev/blog/rust_tokio_vs_std_mutex",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "Load shedding: how we protect ingestion from one customer",
+          "url": "https://www.honeybadger.io/blog/load-shedding/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "The x86-64 levels do not match the hardware",
+          "url": "https://lemire.me/blog/2026/12/09/the-x86-64-levels-do-not-match-the-hardware/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "nix quiz",
+          "url": "https://figsoda.github.io/nix-quiz/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "Post-quantum MLS",
+          "url": "https://blog.phoenixrd.com/post-quantum-mls/",
+          "date": "2026-12-11",
           "matches": [
             "security"
           ]
         },
         {
-          "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
-          "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
-          "date": "2026-12-08",
-          "matches": []
-        },
-        {
-          "title": "If you use Tokio, you should override the default allocator",
-          "url": "https://dial9-rs.github.io/blog/allocator-contention-in-a-tokio-service/",
-          "date": "2026-12-08",
-          "matches": []
-        },
-        {
-          "title": "Unprivileged Linux TCP port hijack (CVE-2026-143532)",
-          "url": "https://agus.red/writeups/tcp-port-hijack/",
-          "date": "2026-12-08",
-          "matches": [
-            "security"
-          ]
-        },
-        {
-          "title": "Exit Signs: a Deep Dive into the Backhaul Infrastructure of User-Installed Residential Proxies",
-          "url": "https://arxiv.org/abs/2612.07426",
-          "date": "2026-12-08",
-          "matches": []
-        },
-        {
-          "title": "How to Stop Generic Type Explosion in Rust",
-          "url": "https://edvong.com/stop-generic-type-explosion/",
-          "date": "2026-12-08",
+          "title": "CertCheck: Firefox extension to quickly identify websites using ECC P-256",
+          "url": "https://addons.mozilla.org/en-US/firefox/addon/certchecker/",
+          "date": "2026-12-11",
           "matches": []
         }
       ]
@@ -188,17 +180,25 @@
       "id": "devto",
       "items": [
         {
-          "title": "Mistral Vibe vs Claude Code: So sánh agent lập trình cho codebase lớn",
-          "url": "https://dev.to/sebbasstian/mistral-vibe-vs-claude-code-so-sanh-agent-lap-trinh-cho-codebase-lon-132p",
-          "date": "2026-12-08",
+          "title": "Modeling 195-Country Trademark Timelines and EU 25-Country EPR Rules as Read-Only MCP Resources",
+          "url": "https://dev.to/mike_ng_b84356eec927e0786/modeling-195-country-trademark-timelines-and-eu-25-country-epr-rules-as-read-only-mcp-resources-5bmf",
+          "date": "2026-12-11",
           "matches": [
             "ai"
           ]
         },
         {
-          "title": "Hidden Costs of AI Agent Development: 9 Expenses Businesses Should Know",
-          "url": "https://dev.to/aisdigilabs_labs_d69a557d/hidden-costs-of-ai-agent-development-9-expenses-businesses-should-know-3hlg",
-          "date": "2026-12-08",
+          "title": "Google Gemini Ads: How LLM Contextual Targeting Changes AI Engineering Forever",
+          "url": "https://dev.to/claudecraftai/google-gemini-ads-how-llm-contextual-targeting-changes-ai-engineering-forever-leb",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "Surfacing Agentic AI Pilot Burnout and Tech Debt Without Formal Authority",
+          "url": "https://dev.to/denlava/surfacing-agentic-ai-pilot-burnout-and-tech-debt-without-formal-authority-35h6",
+          "date": "2026-12-11",
           "matches": [
             "ai"
           ]
@@ -206,68 +206,72 @@
       ],
       "more": [
         {
-          "title": "Fight fire with fire",
-          "url": "https://dev.to/dnguyen029/fight-fire-with-fire-2bna",
-          "date": "2026-12-08",
+          "title": "TIL: The Four-Piece Evidence Kit for GBase Database Anomaly Reporting",
+          "url": "https://dev.to/mmllllzcn/til-the-four-piece-evidence-kit-for-gbase-database-anomaly-reporting-11oa",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "How to Build a Scalable RAG Pipeline for Enterprise AI Applications",
-          "url": "https://dev.to/amirnasim/how-to-build-a-scalable-rag-pipeline-for-enterprise-ai-applications-29d4",
-          "date": "2026-12-08",
+          "title": "Where to Launch and Promote Your Indie App for Free in Korea and Asia (2026 Guide)",
+          "url": "https://dev.to/cpcai_studio/where-to-launch-and-promote-your-indie-app-for-free-in-korea-and-asia-2026-guide-3fhg",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "FlapJax Q115 audit: treasury FLAPJAX outflows of 11-24 COT, grouped by first BNB funder",
-          "url": "https://dev.to/_649b0b8c207381473c23/flapjax-q115-audit-treasury-flapjax-outflows-of-11-24-cot-grouped-by-first-bnb-funder-4gol",
-          "date": "2026-12-08",
-          "matches": []
-        },
-        {
-          "title": "Was ist ein API-Kontextgraph? (Und wie du einen aus deiner OpenAPI-Spezifikation erstellst)",
-          "url": "https://dev.to/emree_demir/was-ist-ein-api-kontextgraph-und-wie-du-einen-aus-deiner-openapi-spezifikation-erstellst-f1m",
-          "date": "2026-12-08",
-          "matches": []
-        },
-        {
-          "title": "How to Test Search, Filters and Sorting With Fake Names and Addresses",
-          "url": "https://dev.to/binothehencode10/how-to-test-search-filters-and-sorting-with-fake-names-and-addresses-1ohg",
-          "date": "2026-12-08",
-          "matches": []
-        },
-        {
-          "title": "Mistral Vibe vs Claude Code: So sánh agent lập trình cho codebase lớn",
-          "url": "https://dev.to/sebbasstian/mistral-vibe-vs-claude-code-so-sanh-agent-lap-trinh-cho-codebase-lon-132p",
-          "date": "2026-12-08",
+          "title": "Modeling 195-Country Trademark Timelines and EU 25-Country EPR Rules as Read-Only MCP Resources",
+          "url": "https://dev.to/mike_ng_b84356eec927e0786/modeling-195-country-trademark-timelines-and-eu-25-country-epr-rules-as-read-only-mcp-resources-5bmf",
+          "date": "2026-12-11",
           "matches": [
             "ai"
           ]
         },
         {
-          "title": "Your model fits at 4K and OOMs at 32K: the KV cache math, and how -ctk q8_0 halves it",
-          "url": "https://dev.to/sheephess9527/your-model-fits-at-4k-and-ooms-at-32k-the-kv-cache-math-and-how-ctk-q80-halves-it-g4j",
-          "date": "2026-12-08",
-          "matches": []
-        },
-        {
-          "title": "Querying Sweden Allabolag, Norway Brreg & France SIRENE Company Financials in Python Without Headless Browsers (2026 Guide)",
-          "url": "https://dev.to/violettttee/querying-sweden-allabolag-norway-brreg-france-sirene-company-financials-in-python-without-3fgd",
-          "date": "2026-12-08",
-          "matches": []
-        },
-        {
-          "title": "Android emulator online: what runs in a browser tab, and what it costs",
-          "url": "https://dev.to/mobilebox/android-emulator-online-what-runs-in-a-browser-tab-and-what-it-costs-5gio",
-          "date": "2026-12-08",
-          "matches": []
-        },
-        {
-          "title": "Hidden Costs of AI Agent Development: 9 Expenses Businesses Should Know",
-          "url": "https://dev.to/aisdigilabs_labs_d69a557d/hidden-costs-of-ai-agent-development-9-expenses-businesses-should-know-3hlg",
-          "date": "2026-12-08",
+          "title": "Google Gemini Ads: How LLM Contextual Targeting Changes AI Engineering Forever",
+          "url": "https://dev.to/claudecraftai/google-gemini-ads-how-llm-contextual-targeting-changes-ai-engineering-forever-leb",
+          "date": "2026-12-11",
           "matches": [
             "ai"
           ]
+        },
+        {
+          "title": "TIL: Understanding sqlhosts Entries and DBSERVERNAME in GBase Database",
+          "url": "https://dev.to/mmllllzcn/til-understanding-sqlhosts-entries-and-dbservername-in-gbase-database-k33",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "Surfacing Agentic AI Pilot Burnout and Tech Debt Without Formal Authority",
+          "url": "https://dev.to/denlava/surfacing-agentic-ai-pilot-burnout-and-tech-debt-without-formal-authority-35h6",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "Node.js 2026 User Profile Metadata API Approach: Update Auth Safely Against Login Abuse",
+          "url": "https://dev.to/brockfletcher1438/nodejs-2026-user-profile-metadata-api-approach-update-auth-safely-against-login-abuse-bg4",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "Presence Snapshot Threat Modeling: Controls for Helpdesk Chat Fan-Out",
+          "url": "https://dev.to/rivenor85/presence-snapshot-threat-modeling-controls-for-helpdesk-chat-fan-out-afc",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "Claude Code engineering guide: install, pricing, API keys, usage & workflows",
+          "url": "https://dev.to/developervinay1/claude-code-engineering-guide-install-pricing-api-keys-usage-workflows-5gkh",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "Automatización CI/CD y despliegue en la nube de un chatbot SQL inteligente con Node.js",
+          "url": "https://dev.to/majo_coa0922/automatizacion-cicd-y-despliegue-en-la-nube-de-un-chatbot-sql-inteligente-con-nodejs-10g4",
+          "date": "2026-12-11",
+          "matches": []
         }
       ]
     },
@@ -275,26 +279,22 @@
       "id": "github-blog",
       "items": [
         {
-          "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
-          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
-          "date": "2026-12-08",
-          "matches": [
-            "ai"
-          ]
-        },
-        {
-          "title": "How do you build securely when AI is writing more of the code?",
-          "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
-          "date": "2026-12-03",
+          "title": "Update on the May 2026 GitHub security incident",
+          "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
-          "date": "2026-12-01",
-          "matches": [
-            "ai"
-          ]
+          "title": "GitHub availability report: November 2026",
+          "url": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+          "date": "2026-12-10",
+          "matches": []
+        },
+        {
+          "title": "Creative coding from algoraves to quantum computing",
+          "url": "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
+          "date": "2026-12-10",
+          "matches": []
         }
       ],
       "more": []
@@ -303,25 +303,25 @@
       "id": "dotnet-blog",
       "items": [
         {
+          "title": "Serve open models with vLLM, .NET, and Aspire",
+          "url": "https://devblogs.microsoft.com/dotnet/vllm-dotnet-aspire/",
+          "date": "2026-12-10",
+          "matches": [
+            "dotnet"
+          ]
+        },
+        {
+          "title": ".NET and .NET Framework December 2026 servicing updates",
+          "url": "https://devblogs.microsoft.com/dotnet/dotnet-and-dotnet-framework-december-2026-servicing-updates/",
+          "date": "2026-12-09",
+          "matches": [
+            "dotnet"
+          ]
+        },
+        {
           "title": "Add semantic search to Jellyfin with the .NET AI stack",
           "url": "https://devblogs.microsoft.com/dotnet/jellyfin-semantic-search-dotnet-ai-stack/",
           "date": "2026-12-08",
-          "matches": [
-            "dotnet"
-          ]
-        },
-        {
-          "title": "Build a .NET decision agent with Microsoft Agent Framework and Foundry",
-          "url": "https://devblogs.microsoft.com/dotnet/build-a-decisionpowered-dotnet-agent-with-microsoft-agent-framework-and-microsoft-foundry/",
-          "date": "2026-12-02",
-          "matches": [
-            "dotnet"
-          ]
-        },
-        {
-          "title": "Introducing DocumentExtractionClient (preview): Extract documents in .NET",
-          "url": "https://devblogs.microsoft.com/dotnet/document-extraction-dotnet-preview/",
-          "date": "2026-11-25",
           "matches": [
             "dotnet"
           ]
@@ -333,21 +333,21 @@
       "id": "cloudflare",
       "items": [
         {
-          "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
-          "url": "https://blog.cloudflare.com/project-quantum-leap/",
-          "date": "2026-12-03",
+          "title": "What we learned from scaling Git to 40 million repos in 3 months",
+          "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+          "date": "2026-12-10",
           "matches": []
         },
         {
-          "title": "Varlock is joining Cloudflare",
-          "url": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
-          "date": "2026-12-02",
+          "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
+          "url": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
+          "date": "2026-12-10",
           "matches": []
         },
         {
-          "title": "Post-quantum cryptography is still safe",
-          "url": "https://blog.cloudflare.com/pq-is-still-safe/",
-          "date": "2026-12-01",
+          "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+          "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+          "date": "2026-12-10",
           "matches": []
         }
       ],
@@ -405,23 +405,23 @@
       "id": "css-tricks",
       "items": [
         {
-          "title": "Let’s Create random() CSS Shapes",
-          "url": "https://css-tricks.com/random-css-shapes/",
-          "date": "2026-12-07",
+          "title": "::highlight()",
+          "url": "https://css-tricks.com/almanac/pseudo-selectors/h/highlight/",
+          "date": "2026-12-10",
+          "matches": []
+        },
+        {
+          "title": "7 CSS Features I Use For Writing Concise Code",
+          "url": "https://css-tricks.com/7-css-features-for-concise-code/",
+          "date": "2026-12-09",
           "matches": [
             "frontend"
           ]
         },
         {
-          "title": "Strings in text-overflow: A Win for Truncated Text!",
-          "url": "https://css-tricks.com/css-text-overflow-strings/",
-          "date": "2026-12-04",
-          "matches": []
-        },
-        {
-          "title": "translate3d()",
-          "url": "https://css-tricks.com/almanac/functions/t/translate3d/",
-          "date": "2026-12-04",
+          "title": "What’s !important Newsletter #23",
+          "url": "https://css-tricks.com/newsletter/whats-important-23/",
+          "date": "2026-12-08",
           "matches": []
         }
       ],
@@ -431,21 +431,23 @@
       "id": "pragmatic",
       "items": [
         {
-          "title": "The Pulse: new gig offers devs $150-$250p/h to train AI models",
-          "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-new-gig-offers-devs-150",
-          "date": "2026-12-04",
+          "title": "The Pulse: Anthropic & Microsoft teaming up to stop capable open models?",
+          "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-anthropic-and-microsoft",
+          "date": "2026-12-11",
+          "matches": [
+            "ai"
+          ]
+        },
+        {
+          "title": "Building a bare-metal cloud provider with 48 people: Railway",
+          "url": "https://newsletter.pragmaticengineer.com/p/building-a-bare-metal-cloud-provider",
+          "date": "2026-12-10",
           "matches": []
         },
         {
-          "title": "How Ramp builds with AI",
-          "url": "https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai",
-          "date": "2026-12-03",
-          "matches": []
-        },
-        {
-          "title": "Inside Ramp's AI Transformation",
-          "url": "https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation",
-          "date": "2026-12-02",
+          "title": "What’s a “software factory” anyway?",
+          "url": "https://newsletter.pragmaticengineer.com/p/what-is-a-software-factory",
+          "date": "2026-12-09",
           "matches": []
         }
       ],
@@ -455,24 +457,26 @@
       "id": "bytebytego",
       "items": [
         {
-          "title": "What Is Machine Unlearning And How It Works",
-          "url": "https://blog.bytebytego.com/p/what-is-machine-unlearning-and-how",
-          "date": "2026-12-08",
+          "title": "The Full Spectrum Of Data Consistency Models",
+          "url": "https://blog.bytebytego.com/p/the-full-spectrum-of-data-consistency",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "EP235: Classic RAG, GraphRAG & Agentic RAG",
-          "url": "https://blog.bytebytego.com/p/ep235-classic-rag-graphrag-and-agentic",
-          "date": "2026-12-06",
+          "title": "How Spotify Used Portal to Reduce Claude Code Tokens by 90%",
+          "url": "https://blog.bytebytego.com/p/how-spotify-used-portal-to-reduce",
+          "date": "2026-12-10",
           "matches": [
             "ai"
           ]
         },
         {
-          "title": "We're hiring at ByteByteGo",
-          "url": "https://blog.bytebytego.com/p/were-hiring-at-bytebytego",
-          "date": "2026-12-05",
-          "matches": []
+          "title": "How Can a Small LLM Outsmart a Bigger Model",
+          "url": "https://blog.bytebytego.com/p/how-can-a-small-llm-outsmart-a-bigger",
+          "date": "2026-12-09",
+          "matches": [
+            "ai"
+          ]
         }
       ],
       "more": []
@@ -505,23 +509,21 @@
       "id": "simonw",
       "items": [
         {
-          "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
-          "url": "https://simonwillison.net/2026/Dec/7/llm/",
-          "date": "2026-12-08",
-          "matches": [
-            "ai"
-          ]
-        },
-        {
-          "title": "A web app for running live transcription through Cohere Transcribe 2",
-          "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
-          "date": "2026-12-08",
+          "title": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
+          "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "datasette-llm 0.3a0",
-          "url": "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
-          "date": "2026-12-07",
+          "title": "sqlite-utils 4.3",
+          "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "Quoting Claude Model 4",
+          "url": "https://simonwillison.net/2026/Dec/10/claude-model-4/",
+          "date": "2026-12-10",
           "matches": [
             "ai"
           ]
@@ -533,23 +535,21 @@
       "id": "openai",
       "items": [
         {
-          "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
-          "date": "2026-12-05",
-          "matches": [
-            "ai"
-          ]
-        },
-        {
-          "title": "Expanding AI access for California’s public servants",
-          "url": "https://openai.com/index/expanding-ai-access-california-government",
-          "date": "2026-12-05",
+          "title": "Investing in San Francisco",
+          "url": "https://openai.com/index/investing-in-san-francisco-housing",
+          "date": "2026-12-10",
           "matches": []
         },
         {
-          "title": "Sierra completes 3 months of work in 2 days with Codex",
-          "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
-          "date": "2026-12-04",
+          "title": "Honoring human rights defenders",
+          "url": "https://openai.com/index/honoring-human-rights-defenders",
+          "date": "2026-12-10",
+          "matches": []
+        },
+        {
+          "title": "Additional privacy information for Australian users",
+          "url": "https://openai.com/policies/au-privacy-information",
+          "date": "2026-12-10",
           "matches": []
         }
       ],
@@ -559,21 +559,99 @@
       "id": "huggingface",
       "items": [
         {
-          "title": "Harness Adapters for All, Now!",
-          "url": "https://huggingface.co/blog/harness-adapters-for-all",
-          "date": "2026-12-07",
+          "title": "The Open Data Behind Nemotron Models",
+          "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "Ash: a leading Physical AI model built for the edge",
-          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
-          "date": "2026-12-04",
+          "title": "Training the next Olmo with Google Cloud TPUs",
+          "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+          "date": "2026-12-10",
           "matches": []
         },
         {
-          "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
-          "url": "https://huggingface.co/blog/qwen4",
-          "date": "2026-12-04",
+          "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+          "url": "https://huggingface.co/blog/qvac/transcribepsy2",
+          "date": "2026-12-10",
+          "matches": []
+        }
+      ],
+      "more": []
+    },
+    {
+      "id": "cisa-advisories",
+      "items": [
+        {
+          "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+          "date": "2026-12-10",
+          "matches": [
+            "security"
+          ]
+        },
+        {
+          "title": "Systerel S2OPC",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-06",
+          "date": "2026-12-10",
+          "matches": []
+        },
+        {
+          "title": "Sunhillo Sureline",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-05",
+          "date": "2026-12-10",
+          "matches": []
+        }
+      ],
+      "more": []
+    },
+    {
+      "id": "cisa-news",
+      "items": [
+        {
+          "title": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities",
+          "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+          "date": "2026-12-02",
+          "matches": []
+        },
+        {
+          "title": "CISA Announces Enhanced Reporting Form for Cyber Incidents",
+          "url": "https://www.cisa.gov/news-events/news/cisa-announces-enhanced-reporting-form-cyber-incidents",
+          "date": "2026-11-09",
+          "matches": [
+            "security"
+          ]
+        },
+        {
+          "title": "CISA, FBI, HHS, USDA, and DOT Urge Critical Infrastructure To Strengthen Industrial Refrigeration and Cold Chain Monitoring Systems Cybersecurity",
+          "url": "https://www.cisa.gov/news-events/news/cisa-fbi-hhs-usda-and-dot-urge-critical-infrastructure-strengthen-industrial-refrigeration-and-cold",
+          "date": "2026-11-05",
+          "matches": [
+            "security"
+          ]
+        }
+      ],
+      "more": []
+    },
+    {
+      "id": "cert-cc",
+      "items": [
+        {
+          "title": "VU#691395: Heap-based buffer overflow in orjson can lead to out-of-bounds write",
+          "url": "https://kb.cert.org/vuls/id/691395",
+          "date": "2026-12-09",
+          "matches": []
+        },
+        {
+          "title": "VU#604762: Multiple vendors vulnerable to Unicode Normalization Collision on macOS (APFS)",
+          "url": "https://kb.cert.org/vuls/id/604762",
+          "date": "2026-11-17",
+          "matches": []
+        },
+        {
+          "title": "VU#644655: TightVNC and UltraVNC Viewer contains a heap-based buffer overflow",
+          "url": "https://kb.cert.org/vuls/id/644655",
+          "date": "2026-11-13",
           "matches": []
         }
       ],
@@ -583,106 +661,114 @@
       "id": "thehackernews",
       "items": [
         {
-          "title": "⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More",
-          "url": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
-          "date": "2026-12-08",
-          "matches": [
-            "security",
-            "ai"
-          ]
-        },
-        {
-          "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
-          "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
-          "date": "2026-12-07",
+          "title": "Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw That Can Disrupt Firewalls",
+          "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html",
+          "date": "2026-12-11",
           "matches": [
             "security"
           ]
         },
         {
-          "title": "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
-          "url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
-          "date": "2026-12-07",
+          "title": "ThreatsDay: NVIDIA Zero-Click RCE, Linux Backdoor Returns, Antivirus-Killing Driver + 18 More Stories",
+          "url": "https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html",
+          "date": "2026-12-11",
           "matches": [
             "security"
+          ]
+        },
+        {
+          "title": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts",
+          "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
+          "date": "2026-12-10",
+          "matches": [
+            "dotnet"
           ]
         }
       ],
       "more": [
         {
-          "title": "AI-Assisted Hacker Breaches Apereo CAS Servers, Steals About 9,000 MFA Secrets",
-          "url": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
-          "date": "2026-12-08",
+          "title": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation",
+          "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More",
-          "url": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
-          "date": "2026-12-08",
-          "matches": [
-            "security",
-            "ai"
-          ]
-        },
-        {
-          "title": "The Detection Gap AI-driven Attackers Are Exploiting—And How to Close It",
-          "url": "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html",
-          "date": "2026-12-07",
-          "matches": []
-        },
-        {
-          "title": "TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution",
-          "url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
-          "date": "2026-12-07",
-          "matches": []
-        },
-        {
-          "title": "Poland’s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware",
-          "url": "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html",
-          "date": "2026-12-07",
-          "matches": []
-        },
-        {
-          "title": "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor",
-          "url": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
-          "date": "2026-12-07",
-          "matches": []
-        },
-        {
-          "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
-          "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
-          "date": "2026-12-07",
+          "title": "Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw That Can Disrupt Firewalls",
+          "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html",
+          "date": "2026-12-11",
           "matches": [
             "security"
           ]
         },
         {
-          "title": "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
-          "url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
-          "date": "2026-12-07",
+          "title": "ThreatsDay: NVIDIA Zero-Click RCE, Linux Backdoor Returns, Antivirus-Killing Driver + 18 More Stories",
+          "url": "https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html",
+          "date": "2026-12-11",
           "matches": [
             "security"
           ]
         },
         {
-          "title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
-          "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
-          "date": "2026-12-06",
+          "title": "Python Library With 238 Million Monthly Downloads Has Unpatched Code Execution Flaws",
+          "url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "Two New Linux TCP/IP Bugs Give a Low-Privilege Account Root Without a User Namespace",
+          "url": "https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts",
+          "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
+          "date": "2026-12-10",
           "matches": [
-            "ai"
+            "dotnet"
           ]
         },
         {
-          "title": "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure",
-          "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
-          "date": "2026-12-06",
+          "title": "The Hacker's Toolkit Is Already on Your Endpoints — This Webinar Shows How to Spot It",
+          "url": "https://thehackernews.com/2026/12/the-hackers-toolkit-is-already-on-your.html",
+          "date": "2026-12-10",
           "matches": []
+        },
+        {
+          "title": "Hackers Turn OpenCode AI Coding Agent Into an Attack Tool Using Fake CAPTCHAs",
+          "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+          "date": "2026-12-10",
+          "matches": []
+        },
+        {
+          "title": "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
+          "url": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
+          "date": "2026-12-10",
+          "matches": [
+            "security"
+          ]
+        },
+        {
+          "title": "Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw",
+          "url": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html",
+          "date": "2026-12-10",
+          "matches": [
+            "security"
+          ]
         }
       ]
     },
     {
       "id": "krebs",
       "items": [
+        {
+          "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+          "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+          "date": "2026-12-09",
+          "matches": [
+            "security"
+          ]
+        },
         {
           "title": "Lawmakers Probe Data Security at ID Verification Firms",
           "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
@@ -694,12 +780,6 @@
           "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
           "date": "2026-11-21",
           "matches": []
-        },
-        {
-          "title": "Attackers Used Optimizely to A/B Test Malware on Top Websites",
-          "url": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
-          "date": "2026-11-18",
-          "matches": []
         }
       ],
       "more": []
@@ -708,21 +788,21 @@
       "id": "mssecurity",
       "items": [
         {
+          "title": "From first alert to verified outcome: How to operationalize Microsoft Perception",
+          "url": "https://techcommunity.microsoft.com/blog/perception-blog/from-first-alert-to-verified-outcome-how-to-operationalize-microsoft-perception/4580424",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "ClickFix campaign targets crypto users with AI coding agent",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+          "date": "2026-12-09",
+          "matches": []
+        },
+        {
           "title": "What’s new in Microsoft Security: December 2026",
           "url": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/",
           "date": "2026-12-04",
-          "matches": []
-        },
-        {
-          "title": "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
-          "date": "2026-12-03",
-          "matches": []
-        },
-        {
-          "title": "Threat actors use AI-assisted framework to target Linux systems",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
-          "date": "2026-12-02",
           "matches": []
         }
       ],
@@ -732,103 +812,99 @@
       "id": "ithome",
       "items": [
         {
-          "title": "OpenSSL發布4.1.1版，修補16個漏洞",
-          "url": "https://www.ithome.com.tw/news/181106",
-          "date": "2026-12-08",
-          "matches": [
-            "security"
-          ]
-        },
-        {
-          "title": "全球332個存在高風險漏洞的Jira Data Center執行個體暴露於公開網路",
-          "url": "https://www.ithome.com.tw/news/181097",
-          "date": "2026-12-08",
-          "matches": [
-            "security"
-          ]
-        },
-        {
-          "title": "OpenAI等4家業者倡議AI情境資訊互通，降低平臺轉換成本",
-          "url": "https://www.ithome.com.tw/news/181098",
-          "date": "2026-12-08",
+          "title": "Anthropic導入WAG授權機制，讓AI代理以獨立身分存取企業系統",
+          "url": "https://www.ithome.com.tw/news/181172",
+          "date": "2026-12-11",
           "matches": [
             "ai"
+          ]
+        },
+        {
+          "title": "資安新創Kora獲2,000萬美元融資，協助企業建置及維護AI代理",
+          "url": "https://www.ithome.com.tw/news/181159",
+          "date": "2026-12-11",
+          "matches": [
+            "security"
+          ]
+        },
+        {
+          "title": "CrowdStrike示警NemesIIS漏洞利用肆虐全球，駭客藉此竊取ASP.NET機器金鑰",
+          "url": "https://www.ithome.com.tw/news/181195",
+          "date": "2026-12-10",
+          "matches": [
+            "dotnet",
+            "security"
           ]
         }
       ],
       "more": [
         {
-          "title": "OpenSSL發布4.1.1版，修補16個漏洞",
-          "url": "https://www.ithome.com.tw/news/181106",
-          "date": "2026-12-08",
-          "matches": [
-            "security"
-          ]
-        },
-        {
-          "title": "駭客借助AI入侵Apereo CAS單一登入伺服器，竊取約9千組多因素驗證資料",
-          "url": "https://www.ithome.com.tw/news/181104",
-          "date": "2026-12-08",
+          "title": "ServiceNow推出開源CSP協定，讓AI代理人共享解決問題的經驗",
+          "url": "https://www.ithome.com.tw/news/181215",
+          "date": "2026-12-11",
           "matches": []
         },
         {
-          "title": "HashiCorp軟體簽章與發布憑證疑遭竊，官方籲暫停自動升級",
-          "url": "https://www.ithome.com.tw/news/181099",
-          "date": "2026-12-08",
-          "matches": []
-        },
-        {
-          "title": "全球332個存在高風險漏洞的Jira Data Center執行個體暴露於公開網路",
-          "url": "https://www.ithome.com.tw/news/181097",
-          "date": "2026-12-08",
-          "matches": [
-            "security"
-          ]
-        },
-        {
-          "title": "OpenAI等4家業者倡議AI情境資訊互通，降低平臺轉換成本",
-          "url": "https://www.ithome.com.tw/news/181098",
-          "date": "2026-12-08",
+          "title": "Anthropic導入WAG授權機制，讓AI代理以獨立身分存取企業系統",
+          "url": "https://www.ithome.com.tw/news/181172",
+          "date": "2026-12-11",
           "matches": [
             "ai"
           ]
         },
         {
-          "title": "Apache警告已終止支援的機器學習平臺Submarine存在重大漏洞",
-          "url": "https://www.ithome.com.tw/news/181103",
-          "date": "2026-12-08",
+          "title": "殭屍網路Mirai問世10年仍主導IoT攻擊，針對網路攝影機的攻擊增至近15倍",
+          "url": "https://www.ithome.com.tw/news/181164",
+          "date": "2026-12-11",
+          "matches": []
+        },
+        {
+          "title": "資安新創Kora獲2,000萬美元融資，協助企業建置及維護AI代理",
+          "url": "https://www.ithome.com.tw/news/181159",
+          "date": "2026-12-11",
           "matches": [
             "security"
           ]
         },
         {
-          "title": "微軟Active Directory重大權限提升漏洞CVE-2026-118148出現公開PoC",
-          "url": "https://www.ithome.com.tw/news/181101",
-          "date": "2026-12-08",
+          "title": "3COINS營運商PAL電商平臺PAL CLOSET遭駭，外洩約960萬筆會員資料",
+          "url": "https://www.ithome.com.tw/news/181199",
+          "date": "2026-12-10",
+          "matches": []
+        },
+        {
+          "title": "CrowdStrike示警NemesIIS漏洞利用肆虐全球，駭客藉此竊取ASP.NET機器金鑰",
+          "url": "https://www.ithome.com.tw/news/181195",
+          "date": "2026-12-10",
           "matches": [
+            "dotnet",
             "security"
           ]
         },
         {
-          "title": "Nvidia再傳資料外洩，駭客聲稱竊得650GB資料，包含Vera Rubin研發資訊",
-          "url": "https://www.ithome.com.tw/news/181100",
-          "date": "2026-12-08",
+          "title": "OpenAI揭露AI推論耗電量，單次請求平均耗電可讓電視運作逾2分鐘",
+          "url": "https://www.ithome.com.tw/news/181193",
+          "date": "2026-12-10",
           "matches": [
-            "security"
+            "ai"
           ]
         },
         {
-          "title": "微軟揭露Exchange Server遭利用的零時差漏洞",
-          "url": "https://www.ithome.com.tw/news/181092",
-          "date": "2026-12-08",
-          "matches": [
-            "security"
-          ]
+          "title": "Niantic Spatial推出空間智慧模型Vega，加速真實世界3D重建",
+          "url": "https://www.ithome.com.tw/news/181198",
+          "date": "2026-12-10",
+          "matches": []
         },
         {
-          "title": "TeamViewer發布電腦版與行動裝置版用戶端更新，修補滿分重大漏洞",
-          "url": "https://www.ithome.com.tw/news/181096",
-          "date": "2026-12-08",
+          "title": "Meta Muse AI代理人在臺灣上線，整合到FB、Messenger",
+          "url": "https://www.ithome.com.tw/news/181196",
+          "date": "2026-12-10",
+          "matches": []
+        },
+        {
+          "title": "NemesIIS漏洞攻擊活動迅速擴大，已波及逾2,200臺主機，超過2,000個組織受影響",
+          "url": "https://www.ithome.com.tw/news/181200",
+          "date": "2026-12-10",
           "matches": [
             "security"
           ]
@@ -836,5 +912,5 @@
       ]
     }
   ],
-  "fetchedAt": "2026-12-08T07:27:40.344Z"
+  "fetchedAt": "2026-12-11T01:24:56.145Z"
 }

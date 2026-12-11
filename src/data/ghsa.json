@@ -5,189 +5,194 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "items": [
     {
-      "ghsa": "GHSA-2756-j7rr-9464",
-      "cve": "CVE-2026-59972",
-      "severity": "high",
-      "cvss": null,
-      "ecosystem": "npm",
-      "packages": [
-        "unzipper"
-      ],
-      "patched": [
-        "0.12.4"
-      ],
-      "summary": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass",
-      "published": "2026-12-07"
-    },
-    {
-      "ghsa": "GHSA-343g-5v7x-x325",
-      "cve": "CVE-2026-140118",
-      "severity": "high",
-      "cvss": 7.1,
-      "ecosystem": "npm",
-      "packages": [
-        "tar"
-      ],
-      "patched": [
-        "8.0.0"
-      ],
-      "summary": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
-      "published": "2026-12-07"
-    },
-    {
-      "ghsa": "GHSA-374v-j3m9-frpm",
-      "cve": "CVE-2026-81193",
-      "severity": "high",
-      "cvss": null,
-      "ecosystem": "go",
-      "packages": [
-        "github.com/nyaruka/phonenumbers",
-        "github.com/nyaruka/phonenumbers/v2"
-      ],
-      "patched": [
-        "1.8.1",
-        "2.0.4"
-      ],
-      "summary": "phonenumbers: Remote panic in Parse() via crafted RFC3966 input with `tel:` after `;phone-context=`",
-      "published": "2026-12-07"
-    },
-    {
-      "ghsa": "GHSA-4j3m-92w4-89g3",
-      "cve": "CVE-2026-64853",
-      "severity": "high",
-      "cvss": null,
-      "ecosystem": "go",
-      "packages": [
-        "github.com/versity/versitygw"
-      ],
-      "patched": [
-        "1.7.0"
-      ],
-      "summary": "Versity Gateway: CopyObject/UploadPartCopy object-key path traversal",
-      "published": "2026-12-07"
-    },
-    {
-      "ghsa": "GHSA-5qxq-cgm8-6j7r",
-      "cve": "CVE-2026-140119",
-      "severity": "high",
-      "cvss": 7.1,
-      "ecosystem": "npm",
-      "packages": [
-        "tar"
-      ],
-      "patched": [
-        "8.0.0"
-      ],
-      "summary": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
-      "published": "2026-12-07"
-    },
-    {
-      "ghsa": "GHSA-5r4m-2pw8-7gvw",
-      "cve": "CVE-2026-85281",
-      "severity": "high",
-      "cvss": null,
-      "ecosystem": "npm",
-      "packages": [
-        "express-restify-mongoose"
-      ],
-      "patched": [
-        "9.0.13"
-      ],
-      "summary": "express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter",
-      "published": "2026-12-07"
-    },
-    {
-      "ghsa": "GHSA-647v-fx48-f595",
-      "cve": "CVE-2026-84991",
-      "severity": "high",
-      "cvss": null,
-      "ecosystem": "npm",
-      "packages": [
-        "whatsapp-api-js"
-      ],
-      "patched": [
-        "6.2.2"
-      ],
-      "summary": "whatsapp-api-js: Pre-auth Unbounded Webhook Body Buffering DoS",
-      "published": "2026-12-07"
-    },
-    {
-      "ghsa": "GHSA-c57w-9q2x-54pc",
-      "cve": "CVE-2026-77284",
-      "severity": "high",
-      "cvss": 7.7,
-      "ecosystem": "pip",
-      "packages": [
-        "morgan"
-      ],
-      "patched": [
-        "0.15.0"
-      ],
-      "summary": "Morgan: Path traversal via attacker-controlled filenames and URLs from a package index",
-      "published": "2026-12-07"
-    },
-    {
-      "ghsa": "GHSA-grm3-hcqf-hm28",
-      "cve": "CVE-2026-115875",
-      "severity": "high",
-      "cvss": null,
-      "ecosystem": "pip",
-      "packages": [
-        "everos"
-      ],
-      "patched": [
-        "1.1.4",
-        "1.2.1"
-      ],
-      "summary": "EverOS: Path traversal in the knowledge document upload via unvalidated filename",
-      "published": "2026-12-07"
-    },
-    {
-      "ghsa": "GHSA-h9jm-vfr6-ppcp",
-      "cve": "CVE-2026-64854",
-      "severity": "critical",
-      "cvss": null,
-      "ecosystem": "go",
-      "packages": [
-        "github.com/versity/versitygw"
-      ],
-      "patched": [
-        "1.7.0"
-      ],
-      "summary": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys",
-      "published": "2026-12-07"
-    },
-    {
-      "ghsa": "GHSA-q4wx-wj4j-4657",
-      "cve": "CVE-2026-62375",
+      "ghsa": "GHSA-2c7x-4vwq-c58v",
+      "cve": "CVE-2026-62358",
       "severity": "high",
       "cvss": null,
       "ecosystem": "maven",
       "packages": [
-        "org.openidentityplatform.opendj:opendj-server-legacy"
+        "de.tk.opensource:secon-tool"
       ],
       "patched": [
-        "5.1.2"
+        "1.2.2"
       ],
-      "summary": "OpenDJ Unbounded VLV offset array allocation → memory-exhaustion DoS",
-      "published": "2026-12-07"
+      "summary": "secon-tool: Signature Verification Bypass via Unsigned CMS Message",
+      "published": "2026-12-11"
     },
     {
-      "ghsa": "GHSA-rh46-vc3j-w2w3",
-      "cve": "CVE-2026-104088",
-      "severity": "critical",
-      "cvss": 9.2,
-      "ecosystem": "go",
+      "ghsa": "GHSA-33x2-jv8j-4cxv",
+      "cve": "CVE-2026-62678",
+      "severity": "high",
+      "cvss": 7.7,
+      "ecosystem": "npm",
       "packages": [
-        "github.com/openbao/openbao",
-        "github.com/openbao/openbao/v2"
+        "kanban"
       ],
       "patched": [
-        "2.6.2"
+        "0.1.66"
       ],
-      "summary": "OpenBao - Internal Operation Dispatching Leads to Token Creation",
-      "published": "2026-12-07"
+      "summary": "Kanban: Command Execution via `runCommand` API is possible through DNS Rebinding",
+      "published": "2026-12-11"
+    },
+    {
+      "ghsa": "GHSA-55x7-cxhh-m8j3",
+      "cve": "CVE-2026-63480",
+      "severity": "high",
+      "cvss": null,
+      "ecosystem": "go",
+      "packages": [
+        "github.com/l3montree-dev/devguard"
+      ],
+      "patched": [
+        "1.8.0"
+      ],
+      "summary": "DevGuard: Path traversal in in-toto supply-chain link upload allows authenticated project members to write arbitrary files on the DevGuard server",
+      "published": "2026-12-11"
+    },
+    {
+      "ghsa": "GHSA-88pj-cgpg-492r",
+      "cve": "CVE-2026-62980",
+      "severity": "high",
+      "cvss": null,
+      "ecosystem": "pip",
+      "packages": [
+        "bracex"
+      ],
+      "patched": [
+        "2.7"
+      ],
+      "summary": "Bracex: Denial of Service via Uncontrolled Recursion When Gathering Literals",
+      "published": "2026-12-11"
+    },
+    {
+      "ghsa": "GHSA-c84m-p8px-4wpx",
+      "cve": "CVE-2026-77402",
+      "severity": "critical",
+      "cvss": null,
+      "ecosystem": "composer",
+      "packages": [
+        "spiral/framework",
+        "spiral/session"
+      ],
+      "patched": [
+        "3.13.1",
+        "3.17.1"
+      ],
+      "summary": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write",
+      "published": "2026-12-11"
+    },
+    {
+      "ghsa": "GHSA-f5rx-pv38-28f9",
+      "cve": "CVE-2026-63185",
+      "severity": "high",
+      "cvss": null,
+      "ecosystem": "pip",
+      "packages": [
+        "bracex"
+      ],
+      "patched": [
+        "3.0"
+      ],
+      "summary": "Bracex: Denial of Service via Exponential-Time Backtracking on Unbalanced Braces",
+      "published": "2026-12-11"
+    },
+    {
+      "ghsa": "GHSA-h75v-rcgg-854x",
+      "cve": "CVE-2026-133290",
+      "severity": "high",
+      "cvss": null,
+      "ecosystem": "nuget",
+      "packages": [
+        "Microsoft.NETCore.App.Runtime.linux-arm",
+        "Microsoft.NETCore.App.Runtime.linux-arm64",
+        "Microsoft.NETCore.App.Runtime.linux-musl-arm"
+      ],
+      "patched": [
+        "10.0.16",
+        "11.0.1"
+      ],
+      "summary": "Microsoft Security Advisory CVE-2026-133290 - ASP.NET Core Elevation of Privilege Vulnerability",
+      "published": "2026-12-11"
+    },
+    {
+      "ghsa": "GHSA-h8xp-g5cq-35xw",
+      "cve": "CVE-2026-85273",
+      "severity": "high",
+      "cvss": null,
+      "ecosystem": "npm",
+      "packages": [
+        "braintrust"
+      ],
+      "patched": [
+        "3.23.1"
+      ],
+      "summary": "Braintrust: Claude Agent SDK instrumentation may record API keys in Braintrust trace metadata",
+      "published": "2026-12-11"
+    },
+    {
+      "ghsa": "GHSA-m735-6r63-9h7q",
+      "cve": "CVE-2026-82400",
+      "severity": "high",
+      "cvss": null,
+      "ecosystem": "npm",
+      "packages": [
+        "@opena2a/aim-sdk"
+      ],
+      "patched": [
+        "1.0.3"
+      ],
+      "summary": "OpenA2A AIM: Delegation verification does not enforce the signed expiry window (expired delegations verify as valid)",
+      "published": "2026-12-11"
+    },
+    {
+      "ghsa": "GHSA-mq5m-fmj8-28hr",
+      "cve": "CVE-2026-81191",
+      "severity": "high",
+      "cvss": null,
+      "ecosystem": "maven",
+      "packages": [
+        "io.micronaut.grpc:micronaut-protobuff-json-support"
+      ],
+      "patched": [
+        "4.13.0",
+        "5.0.1"
+      ],
+      "summary": "Micronaut gRPC JSON proxy aggregates unbounded server-streaming responses into memory",
+      "published": "2026-12-11"
+    },
+    {
+      "ghsa": "GHSA-mr7c-36pq-2g89",
+      "cve": "CVE-2026-136570",
+      "severity": "high",
+      "cvss": null,
+      "ecosystem": "nuget",
+      "packages": [
+        "Microsoft.NETCore.App.Runtime.win-arm64",
+        "Microsoft.NETCore.App.Runtime.win-x64",
+        "Microsoft.NETCore.App.Runtime.win-x86"
+      ],
+      "patched": [
+        "10.0.16",
+        "11.0.1"
+      ],
+      "summary": "Microsoft Security Advisory CVE-2026-136570 - .NET Denial of Service Vulnerability",
+      "published": "2026-12-11"
+    },
+    {
+      "ghsa": "GHSA-q3p5-v4g2-85hm",
+      "cve": "CVE-2026-62981",
+      "severity": "high",
+      "cvss": null,
+      "ecosystem": "pip",
+      "packages": [
+        "bracex"
+      ],
+      "patched": [
+        "2.7"
+      ],
+      "summary": "Bracex: Denial of Service via Omission of Empty Comma-Slot Counting",
+      "published": "2026-12-11"
     }
   ],
-  "fetchedAt": "2026-12-08T07:27:41.181Z"
+  "fetchedAt": "2026-12-11T01:24:56.267Z"
 }
