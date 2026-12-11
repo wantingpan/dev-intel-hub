@@ -1,0 +1,273 @@
+---
+// 首頁主角「今日即時情報流」：直接匯總 22 個公開來源每天 4 次自動抓回的最新文章（0 AI Token），
+// 依發布日期新到舊排序，並由 js/live-feed.js 動態標註「今日／昨日」新鮮度徽章與分類篩選。
+// Home hero "Live Tech & Security Stream": aggregates all 22 auto-synced feeds (0 AI tokens),
+// sorted newest-first with dynamic TODAY / YESTERDAY freshness badges and topic filters.
+import config from '../data/feed-sources.json';
+import feeds from '../data/feeds.json';
+import { t, href, formatDate, type Lang } from '../i18n/ui';
+import { safeUrl } from '../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+
+const srcMap = new Map(config.sources.map((x) => [x.id, x]));
+const interestName = new Map(config.interests.map((i) => [i.id, i.name[lang]]));
+const US_OFFICIAL = new Set(['cisa-advisories', 'cisa-news', 'cert-cc']);
+
+interface LiveItem {
+  title: string;
+  url: string;
+  date: string | null;
+  matches: string[];
+  srcId: string;
+  srcName: string;
+  srcLang: 'zh-TW' | 'en';
+  officialUs: boolean;
+  buckets: string[];
+}
+
+const seen = new Set<string>();
+const items: LiveItem[] = [];
+
+for (const src of feeds.sources ?? []) {
+  const meta = srcMap.get(src.id);
+  if (!meta) continue;
+  // 台灣中文來源（iThome）同時納入試算 more 清單（去重），讓中文最新文章更充實
+  // Include `more` for Taiwan Chinese source (deduped) so Chinese daily headlines stay rich
+  const pool = src.id === 'ithome'
+    ? [...(src.items ?? []), ...(src.more ?? [])]
+    : (src.items ?? []);
+
+  for (const it of pool) {
+    if (!it.url || seen.has(it.url)) continue;
+    seen.add(it.url);
+
+    const buckets = new Set<string>();
+    if (meta.lang === 'zh-TW' || meta.group === 'taiwan') buckets.add('taiwan');
+    if (meta.group === 'security' || it.matches.includes('security')) buckets.add('security');
+    if (meta.group === 'ai' || it.matches.includes('ai')) buckets.add('ai');
+    if (
+      meta.group === 'architecture' ||
+      meta.id === 'netflix' ||
+      it.matches.some((m) => m === 'architecture' || m === 'agile' || m === 'career')
+    ) {
+      buckets.add('arch');
+    }
+    if (
+      ['dotnet-blog', 'github-blog', 'cloudflare', 'aws', 'css-tricks'].includes(meta.id) ||
+      it.matches.some((m) => m === 'dotnet' || m === 'frontend')
+    ) {
+      buckets.add('stack');
+    }
+    if (buckets.size === 0) buckets.add('arch');
+
+    items.push({
+      title: it.title,
+      url: it.url,
+      date: it.date ?? null,
+      matches: it.matches ?? [],
+      srcId: meta.id,
+      srcName: meta.name,
+      srcLang: meta.lang === 'zh-TW' ? 'zh-TW' : 'en',
+      officialUs: US_OFFICIAL.has(meta.id),
+      buckets: [...buckets],
+    });
+  }
+}
+
+// 嚴格依日期由新到舊排序；同日優先呈現美國官方資安公告與命中關注主題的文章
+// Strictly newest first; within the same date prioritize official US advisories and on-topic matches
+items.sort(
+  (a, b) =>
+    (b.date ?? '').localeCompare(a.date ?? '') ||
+    Number(b.officialUs) - Number(a.officialUs) ||
+    b.matches.length - a.matches.length
+);
+
+const filterTabs = [
+  { id: '', label: s.liveAll },
+  { id: 'taiwan', label: s.liveTaiwan },
+  { id: 'security', label: s.liveSecurity },
+  { id: 'ai', label: s.liveAi },
+  { id: 'arch', label: s.liveArch },
+  { id: 'stack', label: s.liveStack },
+];
+---
+<section class="panel live" aria-labelledby="live-title" data-live-feed>
+  <div class="head">
+    <div>
+      <h2 id="live-title">{s.liveTitle}</h2>
+      <p class="live-lede">{s.liveLede}</p>
+    </div>
+    <a class="all-feeds" href={href(`${lang}/feeds/`)}>{s.liveAllSources}</a>
+  </div>
+
+  <div class="tabs" role="group" aria-label={s.liveTitle}>
+    {filterTabs.map((tab, i) => (
+      <button
+        type="button"
+        class="tab"
+        data-bucket={tab.id}
+        aria-pressed={i === 0 ? 'true' : 'false'}
+      >
+        {tab.label}
+      </button>
+    ))}
+  </div>
+
+  <ul class="feed-list" data-live-list>
+    {items.map((it) => {
+      const u = safeUrl(it.url);
+      return (
+        <li
+          class:list={['row', { 'is-us': it.officialUs }]}
+          data-buckets={it.buckets.join(' ')}
+          data-date={it.date ?? ''}
+        >
+          <div class="row-top">
+            <span
+              class="fresh"
+              data-fresh-badge
+              data-today-label={s.badgeToday}
+              data-yesterday-label={s.badgeYesterday}
+              hidden
+            ></span>
+            {it.officialUs && <span class="us-tag">{s.badgeUsOfficial}</span>}
+            {u ? (
+              <a class="title" href={u} target="_blank" rel="noopener noreferrer" lang={it.srcLang}>
+                {it.title}
+              </a>
+            ) : (
+              <span class="title" lang={it.srcLang}>{it.title}</span>
+            )}
+          </div>
+          <div class="meta">
+            <span class="src-name">{it.srcName}</span>
+            {it.date && <time datetime={it.date} class="num">{formatDate(it.date, lang)}</time>}
+            {it.matches.slice(0, 3).map((m) => (
+              <span class="tag">{interestName.get(m) ?? m}</span>
+            ))}
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+
+  <p class="empty" data-live-empty hidden>{s.liveEmpty}</p>
+  <button type="button" class="more-btn" data-live-more hidden>{s.liveMore}</button>
+</section>
+
+<script is:inline src={href('js/live-feed.js')} defer></script>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1rem; margin-bottom: .75rem; }
+  h2 { margin: 0; }
+  .live-lede { margin: .2rem 0 0; font-size: .88rem; color: var(--muted); }
+  .all-feeds { font-size: .88rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .all-feeds:hover { text-decoration: underline; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .75rem; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
+  .tab {
+    font: inherit;
+    font-size: .86rem;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: .28rem .85rem;
+    cursor: pointer;
+  }
+  .tab[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+
+  .feed-list { list-style: none; margin: 0; padding: 0; }
+  .row {
+    padding: .75rem .25rem;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+  }
+  .row:last-child { border-bottom: 0; }
+  .row:hover { background: var(--bg); border-radius: var(--radius-sm); }
+  .row-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .45rem;
+  }
+  .fresh {
+    font-size: .74rem;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: .02rem .42rem;
+    line-height: 1.5;
+    letter-spacing: .02em;
+    flex: none;
+  }
+  .fresh[data-fresh-kind='today'] {
+    background: var(--alert);
+    color: #fff;
+  }
+  .fresh[data-fresh-kind='yesterday'] {
+    background: var(--c-cloud-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .us-tag {
+    font-size: .74rem;
+    font-weight: 600;
+    color: var(--c-security);
+    background: var(--c-security-bg);
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    padding: 0 .38rem;
+    line-height: 1.5;
+    flex: none;
+  }
+  .title {
+    font-weight: 600;
+    font-size: .96rem;
+    line-height: 1.45;
+    color: var(--ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  a.title:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .2rem .55rem;
+    font-size: .82rem;
+    color: var(--muted);
+  }
+  .src-name { font-weight: 500; }
+  .tag {
+    font-size: .76rem;
+    font-weight: 600;
+    color: var(--accent);
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    padding: 0 .32rem;
+    line-height: 1.45;
+  }
+  .empty { color: var(--muted); margin: .75rem 0; }
+  .more-btn {
+    margin-top: .75rem;
+    font: inherit;
+    font-size: .9rem;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: .45rem 1.15rem;
+    min-height: 2.5rem;
+    cursor: pointer;
+  }
+</style>

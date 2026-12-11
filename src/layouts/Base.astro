@@ -70,9 +70,11 @@ const pagePath = (l: string) =>
       </nav>
     </header>
     <main id="main">
-      <p class="stale-banner" role="status" data-stale-check data-verified={meta.verifiedOn} data-threshold={meta.staleAfterDays} hidden>
-        {s.staleA}<time datetime={meta.verifiedOn} class="num">{meta.verifiedOn}</time>{s.staleB}<span class="num" data-stale-days></span>{s.staleC}
-      </p>
+      {(page === 'impact' || page === 'digest') && (
+        <p class="stale-banner" role="status" data-stale-check data-verified={meta.verifiedOn} data-threshold={meta.staleAfterDays} hidden>
+          {s.staleA}<time datetime={meta.verifiedOn} class="num">{meta.verifiedOn}</time>{s.staleB}<span class="num" data-stale-days></span>{s.staleC}
+        </p>
+      )}
       <slot />
     </main>
     <script is:inline src={href('js/freshness.js')} defer></script>

@@ -1,12 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ActionList from '../../components/ActionList.astro';
-import NewsList from '../../components/NewsList.astro';
-import MonthlyDigest from '../../components/MonthlyDigest.astro';
+import LiveFeedList from '../../components/LiveFeedList.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import VulnTabs from '../../components/VulnTabs.astro';
 import EolHint from '../../components/EolHint.astro';
-import meta from '../../data/meta.json';
+import feeds from '../../data/feeds.json';
 import { langs, t, type Lang } from '../../i18n/ui';
 
 export function getStaticPaths() {
@@ -15,22 +14,29 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const s = t(lang);
+
+// 以台灣時間（UTC+8）顯示最新自動同步時間 / Format latest auto-sync time in Taiwan time (UTC+8)
+const syncedMs = feeds.fetchedAt ? Date.parse(feeds.fetchedAt) : Date.now();
+const syncedTw = new Date(syncedMs + 8 * 3600_000).toISOString().slice(0, 16).replace('T', ' ');
 ---
 <Base lang={lang}>
   <header class="intro">
     <h1>{s.homeTitle}</h1>
     <p>{s.tagline}</p>
-    <p class="verified">{s.verified} <time datetime={meta.verifiedOn} class="num">{meta.verifiedOn}</time></p>
+    <p class="verified">
+      <span class="live-dot" aria-hidden="true"></span>
+      {s.autoSynced} <time datetime={feeds.fetchedAt} class="num">{syncedTw} (UTC+8)</time>
+      <span class="sep">·</span>
+      <span>{s.feedsSync}</span>
+    </p>
   </header>
 
   <ActionList lang={lang} />
 
   <div class="grid">
-    <NewsList lang={lang} />
+    <LiveFeedList lang={lang} />
     <Sidebar lang={lang} />
   </div>
-
-  <MonthlyDigest lang={lang} compact />
 
   <VulnTabs lang={lang} />
 
@@ -46,7 +52,9 @@ const s = t(lang);
   .intro { margin: 0 0 1.25rem; }
   h1 { margin: 0; font-size: 1.7rem; font-weight: 600; letter-spacing: -0.01em; }
   .intro p { color: var(--muted); margin: .25rem 0 0; max-width: 70ch; }
-  .intro .verified { font-size: .88rem; margin-top: .15rem; }
+  .intro .verified { font-size: .88rem; margin-top: .3rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-industry); display: inline-block; flex: none; }
+  .sep { opacity: .6; }
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.25rem; align-items: start; margin-bottom: 1.25rem; }
   @media (max-width: 860px) {
     .grid { grid-template-columns: 1fr; }

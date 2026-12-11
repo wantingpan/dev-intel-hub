@@ -18,6 +18,7 @@ const { lang, compact = false, hideTitle = false } = Astro.props;
 const s = t(lang);
 
 interface DigestRow {
+  rowId?: string;
   month: string;       // YYYY-MM
   date: string;        // YYYY-MM-DD
   dateLabel: string;
@@ -89,6 +90,7 @@ for (const item of timeline as TimelineEntry[]) {
 // 2. 新聞動態（news.json）/ News stories
 for (const n of news) {
   rows.push({
+    rowId: `news-${n.id}`,
     month: n.date.slice(0, 7),
     date: n.date,
     dateLabel: fmtDigestDate(n.date),
@@ -101,7 +103,6 @@ for (const n of news) {
     tagLabel: s.cat[n.category as Category],
     sourceName: n.source,
     sourceUrl: safeUrl(n.url),
-    internalUrl: compact ? `#news-${n.id}` : href(`${lang}/#news-${n.id}`),
   });
 }
 
@@ -200,6 +201,7 @@ const rowLimit = compact ? 6 : 0; // 0 = 獨立專頁顯示該月全部 / 0 = sh
     <ol class="d-table" data-digest-list>
       {rows.map((r, idx) => (
         <li
+          id={r.rowId}
           class="d-row"
           data-month={r.month}
           data-date={r.date}

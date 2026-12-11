@@ -98,6 +98,25 @@
       });
     }
 
+    function openFromHash() {
+      var id = location.hash.slice(1);
+      if (!/^news-[\w-]+$/.test(id)) return;
+      var target = document.getElementById(id);
+      if (!target) return;
+      var m = target.getAttribute('data-month') || '';
+      if (m) {
+        activeMonth = m;
+        monthBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-digest-month') === m)); });
+      }
+      activeFilter = 'all';
+      filterBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-digest-filter') === 'all')); });
+      expanded = true;
+      apply();
+      target.scrollIntoView();
+    }
+
     apply();
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
   });
 })();

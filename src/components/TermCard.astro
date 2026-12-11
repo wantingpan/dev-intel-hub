@@ -36,7 +36,7 @@ const otherColon = other === 'en' ? ': ' : '：';
         <p class="rel">
           <span class="lbl">{s.relatedLabel}</span>
           {relEvents.map((e) => <a href={href(`${lang}/impact/#${e!.id}`)}>{e!.title[lang]}</a>)}
-          {relNews.map((n) => <a href={href(`${lang}/#news-${n!.id}`)}>{n!.title[lang]}</a>)}
+          {relNews.map((n) => <a href={href(`${lang}/digest/#news-${n!.id}`)}>{n!.title[lang]}</a>)}
         </p>
       )}
       <TermLinks lang={lang} ids={g.seeAlso} label={s.seeAlsoLabel} />

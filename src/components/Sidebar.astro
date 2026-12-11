@@ -1,57 +1,145 @@
 ---
-import news from '../data/news.json';
-import cves from '../data/cves.json';
-import { t, categories, type Lang } from '../i18n/ui';
-import CategoryIcon from './CategoryIcon.astro';
-import FeedsCard from './FeedsCard.astro';
+// 首頁右側欄：100% 自動即時統計（近 48 小時情報數、CISA KEV、GHSA 套件公告、領域分布）＋深度專頁入口。
+// Home sidebar: 100% live auto-synced stats (48h items, CISA KEV, GHSA advisories, topic mix) + links to curated Digest & Event Impact pages.
+import config from '../data/feed-sources.json';
+import feeds from '../data/feeds.json';
+import kev from '../data/kev.json';
+import ghsa from '../data/ghsa.json';
+import timeline from '../data/timeline.json';
+import events from '../data/events.json';
+import { t, href, formatDate, type Lang } from '../i18n/ui';
+import type { ImpactEvent, TimelineEntry } from '../types';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
-const counts = categories
-  .map((c) => ({ c, n: news.filter((x) => x.category === c).length }))
+
+const srcMap = new Map(config.sources.map((x) => [x.id, x]));
+const seen = new Set<string>();
+const allItems: { date: string | null; buckets: string[] }[] = [];
+
+for (const src of feeds.sources ?? []) {
+  const meta = srcMap.get(src.id);
+  if (!meta) continue;
+  const pool = src.id === 'ithome'
+    ? [...(src.items ?? []), ...(src.more ?? [])]
+    : (src.items ?? []);
+  for (const it of pool) {
+    if (!it.url || seen.has(it.url)) continue;
+    seen.add(it.url);
+    const buckets: string[] = [];
+    if (meta.group === 'security' || it.matches.includes('security')) buckets.push('security');
+    if (meta.group === 'ai' || it.matches.includes('ai')) buckets.push('ai');
+    if (meta.group === 'architecture' || meta.id === 'netflix' || it.matches.some((m) => m === 'architecture' || m === 'agile' || m === 'career')) buckets.push('arch');
+    if (['dotnet-blog', 'github-blog', 'cloudflare', 'aws', 'css-tricks'].includes(meta.id) || it.matches.some((m) => m === 'dotnet' || m === 'frontend')) buckets.push('stack');
+    if (meta.lang === 'zh-TW' || meta.group === 'taiwan') buckets.push('taiwan');
+    allItems.push({ date: it.date ?? null, buckets });
+  }
+}
+
+// 計算近 48 小時（基準為最新抓取日往回推 1 天）新增文章數 / Count items from the last 48h relative to fetch date
+const refMs = feeds.fetchedAt ? Date.parse(feeds.fetchedAt) : Date.now();
+const cutoff48h = new Date(refMs + 8 * 3600000 - 86400000).toISOString().slice(0, 10);
+const recent48h = allItems.filter((x) => x.date && x.date >= cutoff48h).length;
+
+const stats = [
+  { label: s.statRecent48h, value: recent48h, href: '#live-title' },
+  { label: s.statKevRecent, value: (kev.items ?? []).length, href: '#vulns', alert: true },
+  { label: s.statGhsaRecent, value: (ghsa.items ?? []).length, href: '#vulns' },
+];
+
+const mixDefs = [
+  { id: 'security', label: s.liveSecurity, cls: 'f-security' },
+  { id: 'ai', label: s.liveAi, cls: 'f-ai' },
+  { id: 'arch', label: s.liveArch, cls: 'f-industry' },
+  { id: 'stack', label: s.liveStack, cls: 'f-cloud' },
+  { id: 'taiwan', label: s.liveTaiwan, cls: 'f-lang' },
+];
+const counts = mixDefs
+  .map((d) => ({ ...d, n: allItems.filter((x) => x.buckets.includes(d.id)).length }))
   .sort((a, b) => b.n - a.n);
 const max = Math.max(...counts.map((x) => x.n), 1);
-const stats = [
-  { label: s.total, value: news.length },
-  { label: s.hotCount, value: news.filter((x) => x.hot).length },
-  { label: s.exploitedCount, value: cves.filter((x) => x.severity === 'exploited').length, alert: true },
-];
+
+const latestTimeline = [...(timeline as TimelineEntry[])]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 3);
+const latestEvents = [...(events as ImpactEvent[])]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 2);
 ---
 <aside class="side">
   <dl class="stats">
     {stats.map((x) => (
-      <div class:list={['stat', { alert: x.alert }]}>
+      <a class:list={['stat', { alert: x.alert }]} href={x.href}>
         <dt>{x.label}</dt>
         <dd class="num">{x.value}</dd>
-      </div>
+      </a>
     ))}
   </dl>
+
   <section class="panel" aria-labelledby="mix-title">
-    <h2 id="mix-title">{s.mixTitle}</h2>
+    <h2 id="mix-title">{s.liveMixTitle}</h2>
     <ul class="bars">
-      {counts.map(({ c, n }) => (
+      {counts.map((x) => (
         <li>
-          <span class="label"><CategoryIcon category={c} size={22} />{s.cat[c]}</span>
+          <span class="label">{x.label}</span>
           <svg class="bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
             <rect class="track" width="100" height="8" rx="4" />
-            <rect class:list={['fill', `f-${c}`]} width={Math.max(2, (n / max) * 100)} height="8" rx="4" />
+            <rect class:list={['fill', x.cls]} width={Math.max(2, (x.n / max) * 100)} height="8" rx="4" />
           </svg>
-          <span class="num count">{n} <span class="unit">{s.items}</span></span>
+          <span class="num count">{x.n} <span class="unit">{s.items}</span></span>
         </li>
       ))}
     </ul>
   </section>
-  <FeedsCard lang={lang} />
+
+  <section class="panel curated" aria-labelledby="curated-title">
+    <h2 id="curated-title">{s.sideCuratedTitle}</h2>
+    <p class="lede">{s.sideCuratedLede}</p>
+    <ul class="quick-list">
+      {latestEvents.map((e) => (
+        <li>
+          <a href={href(`${lang}/impact/#${e.id}`)}>{e.title[lang].split(/[：:]/)[0]}</a>
+          <span class="q-meta">
+            <span class:list={['st', e.status]}>{s.status[e.status]}</span>
+            <time datetime={e.date} class="num">{formatDate(e.date, lang)}</time>
+          </span>
+        </li>
+      ))}
+      {latestTimeline.slice(0, 2).map((tl) => (
+        <li>
+          <a href={href(`${lang}/digest/`)}>{tl.title[lang]}</a>
+          <span class="q-meta">
+            <span class="st tl">{s.digestTimelineTag}</span>
+            <time datetime={tl.date} class="num">{formatDate(tl.date, lang)}</time>
+          </span>
+        </li>
+      ))}
+    </ul>
+    <div class="quick-links">
+      <a href={href(`${lang}/digest/`)}>{s.sideGoDigest}</a>
+      <a href={href(`${lang}/impact/`)}>{s.sideGoImpact}</a>
+    </div>
+  </section>
 </aside>
 
 <style>
   .side { display: flex; flex-direction: column; gap: 1rem; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: 0; }
-  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .7rem .8rem; }
-  dt { font-size: .8rem; color: var(--muted); }
-  dd { margin: 0; font-size: 1.7rem; font-weight: 600; line-height: 1.2; }
+  .stat {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: .7rem .75rem;
+  }
+  .stat:hover { border-color: var(--accent); }
+  dt { font-size: .78rem; color: var(--muted); }
+  dd { margin: 0; font-size: 1.65rem; font-weight: 600; line-height: 1.2; }
   .alert dd { color: var(--alert); }
+
   .bars { list-style: none; margin: .75rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
   .bars li { display: grid; grid-template-columns: 1fr auto; gap: .2rem .5rem; font-size: .88rem; }
   .bar { grid-column: 1 / -1; grid-row: 2; width: 100%; height: 8px; display: block; }
@@ -59,7 +147,21 @@ const stats = [
   .fill { fill: var(--accent); }
   .f-ai { fill: var(--c-ai); } .f-lang { fill: var(--c-lang); } .f-cloud { fill: var(--c-cloud); }
   .f-security { fill: var(--c-security); } .f-industry { fill: var(--c-industry); }
-  .label { display: inline-flex; align-items: center; gap: .45rem; }
+  .label { font-weight: 500; }
   .count { font-weight: 600; }
   .unit { font-weight: 400; color: var(--muted); font-size: .8rem; }
+
+  .curated h2 { margin-bottom: .3rem; }
+  .curated .lede { margin: 0 0 .5rem; font-size: .86rem; }
+  .quick-list { list-style: none; margin: 0; padding: 0; }
+  .quick-list li { padding: .5rem 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: .18rem; }
+  .quick-list a { font-size: .9rem; font-weight: 500; line-height: 1.4; color: var(--ink); text-decoration: none; }
+  .quick-list a:hover { color: var(--accent); text-decoration: underline; }
+  .q-meta { display: flex; gap: .5rem; align-items: center; font-size: .78rem; color: var(--muted); }
+  .st { font-weight: 600; }
+  .st.monitoring, .st.ongoing { color: var(--warn); }
+  .st.tl { color: var(--alert); }
+  .quick-links { margin-top: .6rem; padding-top: .6rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: .35rem; font-size: .88rem; font-weight: 600; }
+  .quick-links a { text-decoration: none; }
+  .quick-links a:hover { text-decoration: underline; }
 </style>
