@@ -23,7 +23,7 @@ A daily briefing for software engineers covering AI, languages and frameworks, c
 
 **https://wantingpan.github.io/dev-intel-hub/**
 
-- `.github/workflows/pages.yml` 每天台灣時間 07:30 自動抓取 CISA 漏洞、GitHub 套件漏洞、版本到期日與 19 個技術 RSS，建置後發佈到 GitHub Pages。免費、不耗 AI Token，也不會產生自動 commit。
+- `.github/workflows/pages.yml` 每天台灣時間 08:10、12:10、17:10、22:30 自動抓取 CISA 漏洞、GitHub 套件漏洞、版本到期日與 27 個技術／資安 RSS，建置後發佈到 GitHub Pages。免費、不耗 AI Token，也不會產生自動 commit。
 - 推送到 `main` 時也會重新發佈；想立刻更新，可到 GitHub → **Actions → Publish site → Run workflow**。
 - 首次設定：repo **Settings → Pages → Build and deployment → Source** 選 **GitHub Actions**。
 
