@@ -197,11 +197,11 @@
     },
     "points": [
       {
-        "zh-TW": "所有具副作用的 POST／Webhook／付款／訂位端點皆強制要求客戶端傳入 `Idempotency-Key`（UUID），並將 Key 與 Request Payload Hash 存入資料庫唯一索引。",
+        "zh-TW": "所有具副作用的 POST／Webhook／付款／訂位端點皆強制要求客戶端傳入 Idempotency-Key（UUID），並將 Key 與 Request Payload Hash 存入資料庫唯一索引。",
         "en": "Require a client-generated Idempotency-Key on every mutating POST/payment/booking endpoint, stored with a unique constraint and request payload hash."
       },
       {
-        "zh-TW": "實作三態狀態機：`IN_PROGRESS`（併發重送回 409 Conflict 或等待）、`COMPLETED`（原樣重播快取回應）、`FAILED`（依錯誤類型決定是否允許重試）。",
+        "zh-TW": "實作三態狀態機：IN_PROGRESS（併發重送回 409 Conflict 或等待）、COMPLETED（原樣重播快取回應）、FAILED（依錯誤類型決定是否允許重試）。",
         "en": "Model three states: IN_PROGRESS (reject concurrent duplicates with 409), COMPLETED (replay the stored response verbatim), and FAILED (allow retry only on retriable failures)."
       },
       {
@@ -257,7 +257,7 @@
     },
     "points": [
       {
-        "zh-TW": "在同一個本地 ACID 資料庫交易中，同時寫入業務表（如 `orders`）與事件表（`outbox_events`），確保兩者同成同敗。",
+        "zh-TW": "在同一個本地 ACID 資料庫交易中，同時寫入業務表（如 orders）與事件表（outbox_events），確保兩者同成同敗。",
         "en": "Write business state (e.g., orders) and the event record (outbox_events) inside the exact same local ACID database transaction."
       },
       {
@@ -265,7 +265,7 @@
         "en": "Let an async relay worker or CDC pipeline (such as Debezium tailing WAL/Binlog) publish outbox rows to the message broker."
       },
       {
-        "zh-TW": "Outbox 保證「至少一次投遞（At-Least-Once）」，因此下游消費者必須搭配 `event_id` 去重表達成端到端冪等。",
+        "zh-TW": "Outbox 保證「至少一次投遞（At-Least-Once）」，因此下游消費者必須搭配 event_id 去重表達成端到端冪等。",
         "en": "Because Outbox guarantees at-least-once delivery, downstream consumers must pair it with an event_id deduplication table for effectively-once processing."
       }
     ],
@@ -559,7 +559,7 @@
     },
     "points": [
       {
-        "zh-TW": "優先級公式升級：**CISA KEV（已確認在野利用）＞ 高 EPSS（30 天內被利用機率高）＞ 實際可達（Reachable）的高 CVSS**；例如 Outlook 零時差漏洞 CVSS 僅 6.5，但因已遭攻擊仍必須第一時間修。",
+        "zh-TW": "優先級公式升級：CISA KEV（已確認在野利用）＞ 高 EPSS（30 天內被利用機率高）＞ 實際可達（Reachable）的高 CVSS；例如 Outlook 零時差漏洞 CVSS 僅 6.5，但因已遭攻擊仍必須第一時間修。",
         "en": "Upgrade triage priority: CISA KEV (exploited in the wild) > high EPSS probability > reachable high-CVSS flaws. A CVSS 6.5 exploited zero-day beats an unreachable 9.8."
       },
       {
@@ -617,7 +617,7 @@
       "en": "Keyless OIDC CI/CD, SHA Pinning & Release Cooldowns"
     },
     "oneLiner": {
-      "zh-TW": "別再把長期雲端 Secret 塞進 GitHub、也別盲信 `@v4` 標籤——四招直接封死自動化管線供應鏈投毒。",
+      "zh-TW": "別再把長期雲端 Secret 塞進 GitHub、也別盲信 @v4 標籤——四招直接封死自動化管線供應鏈投毒。",
       "en": "Eliminate long-lived cloud secrets and mutable @v4 tags—four concrete controls that shut down CI/CD supply-chain hijacks."
     },
     "points": [
@@ -635,7 +635,7 @@
       }
     ],
     "pitfall": {
-      "zh-TW": "Workflow 權限維持預設 `permissions: write-all`，或把建置、測試與正式發佈簽章塞在同一個未隔離的 Runner Job 裡，只要一個惡意測試套件就能偷光簽章金鑰。",
+      "zh-TW": "Workflow 權限維持預設 permissions: write-all，或把建置、測試與正式發佈簽章塞在同一個未隔離的 Runner Job 裡，只要一個惡意測試套件就能偷光簽章金鑰。",
       "en": "Leaving default write-all workflow permissions or running untrusted test code in the same job as release signing lets one compromised devDependency steal signing keys."
     },
     "why": {
@@ -676,12 +676,12 @@
       "en": "OpenTelemetry Signal Correlation & Tail Sampling"
     },
     "oneLiner": {
-      "zh-TW": "微服務與 AI Agent 多步呼叫出事時，把 Trace、Metric、Log 用同一組 `trace_id` 串起來，才能在幾分鐘內定位根因。",
+      "zh-TW": "微服務與 AI Agent 多步呼叫出事時，把 Trace、Metric、Log 用同一組 trace_id 串起來，才能在幾分鐘內定位根因。",
       "en": "When microservices or multi-step AI agents fail, correlating Traces, Metrics and Logs via a shared trace_id turns hours of guesswork into minutes."
     },
     "points": [
       {
-        "zh-TW": "跨 HTTP、gRPC、訊息佇列與背景 Job 統一傳遞 W3C `traceparent` 標頭，並在結構化 JSON Log 自動注入 `trace_id` 與 `span_id`。",
+        "zh-TW": "跨 HTTP、gRPC、訊息佇列與背景 Job 統一傳遞 W3C traceparent 標頭，並在結構化 JSON Log 自動注入 trace_id 與 span_id。",
         "en": "Propagate W3C traceparent across HTTP, gRPC, queues and background jobs, and auto-inject trace_id and span_id into every structured JSON log line."
       },
       {
@@ -694,7 +694,7 @@
       }
     ],
     "pitfall": {
-      "zh-TW": "把高基數欄位（如 `user_id`、`order_id`、完整 URL）塞進 Metric Label：Prometheus／監控系統記憶體瞬間爆炸、帳單翻倍；高基數細節應該放在 Trace Span 或 Log，而非 Metric Label。",
+      "zh-TW": "把高基數欄位（如 user_id、order_id、完整 URL）塞進 Metric Label：Prometheus／監控系統記憶體瞬間爆炸、帳單翻倍；高基數細節應該放在 Trace Span 或 Log，而非 Metric Label。",
       "en": "Putting high-cardinality fields (user_id, order_id, raw URLs) into metric labels explodes time-series memory and bills—keep high-cardinality context in traces and logs."
     },
     "why": {
@@ -720,6 +720,245 @@
       {
         "name": "W3C Trace Context Specification",
         "url": "https://www.w3.org/TR/trace-context/"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-14"
+  },
+  {
+    "id": "llm-eval-driven-dev",
+    "category": "ai",
+    "group": "ai-agents",
+    "ring": "adopt",
+    "term": {
+      "zh-TW": "LLM Eval 評測驅動開發與 Agent 回歸測試",
+      "en": "LLM Eval-Driven Development & Agent Regression Suites"
+    },
+    "oneLiner": {
+      "zh-TW": "沒有自動化 Eval 就改 Prompt 或換模型，就像沒寫測試直接上線；把真實錯誤案例變成黃金資料集，才敢放心迭代。",
+      "en": "Editing prompts or swapping models without automated evals is shipping without tests—turn real failure cases into a golden dataset before iterating."
+    },
+    "points": [
+      {
+        "zh-TW": "建立三層評測金字塔：第一層用決定性程式斷言驗證 JSON Schema、Tool 呼叫參數與延遲／Token 上限；第二層用 LLM-as-a-Judge 搭配明確評分準則（Rubric）與二元 Pass/Fail 檢核語意品質；第三層定期由人工抽樣校準裁判模型偏差。",
+        "en": "Build a three-tier eval pyramid: deterministic assertions for JSON schemas, tool arguments and token/latency budgets; rubric-based binary Pass/Fail LLM-as-a-Judge for semantics; periodic human calibration to catch judge drift."
+      },
+      {
+        "zh-TW": "把線上真實壞掉的對話與邊界案例（Failure Modes）持續收進 50–200 題黃金資料集（Golden Dataset），每次改 Prompt、調整 RAG Chunking 或升級底層模型時於 CI 自動跑回歸評測。",
+        "en": "Continuously harvest production failures and edge cases into a 50–200 item golden dataset and run automated regression evals on every prompt, RAG or model change."
+      },
+      {
+        "zh-TW": "針對多步 AI Agent 不能只測「最終答案對不對」，必須同時量測「工具選擇軌跡正確率（Trajectory Eval）」、「步數／Token 成本上限」與「面對惡意提示詞時的拒答率」。",
+        "en": "For multi-step agents, evaluate more than final answers: track tool-selection trajectory accuracy, step/token budgets and refusal rates against adversarial injections."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "只靠團隊肉眼試跑三五題「感覺變聰明了」（Vibe Check），或迷信公開排行榜分數就切換模型：實務上常發生修好 A 場景卻悄悄打壞 B 場景的靜默退化，直到客訴才發現。",
+      "en": "Relying on manual 5-prompt vibe checks or public leaderboards leads to silent regressions where fixing scenario A quietly breaks scenario B in production."
+    },
+    "why": {
+      "zh-TW": "從「會寫 Prompt」進階到「能交付可量測、可回歸、可控成本的企業級 AI 系統」，Eval 管線是 2026–2027 年 AI 工程師最具含金量的核心能力與面試區隔點。",
+      "en": "Moving from ad-hoc prompting to measurable, regression-tested AI delivery is the defining skill separating senior AI engineers in 2026–2027."
+    },
+    "related": {
+      "news": [
+        "n36",
+        "n37"
+      ],
+      "events": [
+        "meta-muse-taiwan-2026-12"
+      ]
+    },
+    "seeAlso": [
+      "mcp-agent-protocol",
+      "indirect-prompt-injection",
+      "otel-signal-correlation"
+    ],
+    "sources": [
+      {
+        "name": "OpenAI Docs（Working with Evals）",
+        "url": "https://platform.openai.com/docs/guides/evals"
+      },
+      {
+        "name": "Anthropic（Building Effective Agents）",
+        "url": "https://www.anthropic.com/research/building-effective-agents"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-14"
+  },
+  {
+    "id": "dotnet-zero-alloc-perf",
+    "category": "lang",
+    "group": "distributed",
+    "ring": "adopt",
+    "term": {
+      "zh-TW": ".NET 效能調校：Zero-Allocation、GC 延遲控管與 Native AOT",
+      "en": ".NET Performance: Zero-Allocation, GC Tail Latency & Native AOT"
+    },
+    "oneLiner": {
+      "zh-TW": "高併發 .NET 服務的 P99 延遲飆升，九成不是演算法太慢，而是熱路徑過度配置物件把 GC（特別是 Gen2／LOH）逼到停頓。",
+      "en": "When high-throughput .NET services spike on P99 latency, the culprit is rarely algorithm complexity—it's hot-path heap allocations triggering Gen2/LOH GC pauses."
+    },
+    "points": [
+      {
+        "zh-TW": "熱路徑（Hot Path）優先減少 Heap 配置：以 Span<T>／ReadOnlySpan<T> 切片取代 string.Substring，用 ArrayPool<T>／RecyclableMemoryStream 重用大緩衝區，並改用 System.Text.Json Source Generator 消除反射開銷與 Boxing。",
+        "en": "Trim hot-path allocations: slice with Span<T>/ReadOnlySpan<T> instead of string.Substring, pool large buffers via ArrayPool<T>, and adopt System.Text.Json source generators to eliminate reflection and boxing."
+      },
+      {
+        "zh-TW": "先量測再最佳化：使用 BenchmarkDotNet（必開 MemoryDiagnoser 盯 Allocated Bytes）、dotnet-counters 觀察 Gen0/1/2 與 Allocation Rate，以及 dotnet-trace 抓火焰圖定位真正的熱點與鎖爭用（Lock Contention）。",
+        "en": "Measure before optimizing: use BenchmarkDotNet with MemoryDiagnoser, watch allocation rate and GC gens via dotnet-counters, and capture flame graphs with dotnet-trace to spot real bottlenecks and lock contention."
+      },
+      {
+        "zh-TW": "依部署型態選對執行模式：高吞吐長駐 API 用 Server GC 搭配 DATAS 動態調整記憶體；CLI、Sidecar 與冷啟動敏感的微服務評估 Native AOT，同時盤點第三方相依是否相容無動態反射限制。",
+        "en": "Match runtime mode to workload: Server GC with DATAS for long-lived APIs; evaluate Native AOT for cold-start-sensitive CLIs, sidecars and serverless functions while checking library trim/AOT compatibility."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "在非同步方法裡混用 .Result／.Wait() 導致 ThreadPool 飢餓（Sync-over-Async），或在未量測前到處手寫 unsafe／自幹物件池反而引入記憶體洩漏與極難維護的程式碼。",
+      "en": "Mixing .Result/.Wait() in async code causes ThreadPool starvation (sync-over-async), while premature unsafe code or custom pools without profiling often introduce leaks and maintenance debt."
+    },
+    "why": {
+      "zh-TW": "台灣企業與金融後端有大量 .NET 系統；能拿出 dotnet-trace 火焰圖與 Benchmark 數據把 P99 延遲砍半、同時省下數成伺服器費用，是最直接可量化的資深後端戰績。",
+      "en": "Enterprise and financial backends rely heavily on .NET—cutting P99 latency and compute bills backed by dotnet-trace and BenchmarkDotNet numbers is directly quantifiable senior-engineer impact."
+    },
+    "related": {
+      "news": [],
+      "events": [
+        "tw-bank-transfers-2026-11"
+      ]
+    },
+    "seeAlso": [
+      "k8s-finops-rightsizing",
+      "otel-signal-correlation",
+      "idempotency-async-agents"
+    ],
+    "sources": [
+      {
+        "name": "Microsoft Learn（ASP.NET Core Performance Best Practices）",
+        "url": "https://learn.microsoft.com/en-us/aspnet/core/performance/performance-best-practices"
+      },
+      {
+        "name": "Microsoft Learn（Native AOT Deployment）",
+        "url": "https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-14"
+  },
+  {
+    "id": "k8s-finops-rightsizing",
+    "category": "cloud",
+    "group": "modern-delivery",
+    "ring": "adopt",
+    "term": {
+      "zh-TW": "Kubernetes FinOps 與成本優化：Right-Sizing、Karpenter 與閒置治理",
+      "en": "Kubernetes FinOps & Right-Sizing: Requests, Karpenter & Waste Control"
+    },
+    "oneLiner": {
+      "zh-TW": "多數企業 K8s 帳單有 30%–50% 都在替「拍腦袋填的 CPU/Memory Requests」與夜間閒置節點買單，不改業務程式就能先省一大筆。",
+      "en": "Typically 30%–50% of Kubernetes spend pays for guessed CPU/Memory requests and idle overnight nodes—fixable before touching business logic."
+    },
+    "points": [
+      {
+        "zh-TW": "先做容器資源校準（Right-Sizing）：依過去 14–30 天 P95 實際用量搭配 VPA（先開 Recommendation 模式）重設 Requests；注意 CPU Limits 設太緊會引發 CFS Throttling 害 P99 暴衝，Memory 則務必保留明確上限防 OOM 拖垮同節點。",
+        "en": "Right-size containers using 14–30 day P95 utilization and VPA recommendations; beware overly tight CPU limits causing CFS throttling on P99, while keeping explicit Memory limits to contain OOMs."
+      },
+      {
+        "zh-TW": "節點排程與算力混合：以 Karpenter 或雲端動態節點池取代固定規格節點群，無狀態服務與批次工作負載混用 Spot／Preemptible 搭配 Graceful Shutdown（preStop + PodDisruptionBudget），常駐基線再以 Savings Plan／CUD 鎖定折扣。",
+        "en": "Adopt dynamic bin-packing (Karpenter) over static node groups, mix Spot/Preemptible capacity with PodDisruptionBudgets and graceful shutdown for stateless workloads, and cover steady baseline with Savings Plans/CUDs."
+      },
+      {
+        "zh-TW": "建立團隊級成本歸屬（Showback）：透過 OpenCost／Kubecost 依 Namespace 與 Label 拆分帳單，並針對 Dev／Staging 環境設定下班與週末自動縮容至零（Scale-to-Zero）。",
+        "en": "Enable namespace/label cost attribution via OpenCost/Kubecost and automate off-hours scale-to-zero for Dev and Staging clusters."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "把所有微服務都設成 Requests == Limits 滿載預留，或只追單一節點便宜卻忽略「跨可用區（Cross-AZ）網路流量費」與未掛載孤兒磁碟（Orphaned PVC／EBS），常常省了算力卻被網路與儲存費吃掉。",
+      "en": "Over-provisioning Guaranteed QoS everywhere or optimizing node prices while ignoring Cross-AZ data transfer fees and orphaned PVCs often wipes out compute savings."
+    },
+    "why": {
+      "zh-TW": "雲端與 AI 基礎設施帳單正快速膨脹；能主導 K8s FinOps 專案在「不降 SLA 前提下省下 30% 雲端支出」，是工程師向管理層證明商業影響力最硬核的履歷亮點。",
+      "en": "With cloud and AI infrastructure bills soaring, leading a K8s FinOps initiative that cuts 30% spend without hurting SLA is one of the strongest business-impact stories an engineer can own."
+    },
+    "related": {
+      "news": [],
+      "events": []
+    },
+    "seeAlso": [
+      "dotnet-zero-alloc-perf",
+      "otel-signal-correlation",
+      "sso-blast-radius"
+    ],
+    "sources": [
+      {
+        "name": "Kubernetes Docs（Resource Management for Pods and Containers）",
+        "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+      },
+      {
+        "name": "FinOps Foundation Framework",
+        "url": "https://www.finops.org/framework/"
+      },
+      {
+        "name": "Karpenter Documentation",
+        "url": "https://karpenter.sh/docs/"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-14"
+  },
+  {
+    "id": "micro-frontends-tradeoffs",
+    "category": "lang",
+    "group": "modern-delivery",
+    "ring": "assess",
+    "term": {
+      "zh-TW": "微前端（Micro-Frontends）架構取捨：何時該拆、何時不該碰",
+      "en": "Micro-Frontends Trade-offs: When to Split vs. Stay Monorepo"
+    },
+    "oneLiner": {
+      "zh-TW": "微前端解的是「多團隊組織耦合與獨立部署」問題，不是效能或程式碼整潔問題——少於 3 組獨立前端團隊前，先用 Monorepo 模組化。",
+      "en": "Micro-frontends solve multi-team organizational coupling and independent release cadence—not performance or code cleanliness. Below 3 autonomous teams, prefer a modular Monorepo."
+    },
+    "points": [
+      {
+        "zh-TW": "明確採用門檻：僅在存在 3 個以上各自獨立發版節奏的產品團隊，或需要漸進翻新大型舊前端（如舊框架分批遷移）時才導入；其餘情況以 Monorepo（Turborepo／Nx）搭配清楚的套件邊界即可拿走 80% 好處且零執行期代價。",
+        "en": "Set a strict adoption bar: only split when 3+ autonomous teams require independent deploy cadences or during incremental legacy migrations—otherwise a Monorepo (Turborepo/Nx) captures 80% of the benefit without runtime overhead."
+      },
+      {
+        "zh-TW": "嚴控跨應用契約：無論用 Module Federation、Web Components 或路由層整合（Reverse Proxy／Shell App），微前端間嚴禁共享複雜全域狀態，僅透過 URL、Custom Events 或版本化薄 SDK 通訊。",
+        "en": "Keep cross-app contracts minimal: avoid shared global state across micro-frontends; communicate via URL state, custom events or a tiny versioned SDK."
+      },
+      {
+        "zh-TW": "守住 Core Web Vitals：強制設定共享依賴（React／Router）單例規則與 Bundle Budget，避免用戶開一頁就被迫重複下載多份框架與樣式表拖垮 LCP 與 INP。",
+        "en": "Protect Core Web Vitals with strict singleton rules for shared frameworks and bundle budgets so users never download duplicate framework copies on a single route."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "把一個 5 人團隊維護的後台硬拆成 6 個微前端（分散式單體 Distributed Monolith）：每次改一個共用元件要同時跑 6 條 CI/CD 管線，本機除錯痛苦、執行期版本衝突不斷，交付速度反而腰斬。",
+      "en": "Splitting a 5-person dashboard into 6 micro-frontends creates a distributed monolith: every shared UI tweak triggers 6 pipelines, version skew and painful local debugging."
+    },
+    "why": {
+      "zh-TW": "資深工程師與架構師真正的價值往往在於「敢說不該過度設計」；能在技術評審中清楚拆解微前端的組織前提、執行期成本與替代方案（Monorepo／BFF），展現的是成熟技術判斷力。",
+      "en": "Senior architectural judgment is often knowing when NOT to over-engineer—clearly framing the org prerequisites, runtime costs and Monorepo alternatives earns instant trust in design reviews."
+    },
+    "related": {
+      "news": [],
+      "events": []
+    },
+    "seeAlso": [
+      "oidc-pinned-cicd",
+      "otel-signal-correlation",
+      "mcp-agent-protocol"
+    ],
+    "sources": [
+      {
+        "name": "Martin Fowler（Micro Frontends）",
+        "url": "https://martinfowler.com/articles/micro-frontends.html"
+      },
+      {
+        "name": "Module Federation Documentation",
+        "url": "https://module-federation.io/"
       }
     ],
     "further": [],
