@@ -1,5 +1,24 @@
 [
   {
+    "id": "tl-2026-12-14-meta-muse-outage",
+    "date": "2026-12-14",
+    "endDate": null,
+    "category": "cloud",
+    "tags": ["Meta 全球大當機", "Meta Muse", "FB／IG／Threads／WhatsApp"],
+    "title": {
+      "zh-TW": "Meta 爆發全球大當機，FB、IG、Threads、WhatsApp 與 Muse 同步癱瘓",
+      "en": "Global Meta outage hits Facebook, Instagram, Threads, WhatsApp and Muse"
+    },
+    "detail": {
+      "zh-TW": "台灣時間 12/14 中午 12:09 起（美東 12/13 23:09），Meta 旗下全線社群、通訊服務與剛在台開放 4 天的 AI 代理 Muse 同步出現異常；Downdetector 湧入上萬筆回報（IG 單項破 3.29 萬筆），Muse 出現無法登入、卡在「正在連線」與送出指令無回應，Meta 官方尚未公布故障根因。",
+      "en": "Starting 12:09 PM Taiwan time on Dec 14 (11:09 PM ET Dec 13), Meta's social/messaging platforms and its newly launched Muse AI agent suffered simultaneous disruptions worldwide—peaking above 32,900 Instagram reports on Downdetector—with Muse stuck on connecting or returning no replies; Meta has not yet stated the root cause."
+    },
+    "source": {
+      "name": "工商時報",
+      "url": "https://www.ctee.com.tw/news/20261214701197-430502"
+    }
+  },
+  {
     "id": "tl-2026-12-10-meta-muse-tw",
     "date": "2026-12-10",
     "endDate": null,

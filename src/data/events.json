@@ -1,37 +1,41 @@
 [
   {
     "id": "meta-muse-taiwan-2026-12",
-    "date": "2026-12-10",
+    "date": "2026-12-14",
     "title": {
-      "zh-TW": "Meta 個人 AI 代理「Muse」正式在台開放（免 VPN）：專屬雲端虛擬瀏覽器串接台灣電商與旅遊服務",
-      "en": "Meta's personal AI agent 'Muse' opens in Taiwan with cloud Secure VMs and local commerce partners"
+      "zh-TW": "Meta 個人 AI 代理「Muse」在台開放僅 4 天即遇 12/14 Meta 全球大當機：同步波及 FB、IG、Threads、WhatsApp 與 Muse",
+      "en": "Meta's personal AI agent 'Muse' hit by Dec 14 global Meta outage four days after Taiwan launch"
     },
     "summary": {
-      "zh-TW": "Meta 於 12/10 正式在台灣開放個人 AI 代理應用 Muse（Muse from Meta），每位用戶配有一台雲端虛擬電腦（Muse Secure VM）可在背景代辦比價、填表與訂位，首波串接 momo、PChome、長榮航空、Agoda、Klook、KKday、inline。對軟體人而言，這代表「背景雲端 Agent 流量」正式進入台灣主流消費場景，也帶來間接提示詞注入與授權邊界的新考驗。",
-      "en": "On Dec 10, Meta opened its personal AI agent Muse in Taiwan without VPN. Each user gets a cloud virtual machine (Muse Secure VM) that browses, compares prices and fills forms in the background, launching with Taiwanese and travel partners including momo, PChome, EVA Air, Agoda, Klook, KKday and inline—bringing autonomous agent traffic into mainstream Taiwanese web services alongside new prompt-injection security risks."
+      "zh-TW": "Meta 個人 AI 代理 Muse 於 12/10 才在台免 VPN 開放並串接 momo、PChome、長榮、inline 等在地服務，12/14 中午 12:09 起即隨 Meta 全球大當機同步癱瘓，FB、IG、Threads、WhatsApp、Messenger 與 Muse 全線傳出登入失敗、畫面卡在「正在連線」或送出指令無回應。對軟體人而言，事件同時暴露「雲端背景 Agent 流量」的授權資安風險，以及單一雲端／身分驗證生態系故障時的連帶停擺與冪等重試難題。",
+      "en": "Four days after opening in Taiwan on Dec 10 with local partners (momo, PChome, EVA Air, inline), Meta's personal AI agent Muse went down alongside Facebook, Instagram, Threads, WhatsApp and Messenger in a global Meta outage starting around 12:09 PM Taiwan time on Dec 14 (11:09 PM ET Dec 13). For engineers, the episode highlights both indirect prompt-injection risks and the blast radius of tying autonomous background agents to a single cloud and SSO ecosystem."
     },
     "facts": [
       {
-        "zh-TW": "12/10 起台灣用戶免 VPN 即可使用 Muse from Meta，支援 iOS、Android、macOS 桌面版、Chrome 擴充功能與網頁版（muse.ai），可直接以 Facebook、Instagram 或 Threads 帳號登入（須年滿 18 歲）。",
-        "en": "Starting Dec 10, Taiwan users can access Muse without a VPN via iOS, Android, macOS, Chrome extension or muse.ai using Facebook, Instagram or Threads accounts (18+)."
+        "zh-TW": "12/14 全球大當機：自台灣時間 12/14 中午 12:09 起（美東時間 12/13 23:09），監測平台 Downdetector 湧現大量異常回報（Instagram 單一平台高峰即破 3.29 萬筆），台灣、香港、日本、美國與歐洲用戶皆受波及。FB、IG、Threads 出現動態無法載入與發文失敗，WhatsApp 傳訊與媒體上傳受阻，剛爆紅的 AI 代理 Muse 也同步傳出無法登入、卡在「正在連線」或送出指令完全無回應。",
+        "en": "Dec 14 global outage: Starting around 12:09 PM Taiwan time on Dec 14 (11:09 PM ET Dec 13), outage reports surged on Downdetector—peaking above 32,900 for Instagram alone—across Taiwan, Hong Kong, Japan, the US and Europe. Facebook, Instagram, Threads and WhatsApp suffered feed, posting and messaging failures, while Muse users reported login failures, infinite loading and unanswered prompts."
       },
       {
-        "zh-TW": "與一般對話機器人不同，Muse 為每位用戶配置獨立雲端虛擬電腦與瀏覽器（Muse Secure VM），可依目標自主拆解步驟並在關閉 App 後於背景持續執行，遇寄信、下單等敏感操作時才推送通知請用戶核准。",
-        "en": "Unlike standard chatbots, Muse provisions an isolated cloud VM and browser (Muse Secure VM) per user to execute multi-step tasks asynchronously in the background, pausing for explicit user approval before sensitive actions."
+        "zh-TW": "截至 12/14 下午，Meta 官方尚未公布此次跨平台同步中斷的根因與完整事後檢討報告，多項服務正陸續恢復。",
+        "en": "As of the afternoon of Dec 14, Meta had not yet released an official root-cause statement or postmortem for the cross-platform outage as services began recovering."
       },
       {
-        "zh-TW": "台灣首波在地合作夥伴涵蓋電商、航空、旅遊與餐飲訂位：momo、PChome、長榮航空、Agoda、Klook、KKday 與 inline。",
-        "en": "First-wave local and travel partners in Taiwan include momo, PChome, EVA Air, Agoda, Klook, KKday and inline."
+        "zh-TW": "12/10 台灣開放背景：台灣用戶免 VPN 即可透過 iOS、Android、macOS、Chrome 擴充功能與 muse.ai 使用 Muse，並以 Facebook、Instagram 或 Threads 帳號登入；每位用戶配有一台雲端虛擬電腦（Muse Secure VM）在背景代辦比價、填表與訂位，首波在地夥伴含 momo、PChome、長榮航空、Agoda、Klook、KKday 與 inline。",
+        "en": "Dec 10 Taiwan launch context: Taiwan users gained VPN-free access to Muse across iOS, Android, macOS, Chrome and muse.ai using FB/IG/Threads login, backed by per-user cloud Secure VMs and local launch partners including momo, PChome, EVA Air, Agoda, Klook, KKday and inline."
       }
     ],
     "work": [
       {
-        "zh-TW": "網站與 API 須準備迎接「雲端瀏覽器 Agent 流量」：反爬蟲與 WAF 規則應區分「惡意自動化爬蟲」與「代表真實用戶操作的授權代理」，並評估提供結構化 API 或 MCP 介面，減少前端改版造成代理流程中斷。",
-        "en": "Prepare web apps and APIs for cloud-browser agent traffic: distinguish malicious scrapers from user-authorized agents in WAF/bot rules, and consider structured APIs or MCP endpoints so UI tweaks don't break agent workflows."
+        "zh-TW": "背景 AI 代理的「冪等性（Idempotency）」與斷線保護：當 Muse 這類會在雲端背景執行訂位、比價或下單的代理因底層平台當機中斷時，用戶端或代理重試可能造成重複送出。接收代理流量的 API 必須全面導入 Idempotency Key 與明確交易狀態查詢端點，避免故障恢復後產生重複訂單或重複寄信。",
+        "en": "Enforce idempotency for background AI agents: When cloud-hosted agents executing bookings or orders stall mid-flight during a platform outage, retries can trigger duplicate requests. APIs serving agent workflows need idempotency keys and clear status-query endpoints."
       },
       {
-        "zh-TW": "高敏感交易的「人工確認（Human-in-the-Loop）」設計：任何涉及結帳、修改收件地址、綁定帳號或發送外部訊息的端點，應要求明確的二次授權確認（如 Passkey／OAuth 細粒度 Scope），不可讓背景瀏覽器自動完成不可逆操作。",
-        "en": "Enforce human-in-the-loop confirmation for irreversible actions (checkout, address changes, account linking) via Passkeys or fine-grained OAuth scopes rather than allowing unattended background browser sessions to finalize them."
+        "zh-TW": "避免單一 SSO 生態系單點故障：Muse 高度綁定 Meta 帳號與共同底層架構，導致社群平台出事時連 AI 代理與已委派任務也一併停擺。企業若整合第三方 AI 代理或外部 OAuth 登入，應保留備援驗證管道與優雅降級（Graceful Degradation）機制。",
+        "en": "Avoid single-ecosystem SSO lock-in: Because Muse shares authentication and core infrastructure with Meta's social apps, a single backend disruption stalled both social services and active agent tasks. Enterprise integrations should retain fallback auth and graceful degradation."
+      },
+      {
+        "zh-TW": "網站與 API 須準備迎接「雲端瀏覽器 Agent 流量」與人工確認（Human-in-the-Loop）：在 WAF 區分惡意爬蟲與合法授權代理、評估提供結構化 API／MCP 端點，並對結帳、改址或外發訊息強制要求 Passkey／OAuth 細粒度二次授權。",
+        "en": "Prepare for cloud-browser agent traffic with human-in-the-loop controls: distinguish malicious scrapers from authorized agents in WAF rules, expose structured APIs/MCP endpoints, and require explicit step-up approval for irreversible actions."
       }
     ],
     "securityFacts": [
@@ -42,6 +46,10 @@
     ],
     "securityPatterns": [
       {
+        "zh-TW": "大規模服務中斷與修復期間，常伴隨假冒官方狀態頁或帳號異常驗證的釣魚連結；同時若用戶曾透過 Muse 委派背景任務（如訂位、寄信），恢復後須主動檢查目標平台紀錄，確認未因逾時重試造成重複操作。",
+        "en": "Major outages often spawn fake status-page or account-recovery phishing links; users with active background tasks in Muse should also verify target sites after recovery to ensure retries did not duplicate actions."
+      },
+      {
         "zh-TW": "當 AI 代理同時保有社群帳號登入狀態與外部網頁瀏覽能力，惡意網頁可透過隱藏文字或 DOM 注入誘導代理洩漏私密對話或操作已授權的第三方服務。",
         "en": "When an AI agent holds active social/commerce sessions while browsing untrusted pages, hidden instructions in webpage content can hijack it into exfiltrating private data or abusing connected services."
       }
@@ -51,25 +59,33 @@
       "tw": [],
       "views": [
         {
-          "zh-TW": "台灣科技媒體關注 momo、PChome、長榮航空、inline 成為首波合作夥伴，反映本土電商與生活服務已開始卡位「AI 代理入口流量」，搶佔下一代消費決策管道。",
-          "en": "Taiwanese tech outlets highlighted momo, PChome, EVA Air and inline joining the launch wave as an early move by local platforms to capture AI-agent commerce traffic."
+          "zh-TW": "台灣科技媒體關注 momo、PChome、長榮航空、inline 成為首波合作夥伴，反映本土電商與生活服務積極卡位「AI 代理入口流量」；但 12/14 隨 Meta 主平台同步癱瘓，也讓市場重新檢視雲端 AI 代理的可靠度與高可用架構要求。",
+          "en": "Taiwanese tech media noted local leaders joining Muse early to capture AI-agent commerce traffic, while the Dec 14 cross-platform outage highlighted reliability and availability expectations for cloud-hosted personal agents."
         }
       ],
       "caveats": [
         {
-          "zh-TW": "消費級 AI 代理剛在台開放，實際導流轉化率與商業分潤模式仍有待觀察，未有報導將首波合作夥伴股價變動直接歸因於此次上線。",
-          "en": "Consumer AI agents just launched in Taiwan; actual conversion impact remains early and no reporting directly linked partner stock moves to the rollout."
+          "zh-TW": "12/14 當機發生於美股盤前／非交易時段，且 Meta 官方尚未發布根因說明，後續對 Meta（META）股價或合作夥伴的實質影響仍待觀察。",
+          "en": "The Dec 14 outage occurred outside regular US market hours and Meta has not yet issued a root-cause report; any lasting market impact remains to be seen."
         }
       ]
     },
     "sources": [
       {
-        "name": "Mashdigi（Meta Muse 台灣開放報導）",
-        "url": "https://mashdigi.com/meta-muse-ai-agent-taiwan-launch/"
+        "name": "工商時報（12/14 Meta 大當機，FB、IG、Threads 與 Muse 皆無反應）",
+        "url": "https://www.ctee.com.tw/news/20261214701197-430502"
       },
       {
-        "name": "經理人（Muse AI 在台開通與 Muse Secure VM 解析）",
-        "url": "https://www.managertoday.com.tw/articles/view/72980"
+        "name": "TVBS 新聞網（12/14 Meta 多服務當機：FB、IG、WhatsApp、Muse 異常）",
+        "url": "https://news.tvbs.com.tw/tech/4064988"
+      },
+      {
+        "name": "Channel NewsAsia（Downdetector 追蹤 Meta 全球當機，IG 回報破 3.29 萬筆）",
+        "url": "https://www.channelnewsasia.com/world/meta-facebook-instagram-whatsapp-down-service-outage-6714266"
+      },
+      {
+        "name": "Mashdigi（12/10 Meta Muse 台灣開放報導）",
+        "url": "https://mashdigi.com/meta-muse-ai-agent-taiwan-launch/"
       },
       {
         "name": "ETtoday AI（台灣首波合作夥伴 momo、PChome、長榮、inline）",
@@ -80,8 +96,8 @@
         "url": "https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html"
       }
     ],
-    "status": "monitoring",
-    "verifiedOn": "2026-12-11",
+    "status": "ongoing",
+    "verifiedOn": "2026-12-14",
     "updates": [
       {
         "date": "2026-11-21",
@@ -99,39 +115,54 @@
         "date": "2026-12-10",
         "time": null,
         "text": {
-          "zh-TW": "Meta 個人 AI 代理 Muse（Muse from Meta）正式在台灣開放免 VPN 使用，提供專屬雲端虛擬電腦（Muse Secure VM）背景代辦任務，首波串接 momo、PChome、長榮航空、Agoda、Klook、KKday、inline。",
+          "zh-TW": "Meta 個人 AI 代理 Muse（Muse from Meta）正式在台灣開放免 VPN 使用，提供專屬雲端虛擬電腦（Muse Secure VM）背景代辦任務，首波串接 momo、PChome、長榮航空、Agoda、Klook、KKday 與 inline。",
           "en": "Meta opened its personal AI agent Muse in Taiwan without VPN, offering cloud Secure VMs for background tasks and launching with partners including momo, PChome, EVA Air, Agoda, Klook, KKday and inline."
         },
         "source": {
           "name": "Mashdigi",
           "url": "https://mashdigi.com/meta-muse-ai-agent-taiwan-launch/"
         }
+      },
+      {
+        "date": "2026-12-14",
+        "time": {
+          "zh-TW": "12:09 起",
+          "en": "12:09 CST"
+        },
+        "text": {
+          "zh-TW": "Meta 爆發全球大規模當機，Facebook、Instagram、Threads、WhatsApp、Messenger 與剛在台開放的 Muse 同步出現無法登入、畫面卡在「正在連線」與送出指令無回應；Downdetector 湧入上萬筆回報（IG 單項破 3.29 萬筆），Meta 官方尚未說明故障原因。",
+          "en": "A global Meta outage hit Facebook, Instagram, Threads, WhatsApp, Messenger and Muse simultaneously starting around 12:09 PM Taiwan time (11:09 PM ET Dec 13), with Downdetector logging over 32,900 Instagram reports and Muse users unable to log in or receive replies; Meta has not yet announced the root cause."
+        },
+        "source": {
+          "name": "工商時報",
+          "url": "https://www.ctee.com.tw/news/20261214701197-430502"
+        }
       }
     ],
     "nextWatch": {
-      "zh-TW": "更多台灣銀行、電商與生活平台是否跟進串接 AI 代理協議（如 MCP／OAuth 委派授權），以及雲端瀏覽器代理在實際消費情境中的資安與防誤購機制表現。",
-      "en": "Whether more Taiwanese banks and e-commerce platforms adopt agent protocols (MCP / delegated OAuth) and how cloud-VM agent security holds up in real-world transactions."
+      "zh-TW": "Meta 是否公布 12/14 跨平台大當機的事後檢討報告（Postmortem）與底層根因、Muse 背景代辦任務在當機期間的異常補償／防重送機制，以及更多台灣平台串接 AI 代理協議（MCP／OAuth）的進度。",
+      "en": "Whether Meta publishes a postmortem for the Dec 14 cross-platform outage, how Muse handles interrupted background tasks safely, and further MCP/OAuth adoption by Taiwanese platforms."
     },
     "postmortem": null,
     "disputes": [],
     "brief": {
       "what": {
-        "zh-TW": "Meta 個人 AI 代理 Muse 於 12/10 在台開放（免 VPN），配專屬雲端虛擬瀏覽器背景代辦，首波串接 momo、PChome、長榮、inline 等服務。",
-        "en": "Meta opened personal AI agent Muse in Taiwan on Dec 10 with cloud Secure VMs for background tasks and local partners including momo, PChome, EVA Air and inline."
+        "zh-TW": "Meta 個人 AI 代理 Muse 12/10 在台免 VPN 開放，4 天後（12/14 12:09 起）即隨 Meta 全球大當機與 FB、IG、Threads、WhatsApp 同步癱瘓，目前 Meta 尚未說明根因。",
+        "en": "Four days after launching in Taiwan on Dec 10, Meta's personal AI agent Muse went down globally alongside FB, IG, Threads and WhatsApp starting 12:09 PM CST on Dec 14; root cause not yet disclosed."
       },
       "impact": {
-        "zh-TW": "自主瀏覽型 AI 代理正式進入台灣大眾電商與訂位場景，網站須面對授權代理流量與間接提示詞注入風險。",
-        "en": "Autonomous browser agents enter mainstream Taiwanese commerce, pushing teams to handle authorized agent traffic and indirect prompt injection."
+        "zh-TW": "雲端背景 AI 代理不僅帶來間接提示詞注入風險，也暴露單一雲端／SSO 生態系故障時的連帶停擺與背景任務中斷重試風險。",
+        "en": "Cloud background agents combine indirect prompt-injection exposure with single-ecosystem blast radius and retry-duplication hazards during outages."
       },
       "action": {
-        "zh-TW": "檢視自家網站反爬蟲規則與高敏交易二次確認機制；個人使用時謹慎控管綁定帳號與授權動作。",
-        "en": "Review bot-management rules and step-up approvals for sensitive actions; manage connected accounts carefully when testing Muse."
+        "zh-TW": "檢視自家 API 冪等鍵（Idempotency Key）、反爬蟲規則與高敏交易二次確認；個人若有透過 Muse 委派背景任務，恢復後請確認是否重複送出。",
+        "en": "Enforce API idempotency keys, agent-aware WAF rules and step-up approvals; verify any Muse background tasks after service recovery."
       }
     },
     "career": {
       "architecture": {
-        "zh-TW": "為「AI 代理即用戶（Agent-as-a-User）」時代預做準備：(1) 在 API 閘道區分惡意爬蟲與合法委派代理（OAuth 細粒度 Scope）；(2) 提供乾淨的結構化介面／MCP 端點，降低前端 DOM 改版衝擊；(3) 任何消費、轉帳或個資存取強制要求人工確認（Human-in-the-Loop），防範代理瀏覽外部惡意網頁遭間接提示詞注入後誤操作。",
-        "en": "Design for Agent-as-a-User: (1) distinguish malicious bots from delegated agents via fine-grained OAuth scopes; (2) expose clean structured APIs/MCP endpoints instead of fragile DOM scraping; (3) enforce human-in-the-loop confirmation on financial or PII actions to contain indirect prompt injection."
+        "zh-TW": "為「AI 代理即用戶（Agent-as-a-User）」時代預做 4 項架構設計：(1) 在 API 閘道區分惡意爬蟲與合法委派代理（OAuth 細粒度 Scope）；(2) 提供乾淨的結構化介面／MCP 端點，降低前端 DOM 改版衝擊；(3) 對交易與訂位端點強制要求冪等鍵（Idempotency Key）與人工確認（Human-in-the-Loop），避免代理遭注入或遇平台當機重試造成誤操作；(4) 核心流程避免單一外部 SSO／雲端生態系單點故障。",
+        "en": "Design for Agent-as-a-User: (1) distinguish bots from delegated agents via fine-grained OAuth scopes; (2) expose structured APIs/MCP endpoints instead of fragile DOM scraping; (3) enforce idempotency keys and human-in-the-loop approvals to contain both prompt injection and outage retries; (4) avoid single-provider SSO lock-in on critical paths."
       },
       "growth": {
         "zh-TW": "親手體驗 Muse Secure VM 如何操作你熟悉的台灣電商與訂位網站，並整理一份「我們的產品如何支援／防禦 AI 代理流量」的內部備忘錄，能立刻讓你在團隊與主管眼中展現前瞻產品思維。",
