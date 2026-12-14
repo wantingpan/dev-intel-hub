@@ -15,20 +15,27 @@ const relEvents = g.related.events.map((id) => events.find((e) => e.id === id)).
 const colon = lang === 'en' ? ': ' : '：';
 const other = lang === 'en' ? 'zh-TW' : 'en';
 const otherColon = other === 'en' ? ': ' : '：';
+const ringLabel = s.ringLabel[g.ring];
 ---
-<article class:list={['term', { featured }]} id={g.id} aria-labelledby={`${g.id}-t`}>
+<article class:list={['term', { featured }]} id={g.id} data-ring={g.ring} aria-labelledby={`${g.id}-t`}>
   <details class="disc" open={featured}>
     <summary>
-      <h3 id={`${g.id}-t`}>{g.term[lang]}</h3>
+      <div class="sum-head">
+        <span class:list={['ring', `ring-${g.ring}`]}>{ringLabel}</span>
+        <h3 id={`${g.id}-t`}>{g.term[lang]}</h3>
+      </div>
       <p class="one">{g.oneLiner[lang]}</p>
     </summary>
     <div class="body">
+      <p class="sub-lbl">{s.playbookPractice}</p>
       <ul class="points">{g.points.map((p) => <li>{p[lang]}</li>)}</ul>
+      <p class="pitfall"><strong>{s.playbookPitfall}</strong>{colon}{g.pitfall[lang]}</p>
       <p class="why"><strong>{s.whyLabel}</strong>{colon}{g.why[lang]}</p>
       <AltToggle lang={lang} id={`term-${g.id}`}>
         <p class="alt-title">{g.term[other]}</p>
         <p>{g.oneLiner[other]}</p>
         <ul>{g.points.map((p) => <li>{p[other]}</li>)}</ul>
+        <p><strong>{t(other).playbookPitfall}</strong>{otherColon}{g.pitfall[other]}</p>
         <p><strong>{t(other).whyLabel}</strong>{otherColon}{g.why[other]}</p>
       </AltToggle>
 
@@ -57,15 +64,24 @@ const otherColon = other === 'en' ? ': ' : '：';
   .term.featured { grid-column: 1 / -1; border-top-width: 6px; }
   summary { padding: 1rem 1.1rem; display: block; position: relative; padding-right: 2.6rem; }
   summary::before { position: absolute; right: 1.1rem; top: 1.45rem; margin: 0 !important; }
+  .sum-head { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; }
+  .ring { font-size: .76rem; font-weight: 700; letter-spacing: .02em; border-radius: 999px; padding: .1rem .6rem; border: 1px solid currentColor; white-space: nowrap; }
+  .ring-adopt { color: var(--c-industry); background: var(--c-industry-bg); }
+  .ring-trial { color: var(--c-lang); background: var(--c-lang-bg); }
+  .ring-assess { color: var(--c-ai); background: var(--c-ai-bg); }
+  .ring-hold { color: var(--alert); background: var(--alert-bg); }
   h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; color: var(--g); }
-  .featured h3 { font-size: 1.35rem; }
-  .one { margin: .25rem 0 0; max-width: var(--measure); }
-  .featured .one { font-size: 1.12rem; }
+  .featured h3 { font-size: 1.28rem; }
+  .one { margin: .3rem 0 0; max-width: var(--measure); }
+  .featured .one { font-size: 1.08rem; }
   .body { padding: 0 1.1rem 1.1rem; }
-  .points { margin: 0 0 .75rem; padding-left: 1.2rem; max-width: var(--measure); }
-  .points li { margin-bottom: .35rem; }
+  .sub-lbl { margin: 0 0 .35rem; font-size: .82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+  .points { margin: 0 0 .8rem; padding-left: 1.2rem; max-width: var(--measure); }
+  .points li { margin-bottom: .4rem; }
   .points li::marker { color: var(--g); }
-  .why { margin: 0; padding: .7rem 1rem; background: var(--g-bg); border-radius: var(--radius-sm); max-width: calc(var(--measure) + 2rem); }
-  .rel, .src { margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .9rem; align-items: baseline; }
+  .pitfall { margin: 0 0 .65rem; padding: .65rem 1rem; background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: var(--radius-sm); max-width: calc(var(--measure) + 2rem); font-size: .94rem; }
+  .pitfall strong { color: var(--warn); }
+  .why { margin: 0; padding: .7rem 1rem; background: var(--g-bg); border-radius: var(--radius-sm); max-width: calc(var(--measure) + 2rem); font-size: .95rem; }
+  .rel, .src { margin: .65rem 0 0; display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .9rem; align-items: baseline; }
   .lbl { color: var(--muted); }
 </style>

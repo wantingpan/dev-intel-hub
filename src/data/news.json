@@ -91,8 +91,7 @@
     "sourceType": "media",
     "corroboration": [],
     "terms": [
-      "supply-chain",
-      "devsecops"
+      "oidc-pinned-cicd"
     ]
   },
   {
@@ -530,9 +529,7 @@
       }
     },
     "terms": [
-      "cve",
-      "cvss",
-      "zero-day"
+      "vex-kev-triage"
     ]
   },
   {
@@ -576,8 +573,7 @@
     "sourceType": "media",
     "corroboration": [],
     "terms": [
-      "zero-day",
-      "cve"
+      "vex-kev-triage"
     ]
   },
   {
@@ -642,7 +638,7 @@
     "sourceType": "media",
     "corroboration": [],
     "terms": [
-      "cvss"
+      "vex-kev-triage"
     ]
   },
   {
@@ -696,8 +692,7 @@
       }
     ],
     "terms": [
-      "cve",
-      "cvss"
+      "vex-kev-triage"
     ]
   },
   {
@@ -783,8 +778,7 @@
     "sourceType": "official",
     "corroboration": [],
     "terms": [
-      "kev",
-      "cve"
+      "vex-kev-triage"
     ]
   },
   {
@@ -816,9 +810,8 @@
       }
     ],
     "terms": [
-      "cve",
-      "cvss",
-      "zero-day"
+      "vex-kev-triage",
+      "middle-office-zero-trust"
     ]
   },
   {
@@ -867,7 +860,8 @@
       }
     ],
     "terms": [
-      "zero-day"
+      "indirect-prompt-injection",
+      "vex-kev-triage"
     ]
   },
   {
@@ -899,7 +893,8 @@
       }
     ],
     "terms": [
-      "supply-chain"
+      "vendor-blast-radius",
+      "indirect-prompt-injection"
     ]
   },
   {
@@ -953,7 +948,7 @@
       }
     ],
     "terms": [
-      "cve"
+      "vex-kev-triage"
     ]
   },
   {
@@ -985,8 +980,8 @@
       }
     ],
     "terms": [
-      "mfa",
-      "supply-chain"
+      "middle-office-zero-trust",
+      "phishing-resistant-passkeys"
     ]
   },
   {
@@ -1072,8 +1067,7 @@
     "sourceType": "media",
     "corroboration": [],
     "terms": [
-      "supply-chain",
-      "ci-cd"
+      "oidc-pinned-cicd"
     ]
   },
   {
@@ -1101,10 +1095,7 @@
       }
     ],
     "terms": [
-      "zero-day",
-      "kev",
-      "cve",
-      "cvss"
+      "vex-kev-triage"
     ]
   },
   {

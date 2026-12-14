@@ -129,7 +129,8 @@ for (const g of glossary) {
   if (termIds.has(g.id)) errors.push(`${w}: duplicate id`);
   termIds.add(g.id);
   if (!categories.includes(g.category)) errors.push(`${w}: unknown category "${g.category}"`);
-  for (const k of ['term', 'oneLiner', 'why']) checkText(`${w}.${k}`, g[k]);
+  if (!['adopt', 'trial', 'assess', 'hold'].includes(g.ring)) errors.push(`${w}: unknown ring "${g.ring}"`);
+  for (const k of ['term', 'oneLiner', 'pitfall', 'why']) checkText(`${w}.${k}`, g[k]);
   if (!Array.isArray(g.points) || g.points.length < 2) errors.push(`${w}: needs at least two points`);
   for (const [i, p] of (g.points ?? []).entries()) checkText(`${w}.points[${i}]`, p);
   if (!Array.isArray(g.sources) || g.sources.length < 1) errors.push(`${w}: needs at least one source`);

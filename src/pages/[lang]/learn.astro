@@ -1,10 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
+import EolTable from '../../components/EolTable.astro';
 import TermCard from '../../components/TermCard.astro';
 import GroupIcon from '../../components/GroupIcon.astro';
 import ConferenceList from '../../components/ConferenceList.astro';
+import eol from '../../data/eol.json';
 import { groups, termsIn, conferencesFor, terms } from '../../lib/glossary';
 import { langs, t, href, type Lang } from '../../i18n/ui';
+import type { RadarRing } from '../../types';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -12,12 +15,27 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const s = t(lang);
+
+const today = new Date().toISOString().slice(0, 10);
+const soonLimit = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
+const expiringCount = (eol.products ?? []).reduce(
+  (acc, p) => acc + p.cycles.slice(0, 3).filter((c) => c.eol && c.eol >= today && c.eol <= soonLimit).length,
+  0,
+);
+
+const ringOrder: RadarRing[] = ['adopt', 'trial', 'assess', 'hold'];
+const ringCounts = ringOrder
+  .map((r) => ({ ring: r, count: terms.filter((item) => item.ring === r).length }))
+  .filter((x) => x.count > 0);
 ---
 <Base lang={lang} page="learn" title={s.learnTitle}>
   <header class="head">
     <h1>{s.learnTitle}</h1>
     <p class="lede">{s.learnLede}</p>
     <nav class="jump" aria-label={s.learnTitle}>
+      <a class:list={['chip', 'eol-chip', { urgent: expiringCount > 0 }]} href="#eol">
+        {s.eolTitle} <span class="n num">{expiringCount > 0 ? s.eolSoonShort(expiringCount) : (eol.products ?? []).length}</span>
+      </a>
       {groups.map((g) => (
         <a class:list={['chip', `g-${g.id}`]} href={`#group-${g.id}`}>
           {g.name[lang]} <span class="n num">{termsIn(g.id).length}</span>
@@ -27,20 +45,39 @@ const s = t(lang);
     </nav>
   </header>
 
-  <ConferenceList lang={lang} />
+  <EolTable lang={lang} />
+
+  <section class="playbooks-bar" id="playbooks" aria-label={s.playbooksHeading}>
+    <div class="bar-top">
+      <div>
+        <h2>{s.playbooksHeading}</h2>
+        <p class="lede">{s.playbooksLede}</p>
+      </div>
+      <div class="ring-filters" role="group" aria-label={s.ringFilterLabel}>
+        <button type="button" class="rf active" data-ring-filter="all" aria-pressed="true">
+          {s.all} <span class="num">{terms.length}</span>
+        </button>
+        {ringCounts.map(({ ring, count }) => (
+          <button type="button" class:list={['rf', `rf-${ring}`]} data-ring-filter={ring} aria-pressed="false">
+            {s.ringLabel[ring]} <span class="num">{count}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
 
   {groups.map((g) => {
     const list = termsIn(g.id);
     const confs = conferencesFor(g.id);
     return (
-      <section class:list={['group', `g-${g.id}`]} id={`group-${g.id}`} aria-labelledby={`group-${g.id}-t`}>
+      <section class:list={['group', `g-${g.id}`]} id={`group-${g.id}`} data-radar-group aria-labelledby={`group-${g.id}-t`}>
         <header class="band">
           <GroupIcon group={g.id} />
           <div>
             <h2 id={`group-${g.id}-t`}>{g.name[lang]}</h2>
             <p>{g.desc[lang]}</p>
           </div>
-          <span class="count num">{s.termCount(list.length)}</span>
+          <span class="count num" data-group-count>{s.termCount(list.length)}</span>
         </header>
         <div class="cards">
           {list.map((term, i) => <TermCard lang={lang} term={term} featured={i === 0} />)}
@@ -54,6 +91,9 @@ const s = t(lang);
       </section>
     );
   })}
+
+  <ConferenceList lang={lang} />
+
   <script is:inline src={href('js/learn.js')} defer></script>
 </Base>
 
@@ -63,10 +103,23 @@ const s = t(lang);
   .jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
   .chip { text-decoration: none; font-size: .92rem; font-weight: 600; color: var(--g); background: var(--g-bg); border-radius: 999px; padding: .3rem .9rem; display: inline-flex; gap: .45rem; align-items: center; }
   .chip .n { background: var(--surface); border-radius: 999px; padding: 0 .45rem; font-size: .8rem; }
+  .eol-chip { color: var(--accent); background: var(--c-cloud-bg); border: 1px solid var(--accent); }
+  .eol-chip.urgent { color: var(--warn); background: var(--warn-bg); border-color: var(--warn-line); }
   .conf-chip { color: var(--ink); background: var(--surface); border: 1px solid var(--line); }
+  .playbooks-bar { margin: .25rem 0 1.25rem; }
+  .bar-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+  .playbooks-bar h2 { font-size: 1.35rem; }
+  .playbooks-bar .lede { margin-bottom: 0; }
+  .ring-filters { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .rf {
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    border-radius: 999px; padding: .35rem .85rem; font: inherit; font-size: .86rem; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: .35rem;
+  }
+  .rf.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .group { margin-bottom: 2.25rem; scroll-margin-top: 1rem; }
   .band { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; background: var(--g-bg); border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-bottom: 1rem; }
-  .band h2 { color: var(--g); font-size: 1.4rem; }
+  .band h2 { color: var(--g); font-size: 1.35rem; }
   .band p { margin: .1rem 0 0; }
   .count { font-size: .88rem; font-weight: 600; color: var(--g); white-space: nowrap; }
   .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; align-items: start; }

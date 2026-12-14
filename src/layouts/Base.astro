@@ -55,7 +55,7 @@ const pagePath = (l: string) =>
           <span>{s.navFeeds}</span>
         </a>
         <a href={href(`${lang}/learn/`)} aria-current={page === 'learn' ? 'page' : undefined}>
-          <svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" /><path d="M4 19V5" /></svg>
+          <svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><line x1="12" y1="12" x2="18.4" y2="5.6" /></svg>
           <span>{s.navLearn}</span>
         </a>
       </nav>
@@ -129,12 +129,11 @@ const pagePath = (l: string) =>
   }
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  /* 名詞分組的主題色 / Theme colors for glossary groups */
-  .g-foundations { --g: var(--c-security); --g-bg: var(--c-security-bg); }
-  .g-threats { --g: var(--c-ai); --g-bg: var(--c-ai-bg); }
-  .g-pipeline { --g: var(--c-lang); --g-bg: var(--c-lang-bg); }
-  .g-identity { --g: var(--c-industry); --g-bg: var(--c-industry-bg); }
-  .g-reliability { --g: var(--c-cloud); --g-bg: var(--c-cloud-bg); }
+  /* 技術雷達分組的主題色 / Theme colors for Tech Radar groups */
+  .g-ai-agents { --g: var(--c-ai); --g-bg: var(--c-ai-bg); }
+  .g-distributed { --g: var(--c-cloud); --g-bg: var(--c-cloud-bg); }
+  .g-security-arch { --g: var(--c-security); --g-bg: var(--c-security-bg); }
+  .g-modern-delivery { --g: var(--c-lang); --g-bg: var(--c-lang-bg); }
   body {
     margin: 0;
     background: var(--bg);

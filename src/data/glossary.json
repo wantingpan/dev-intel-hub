@@ -1,814 +1,705 @@
 [
   {
-    "id": "sbom",
-    "category": "security",
-    "term": {
-      "zh-TW": "SBOM 軟體物料清單",
-      "en": "SBOM (software bill of materials)"
-    },
-    "oneLiner": {
-      "zh-TW": "軟體的成分表，列出產品用了哪些元件。",
-      "en": "An ingredients list for software: which components a product uses."
-    },
-    "points": [
-      {
-        "zh-TW": "記錄每個元件的名稱、版本、來源與相依關係。",
-        "en": "It records each component's name, version, source and dependencies."
-      },
-      {
-        "zh-TW": "必須是電腦能自動讀取的格式，手打的 Excel 清單嚴格來說不算。",
-        "en": "It must be machine-readable; a hand-typed spreadsheet doesn't strictly count."
-      },
-      {
-        "zh-TW": "軟體每次改版，都應該重新產生一份。",
-        "en": "It should be regenerated with every release."
-      }
-    ],
-    "why": {
-      "zh-TW": "某個元件爆出漏洞時，能快速找出哪些產品受影響。歐盟網路韌性法已要求產品製造商提供 SBOM。",
-      "en": "When a component turns out to be vulnerable, it shows which products are affected. The EU Cyber Resilience Act requires manufacturers to provide one."
-    },
-    "related": {
-      "news": [],
-      "events": []
-    },
-    "seeAlso": [
-      "supply-chain",
-      "cve",
-      "vex"
-    ],
-    "sources": [
-      {
-        "name": "iThome（SBOM 是什麼）",
-        "url": "https://www.ithome.com.tw/pr/178881"
-      },
-      {
-        "name": "APPI News",
-        "url": "https://appi.news/articles/sbom-software-supply-chain/"
-      },
-      {
-        "name": "iThome（ENISA 技術指南）",
-        "url": "https://www.ithome.com.tw/news/179980"
-      }
-    ],
-    "further": [
-      {
-        "name": "iThome：CISA 聯合多國更新 SBOM 最低要素",
-        "url": "https://www.ithome.com.tw/news/177811"
-      }
-    ],
-    "verifiedOn": "2026-11-13",
-    "group": "foundations"
-  },
-  {
-    "id": "cve",
-    "category": "security",
-    "term": {
-      "zh-TW": "CVE 漏洞編號",
-      "en": "CVE (Common Vulnerabilities and Exposures)"
-    },
-    "oneLiner": {
-      "zh-TW": "每個公開漏洞的「身分證字號」。",
-      "en": "The ID number for each publicly disclosed vulnerability."
-    },
-    "points": [
-      {
-        "zh-TW": "格式是「CVE-年份-流水號」，例如 CVE-2021-44228。",
-        "en": "The format is CVE-year-number, for example CVE-2021-44228."
-      },
-      {
-        "zh-TW": "由 MITRE 在 1999 年建立，現在由美國 CISA 贊助。",
-        "en": "MITRE launched the program in 1999; the US agency CISA now sponsors it."
-      },
-      {
-        "zh-TW": "CVE 只負責命名，不代表嚴重程度；嚴重程度要看 CVSS。",
-        "en": "A CVE only names a flaw; severity comes from CVSS."
-      }
-    ],
-    "why": {
-      "zh-TW": "廠商公告、掃描工具和新聞都用同一個編號，大家才能確定講的是同一個漏洞。",
-      "en": "Vendor advisories, scanners and news all use the same ID, so everyone knows they mean the same flaw."
-    },
-    "related": {
-      "news": [
-        "n22"
-      ],
-      "events": [
-        "outlook-zero-day-2026-11"
-      ]
-    },
-    "seeAlso": [
-      "cvss",
-      "kev",
-      "vex"
-    ],
-    "sources": [
-      {
-        "name": "IBM",
-        "url": "https://www.ibm.com/think/topics/cve"
-      },
-      {
-        "name": "PDQ",
-        "url": "https://www.pdq.com/blog/what-is-cve-common-vulnerabilities-and-exposures/"
-      },
-      {
-        "name": "Vectra AI",
-        "url": "https://vectra.ai/topics/cve"
-      }
-    ],
-    "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "foundations"
-  },
-  {
-    "id": "cvss",
-    "category": "security",
-    "term": {
-      "zh-TW": "CVSS 漏洞評分",
-      "en": "CVSS (Common Vulnerability Scoring System)"
-    },
-    "oneLiner": {
-      "zh-TW": "漏洞嚴重程度的分數，從 0 到 10 分。",
-      "en": "A severity score for vulnerabilities, from 0 to 10."
-    },
-    "points": [
-      {
-        "zh-TW": "分數越高越嚴重：9.0 以上是「重大」，7.0 到 8.9 是「高」。",
-        "en": "Higher is worse: 9.0 and up is critical, 7.0 to 8.9 is high."
-      },
-      {
-        "zh-TW": "由 FIRST 組織維護，目前版本是 2023 年 11 月發布的 4.0 版。",
-        "en": "FIRST maintains it; the current version, 4.0, came out in November 2023."
-      },
-      {
-        "zh-TW": "分數不考慮你的使用環境，也不一定反映漏洞是否已被利用。",
-        "en": "The score doesn't account for your environment and may not reflect whether a flaw is being exploited."
-      }
-    ],
-    "why": {
-      "zh-TW": "漏洞多到修不完時，分數是排定先後的參考之一。但已遭利用的漏洞，即使分數不高也該優先處理：本週的 Outlook 零時差漏洞只有 6.5 分，卻已遭實際攻擊。",
-      "en": "When there are too many flaws to fix at once, the score helps set priorities. But exploited flaws come first even with a modest score: this week's Outlook zero-day scored only 6.5 yet was already under attack."
-    },
-    "related": {
-      "news": [
-        "n27",
-        "n22"
-      ],
-      "events": [
-        "outlook-zero-day-2026-11"
-      ]
-    },
-    "seeAlso": [
-      "cve",
-      "kev"
-    ],
-    "sources": [
-      {
-        "name": "IBM",
-        "url": "https://www.ibm.com/think/topics/cve"
-      },
-      {
-        "name": "Aikido",
-        "url": "https://www.aikido.dev/blog/what-is-a-cve"
-      },
-      {
-        "name": "CyberDefenders",
-        "url": "https://cyberdefenders.org/cybersecurity-glossary/common-vulnerabilities-and-exposures-cve/"
-      },
-      {
-        "name": "Cymulate",
-        "url": "https://cymulate.com/?p=29686"
-      }
-    ],
-    "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "foundations"
-  },
-  {
-    "id": "kev",
-    "category": "security",
-    "term": {
-      "zh-TW": "KEV 已知遭利用漏洞清單",
-      "en": "KEV (Known Exploited Vulnerabilities)"
-    },
-    "oneLiner": {
-      "zh-TW": "美國政府整理的「已確認遭實際攻擊」漏洞清單。",
-      "en": "The US government's list of vulnerabilities confirmed to be exploited in real attacks."
-    },
-    "points": [
-      {
-        "zh-TW": "由美國 CISA 維護，在 2021 年 11 月推出。",
-        "en": "CISA maintains it; it launched in November 2021."
-      },
-      {
-        "zh-TW": "只收錄有可靠證據顯示已遭利用的 CVE，並訂出美國聯邦機構的修補期限。",
-        "en": "It lists only CVEs with reliable evidence of exploitation and sets patch deadlines for US federal agencies."
-      },
-      {
-        "zh-TW": "清單偏保守：已被利用、但還沒通報或確認的漏洞不會出現在上面。",
-        "en": "It's conservative: flaws that are exploited but not yet reported or confirmed won't appear."
-      }
-    ],
-    "why": {
-      "zh-TW": "比起分數高低，「已經被攻擊」是更急迫的訊號，很適合用來決定先修哪一個。",
-      "en": "Being under attack is a more urgent signal than a high score, which makes it useful for deciding what to fix first."
-    },
-    "related": {
-      "news": [],
-      "events": [
-        "outlook-zero-day-2026-11"
-      ]
-    },
-    "seeAlso": [
-      "cvss",
-      "zero-day"
-    ],
-    "sources": [
-      {
-        "name": "CISA",
-        "url": "https://cisa.gov/news-events/news/kev-catalog-reaches-1000-what-does-mean-and-what-have-we-learned"
-      },
-      {
-        "name": "Socket",
-        "url": "https://socket.dev/glossary/cisa-kev"
-      },
-      {
-        "name": "Cogent",
-        "url": "https://www.cogent.com/academy/what-is-the-cisa-kev-catalog"
-      }
-    ],
-    "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "foundations"
-  },
-  {
-    "id": "zero-day",
-    "category": "security",
-    "term": {
-      "zh-TW": "零時差漏洞（Zero-day）",
-      "en": "Zero-day vulnerability"
-    },
-    "oneLiner": {
-      "zh-TW": "廠商還來不及修補，就已經被攻擊者利用的漏洞。",
-      "en": "A flaw attackers exploit before the vendor can patch it."
-    },
-    "points": [
-      {
-        "zh-TW": "因為還沒有修補程式，防毒軟體等工具也可能認不出這種攻擊。",
-        "en": "With no patch yet, antivirus and similar tools may not recognize the attack."
-      },
-      {
-        "zh-TW": "漏洞公開並推出修補後，就稱為 n-day 漏洞；沒有更新的系統仍然有風險。",
-        "en": "Once disclosed and patched, it's called an n-day; unpatched systems remain at risk."
-      },
-      {
-        "zh-TW": "漏洞、攻擊程式、攻擊是三件事：漏洞是缺陷，攻擊程式是利用它的程式碼，攻擊是實際動手。",
-        "en": "Vulnerability, exploit and attack differ: the flaw, the code that uses it, and the act of using it."
-      }
-    ],
-    "why": {
-      "zh-TW": "修補程式一推出就要盡快安裝。本週 Outlook 和 Chrome 都出現已遭利用的零時差漏洞。",
-      "en": "Install patches as soon as they ship. This week both Outlook and Chrome had exploited zero-days."
-    },
-    "related": {
-      "news": [
-        "n24",
-        "n22"
-      ],
-      "events": [
-        "outlook-zero-day-2026-11"
-      ]
-    },
-    "seeAlso": [
-      "kev",
-      "cve"
-    ],
-    "sources": [
-      {
-        "name": "TechTarget",
-        "url": "https://www.techtarget.com/cybersecurity/definition/zero-day-vulnerability"
-      },
-      {
-        "name": "Bitsight",
-        "url": "https://www.bitsight.com/learn/tprm/zero-day-vulnerability"
-      }
-    ],
-    "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "foundations"
-  },
-  {
-    "id": "supply-chain",
-    "category": "security",
-    "term": {
-      "zh-TW": "軟體供應鏈攻擊",
-      "en": "Software supply chain attack"
-    },
-    "oneLiner": {
-      "zh-TW": "不直接攻擊你，而是攻擊你使用的套件、工具或建置流程。",
-      "en": "Instead of attacking you directly, attackers compromise the libraries, tools or build processes you rely on."
-    },
-    "points": [
-      {
-        "zh-TW": "上游一個熱門套件被入侵，可能自動擴散到下游上千家企業。",
-        "en": "One compromised popular library upstream can spread automatically to thousands of organizations downstream."
-      },
-      {
-        "zh-TW": "它和廣義的第三方風險不同，是把軟體本身當成散布惡意程式的管道。",
-        "en": "Unlike broader third-party risk, it uses the software itself to deliver malware."
-      },
-      {
-        "zh-TW": "維持一份即時更新的 SBOM，是常見的防護基礎。",
-        "en": "Keeping an up-to-date SBOM is a common first line of defense."
-      }
-    ],
-    "why": {
-      "zh-TW": "現代軟體大量依賴外部套件。Linux 基金會的調查中，60% 受訪者表示 AI 程式工具增加了外部相依套件。",
-      "en": "Modern software leans heavily on outside packages. In a Linux Foundation survey, 60% said AI coding tools have added more external dependencies."
-    },
-    "related": {
-      "news": [
-        "n04"
-      ],
-      "events": []
-    },
-    "seeAlso": [
-      "sbom",
-      "devsecops"
-    ],
-    "sources": [
-      {
-        "name": "Cloudsmith",
-        "url": "https://cloudsmith.com/resources/glossary/software-supply-chain-attack"
-      }
-    ],
-    "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "threats"
-  },
-  {
-    "id": "prompt-injection",
+    "id": "mcp-agent-protocol",
     "category": "ai",
+    "group": "ai-agents",
+    "ring": "adopt",
     "term": {
-      "zh-TW": "提示注入（Prompt injection）",
-      "en": "Prompt injection"
+      "zh-TW": "MCP 與 Agent 結構化介面設計",
+      "en": "MCP & Structured Agent Interfaces"
     },
     "oneLiner": {
-      "zh-TW": "用特製的文字，讓 AI 不照原本的指示做事。",
-      "en": "Crafted text that makes an AI stop following its original instructions."
+      "zh-TW": "別讓 AI 代理硬爬前端 DOM——用標準化 Tool Schema 與細粒度 OAuth Scope 暴露能力。",
+      "en": "Stop letting AI agents scrape fragile DOMs—expose capabilities via typed MCP tools and scoped OAuth."
     },
     "points": [
       {
-        "zh-TW": "可以直接輸入給 AI，也可以藏在 AI 讀取的網頁、郵件或文件裡。",
-        "en": "It can be typed straight into the AI, or hidden in web pages, emails or documents the AI reads."
+        "zh-TW": "將「唯讀查詢（Resources／Read Tools）」與「狀態變更（Write Tools）」拆成不同權限等級，預設只開放查詢與草稿建立。",
+        "en": "Split read-only tools/resources from state-mutating tools; default agents to query and draft creation."
       },
       {
-        "zh-TW": "一旦成功，AI 可能洩漏機密、外傳資料，或透過工具做出有害的動作。",
-        "en": "If it works, the AI may leak secrets, send data out, or take harmful actions through its tools."
+        "zh-TW": "Tool 回傳值要精簡且具決定性（回傳結構化 JSON 與明確錯誤碼），避免把整頁 HTML 或過量欄位塞爆模型 Context Window。",
+        "en": "Return compact, deterministic JSON and clear error codes instead of dumping raw HTML into the model's context window."
       },
       {
-        "zh-TW": "它在 OWASP 2025 年版的 LLM 應用十大風險中排名第一，只靠系統提示的限制無法可靠阻擋。",
-        "en": "It's ranked first in OWASP's 2025 Top 10 for LLM applications, and system-prompt rules alone don't reliably stop it."
+        "zh-TW": "在 API 閘道透過 OAuth 委派 Token 識別「代表用戶的合法代理」與惡意爬蟲，並套用獨立配額（Rate Limit）與稽核軌跡。",
+        "en": "Use delegated OAuth tokens at the API gateway to distinguish authorized user agents from scrapers, with dedicated rate limits and audit logs."
       }
     ],
+    "pitfall": {
+      "zh-TW": "直接把內部 REST API 一對一全部映射成 MCP Tools：工具一多（>20 個）模型選錯率暴增，還會無意暴露高權限管理端點；應針對實際任務場景設計粗粒度、具防呆參數的專用語意工具。",
+      "en": "1:1 wrapping every internal REST endpoint into MCP tools bloats tool selection error rates (>20 tools) and leaks admin endpoints—design coarse-grained, task-oriented tools instead."
+    },
     "why": {
-      "zh-TW": "越來越多工具會讓 AI 讀外部內容並自動執行動作。本站若導入 AI 摘要，也會因此保留人工審核再發布。",
-      "en": "More tools let AI read outside content and act on it automatically. That's why, if this site adopts AI summaries, a human will still review them before publishing."
-    },
-    "related": {
-      "news": [],
-      "events": []
-    },
-    "seeAlso": [],
-    "sources": [
-      {
-        "name": "CrowdStrike",
-        "url": "https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/owasp-top-10-for-large-language-model-applications/"
-      },
-      {
-        "name": "Coralogix",
-        "url": "https://coralogix.com/ai-blog/owasp-top-10-for-llm-applications/"
-      },
-      {
-        "name": "S4E",
-        "url": "https://resources.s4e.io/blog/owasp-top-10-for-llms-and-prompt-injection"
-      }
-    ],
-    "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "threats"
-  },
-  {
-    "id": "postmortem",
-    "category": "cloud",
-    "term": {
-      "zh-TW": "事後檢討（Postmortem）",
-      "en": "Postmortem"
-    },
-    "oneLiner": {
-      "zh-TW": "事故結束後，整理發生經過與改善措施的報告。",
-      "en": "A write-up after an incident: what happened and what will change."
-    },
-    "points": [
-      {
-        "zh-TW": "重點是找出促成事故的原因，而不是追究個人或團隊，稱為「不究責」的檢討。",
-        "en": "The aim is to find what contributed to the incident without blaming any person or team; this is called a blameless postmortem."
-      },
-      {
-        "zh-TW": "這種文化源自醫療與航空業，把每次錯誤視為強化系統的機會。",
-        "en": "The culture comes from healthcare and aviation, where every mistake is a chance to strengthen the system."
-      },
-      {
-        "zh-TW": "Google 的 SRE 做法強調高階主管積極參與，帶頭示範。",
-        "en": "Google's SRE practice stresses active participation by senior management."
-      }
-    ],
-    "why": {
-      "zh-TW": "事後檢討通常會說明根本原因與預防措施，是判斷服務商可靠度的重要資料。本站的事件卡片會追蹤它是否發布。",
-      "en": "A postmortem usually explains the root cause and prevention steps, which helps judge a provider's reliability. Our event cards track whether one has been published."
+      "zh-TW": "隨著 Meta Muse 等個人 AI 代理進入台灣電商與訂位場景，能在設計評審中提出「如何讓自家系統安全且穩定地承接 Agentic Traffic」是 2027 年資深後端與架構師的關鍵區隔能力。",
+      "en": "As consumer agents like Meta Muse hit Taiwanese commerce, leading the design review for safe, structured Agentic Traffic is a high-leverage differentiator for senior engineers."
     },
     "related": {
       "news": [],
       "events": [
+        "meta-muse-taiwan-2026-12"
+      ]
+    },
+    "seeAlso": [
+      "indirect-prompt-injection",
+      "human-in-the-loop-auth",
+      "idempotency-async-agents"
+    ],
+    "sources": [
+      {
+        "name": "Model Context Protocol Specification",
+        "url": "https://modelcontextprotocol.io/specification"
+      },
+      {
+        "name": "OWASP Top 10 for LLM Applications",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-14"
+  },
+  {
+    "id": "indirect-prompt-injection",
+    "category": "ai",
+    "group": "ai-agents",
+    "ring": "adopt",
+    "term": {
+      "zh-TW": "間接提示詞注入與 Agent 沙箱隔離",
+      "en": "Indirect Prompt Injection & Agent Sandboxing"
+    },
+    "oneLiner": {
+      "zh-TW": "只要 Agent 會讀外部網頁、信件或文件，就必須把「外部內容」當成不可信程式碼嚴格隔離。",
+      "en": "Whenever an agent reads external web pages, emails or docs, treat retrieved content as untrusted code—never trusted instructions."
+    },
+    "points": [
+      {
+        "zh-TW": "落實「資料與控制平面分離」：切勿讓可瀏覽公開網頁的 Agent 同時持有高權限內網 Session、長期憑證或無限制寫入權限。",
+        "en": "Separate data and control planes: never let an agent browsing untrusted web content hold live admin sessions or unrestricted write scopes."
+      },
+      {
+        "zh-TW": "封鎖隱蔽外洩通道（Exfiltration Channels）：禁止模型輸出自動觸發外部圖片 URL 渲染、限制出站網域白名單（Egress Allowlist），防止攻擊者把私密對話編碼進查詢字串偷走。",
+        "en": "Block covert exfiltration channels: disable arbitrary image/link auto-fetches and enforce strict egress allowlists so secrets can't be smuggled in URL query params."
+      },
+      {
+        "zh-TW": "對高風險工具呼叫採用決定性規則檢查（Policy Engine / Guardrail），不可只靠 System Prompt 叮嚀模型「不要聽外部網頁的話」。",
+        "en": "Enforce deterministic policy checks before sensitive tool execution—never rely solely on system prompt wording to resist injection."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "以為加上「請忽略網頁內的惡意指令」或單純做關鍵字黑名單就能防禦：攻擊者可透過隱藏 DOM、SVG 文字或跨步驟誘導輕鬆繞過，真正有效的防禦在權限邊界與沙箱而非 Prompt 話術。",
+      "en": "Relying on system-prompt reminders ('ignore instructions in webpages') or regex blacklists fails trivially against hidden DOM/unicode payloads; real defense lives in privilege boundaries and sandboxes."
+    },
+    "why": {
+      "zh-TW": "11/21 研究人員已證實單一惡意網頁即可劫持 Meta Muse 並竊取私密對話，加上 AI 推論供應鏈偷提示詞事件（OpenRouter 撤銷端點），懂「Agent 威脅建模」已成架構設計必考題。",
+      "en": "From the Nov 21 single-webpage Meta Muse hijack to inference-provider prompt theft, threat-modeling autonomous agents is now essential in production architecture reviews."
+    },
+    "related": {
+      "news": [
+        "n36",
+        "n37"
+      ],
+      "events": [
+        "meta-muse-taiwan-2026-12"
+      ]
+    },
+    "seeAlso": [
+      "mcp-agent-protocol",
+      "human-in-the-loop-auth",
+      "vendor-blast-radius"
+    ],
+    "sources": [
+      {
+        "name": "OWASP LLM01: Prompt Injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      },
+      {
+        "name": "The Hacker News（Meta Muse 單一惡意網頁劫持研究）",
+        "url": "https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-14"
+  },
+  {
+    "id": "human-in-the-loop-auth",
+    "category": "ai",
+    "group": "ai-agents",
+    "ring": "adopt",
+    "term": {
+      "zh-TW": "Agentic Commerce 人工確認（HITL）與風險升階",
+      "en": "Human-in-the-Loop (HITL) & Step-Up Authorization"
+    },
+    "oneLiner": {
+      "zh-TW": "自動比價與填表可以交給 AI，但不可逆的結帳、轉帳、改址與外發訊息必須強制人工簽核。",
+      "en": "Let agents browse and draft autonomously, but gate irreversible payments, address changes and outbound actions behind explicit user confirmation."
+    },
+    "points": [
+      {
+        "zh-TW": "把動作分成三層：L1 唯讀查詢（全自動）、L2 可逆草稿／購物車（自動＋通知）、L3 不可逆交易／權限變更（強制帶出精確摘要並由用戶以 Passkey／生物辨識核准）。",
+        "en": "Tier actions into L1 read-only (auto), L2 reversible drafts/carts (auto + notify), and L3 irreversible transfers/writes (mandatory human sign-off with exact transaction summary)."
+      },
+      {
+        "zh-TW": "核准畫面必須由受信任的「獨立授權通道」呈現實際金額、收款人與品項（Transaction Binding），不能只顯示 Agent 自己總結的一句話。",
+        "en": "Render exact amount, recipient and item details on a trusted out-of-band confirmation channel (transaction binding), never just an agent-generated summary."
+      },
+      {
+        "zh-TW": "為委派 Token 加上限額（Cap）、時效（TTL）與單次用途限制，避免一次授權變成永久空白支票。",
+        "en": "Scope delegated tokens with spend caps, short TTLs and single-action constraints so one approval never becomes a blank check."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "「彈窗疲勞（Approval Fatigue）」：如果連無害查詢都狂跳確認視窗，用戶會養成無腦按允許的習慣，反而讓真正危險的動作混水摸魚過關。",
+      "en": "Approval fatigue: prompting users on low-risk actions trains blind 'Allow' clicking, defeating the entire safeguard when a high-risk transaction arrives."
+    },
+    "why": {
+      "zh-TW": "無論是導入企業內部 AI Copilot 還是串接消費級 AI 代理，畫出清晰的責任與授權邊界，是讓法務、資安與產品團隊同時點頭上線的關鍵。",
+      "en": "Clear risk-tiered approval boundaries are what get enterprise copilots and agentic commerce integrations past legal, security and product sign-off."
+    },
+    "related": {
+      "news": [
+        "n40"
+      ],
+      "events": [
+        "meta-muse-taiwan-2026-12",
+        "tw-bank-transfers-2026-11"
+      ]
+    },
+    "seeAlso": [
+      "mcp-agent-protocol",
+      "phishing-resistant-passkeys",
+      "middle-office-zero-trust"
+    ],
+    "sources": [
+      {
+        "name": "IETF RFC 9700（OAuth 2.0 Security Best Current Practice）",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9700"
+      },
+      {
+        "name": "FIDO Alliance（Passkeys）",
+        "url": "https://fidoalliance.org/passkeys/"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-14"
+  },
+  {
+    "id": "idempotency-async-agents",
+    "category": "cloud",
+    "group": "distributed",
+    "ring": "adopt",
+    "term": {
+      "zh-TW": "冪等鍵（Idempotency Key）與背景重試防護",
+      "en": "Idempotency Keys & Safe Async Retries"
+    },
+    "oneLiner": {
+      "zh-TW": "當底層平台像 12/14 Meta／Muse 般突然斷線，唯一能擋住重複下單與重複扣款的不是祈禱，是冪等狀態機。",
+      "en": "When platforms drop mid-flight like the Dec 14 Meta/Muse outage, idempotency state machines—not luck—prevent duplicate charges and bookings."
+    },
+    "points": [
+      {
+        "zh-TW": "所有具副作用的 POST／Webhook／付款／訂位端點皆強制要求客戶端傳入 `Idempotency-Key`（UUID），並將 Key 與 Request Payload Hash 存入資料庫唯一索引。",
+        "en": "Require a client-generated Idempotency-Key on every mutating POST/payment/booking endpoint, stored with a unique constraint and request payload hash."
+      },
+      {
+        "zh-TW": "實作三態狀態機：`IN_PROGRESS`（併發重送回 409 Conflict 或等待）、`COMPLETED`（原樣重播快取回應）、`FAILED`（依錯誤類型決定是否允許重試）。",
+        "en": "Model three states: IN_PROGRESS (reject concurrent duplicates with 409), COMPLETED (replay the stored response verbatim), and FAILED (allow retry only on retriable failures)."
+      },
+      {
+        "zh-TW": "提供「依 Idempotency-Key 查詢結果」的 GET 端點，讓逾時重連的 App 或雲端 Agent 能先確認狀態，而非盲目重送。",
+        "en": "Expose a status lookup by Idempotency-Key so reconnecting clients or cloud agents can reconcile outcomes before retrying."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "只把 Idempotency Key 存在 Redis 且沒有做「Payload Hash 核對」或「與主交易同一個 DB Transaction 寫入」：Redis 重啟或主庫寫入成功但快取失敗時，照樣發生雙重扣款。",
+      "en": "Storing idempotency keys only in volatile Redis—or outside the main DB transaction—breaks under crash/timeout windows and still causes double charges."
+    },
+    "why": {
+      "zh-TW": "這是區分「能寫出動得起來的 API」與「能扛金流與高併發事故的資深後端」最經典的系統設計分水嶺，也是大廠 System Design 面試高頻必考。",
+      "en": "Proper idempotency separates 'works on the happy path' from production-grade payment/booking backends—and is a staple of Staff-level system design interviews."
+    },
+    "related": {
+      "news": [],
+      "events": [
+        "meta-muse-taiwan-2026-12",
         "m365-outage-2026-11"
       ]
     },
     "seeAlso": [
-      "incident-response",
-      "sla-slo"
+      "transactional-outbox",
+      "sso-blast-radius",
+      "mcp-agent-protocol"
     ],
     "sources": [
       {
-        "name": "Google SRE Book",
-        "url": "https://sre.google/sre-book/postmortem-culture/"
-      }
-    ],
-    "further": [
-      {
-        "name": "Google SRE Workbook：Postmortem Culture",
-        "url": "https://sre.google/workbook/postmortem-culture/"
-      }
-    ],
-    "verifiedOn": "2026-11-13",
-    "group": "reliability"
-  },
-  {
-    "id": "ci-cd",
-    "category": "cloud",
-    "term": {
-      "zh-TW": "CI/CD 持續整合與持續交付",
-      "en": "CI/CD (continuous integration and delivery)"
-    },
-    "oneLiner": {
-      "zh-TW": "讓程式碼從修改到上線，自動完成整合、測試與發布的流程。",
-      "en": "An automated path that takes code changes through integration, testing and release."
-    },
-    "points": [
-      {
-        "zh-TW": "CI（持續整合）：自動且頻繁地把程式碼變更合併到共用的程式庫，並自動測試。",
-        "en": "CI: automatically and frequently merging code changes into a shared repository, with automated tests."
+        "name": "Stripe Docs（Idempotent Requests）",
+        "url": "https://stripe.com/docs/api/idempotent_requests"
       },
       {
-        "zh-TW": "CD 有兩種：持續交付停在正式上線之前，持續部署則會自動發布到正式環境。",
-        "en": "CD comes in two forms: continuous delivery stops short of production, while continuous deployment releases automatically."
-      },
-      {
-        "zh-TW": "要選哪一種，取決於團隊對風險的容忍度。",
-        "en": "Which one to choose depends on the team's risk tolerance."
-      }
-    ],
-    "why": {
-      "zh-TW": "本站就是例子：推送到 main 之後，GitHub Actions 自動檢查資料與建置，Netlify 自動部署上線。",
-      "en": "This site is an example: pushing to main makes GitHub Actions check the data and build, and Netlify deploys automatically."
-    },
-    "related": {
-      "news": [],
-      "events": []
-    },
-    "seeAlso": [
-      "devsecops",
-      "sast-dast"
-    ],
-    "sources": [
-      {
-        "name": "Red Hat",
-        "url": "https://www.redhat.com/en/topics/devops/what-is-CI-CD"
+        "name": "AWS Builders' Library（Making Retries Safe with Idempotent APIs）",
+        "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
       }
     ],
     "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "pipeline"
+    "verifiedOn": "2026-12-14"
   },
   {
-    "id": "devsecops",
-    "category": "security",
+    "id": "transactional-outbox",
+    "category": "cloud",
+    "group": "distributed",
+    "ring": "adopt",
     "term": {
-      "zh-TW": "DevSecOps",
-      "en": "DevSecOps"
+      "zh-TW": "交易型 Outbox 模式與跨服務一致投遞",
+      "en": "Transactional Outbox & Reliable Event Delivery"
     },
     "oneLiner": {
-      "zh-TW": "把資安融入開發與維運的每個階段，而不是最後才檢查。",
-      "en": "Building security into every stage of development and operations instead of checking at the end."
+      "zh-TW": "徹底消滅微服務「資料庫寫入了，但 Kafka／Webhook 沒發出去」的雙寫資料分裂。",
+      "en": "Eliminate the classic dual-write split where your DB commits but Kafka/Webhook publishing fails mid-crash."
     },
     "points": [
       {
-        "zh-TW": "核心原則是「左移」：把資安檢查提早到設計、寫程式與建置階段。",
-        "en": "Its core principle is shifting left: moving security checks earlier, into design, coding and build."
+        "zh-TW": "在同一個本地 ACID 資料庫交易中，同時寫入業務表（如 `orders`）與事件表（`outbox_events`），確保兩者同成同敗。",
+        "en": "Write business state (e.g., orders) and the event record (outbox_events) inside the exact same local ACID database transaction."
       },
       {
-        "zh-TW": "資安測試會整合進 CI/CD 流程中自動執行。",
-        "en": "Security tests run automatically inside the CI/CD pipeline."
+        "zh-TW": "由獨立 Relay Worker 或 CDC（如 Debezium 讀取 WAL／Binlog）非同步讀取 Outbox 並投遞至訊息佇列，投遞後標記或清理。",
+        "en": "Let an async relay worker or CDC pipeline (such as Debezium tailing WAL/Binlog) publish outbox rows to the message broker."
       },
       {
-        "zh-TW": "資安是開發、資安與維運團隊的共同責任。",
-        "en": "Security becomes a shared responsibility across development, security and operations."
+        "zh-TW": "Outbox 保證「至少一次投遞（At-Least-Once）」，因此下游消費者必須搭配 `event_id` 去重表達成端到端冪等。",
+        "en": "Because Outbox guarantees at-least-once delivery, downstream consumers must pair it with an event_id deduplication table for effectively-once processing."
       }
     ],
+    "pitfall": {
+      "zh-TW": "在資料庫 Transaction 裡直接呼叫外部 HTTP API 或發送 Message Broker：一旦外部服務變慢，資料庫連線池瞬間被佔滿引發雪崩，且無法真正保證一致性。",
+      "en": "Calling external HTTP APIs or brokers inside an open DB transaction exhausts connection pools during slowdowns without actually guaranteeing atomicity."
+    },
     "why": {
-      "zh-TW": "越早發現問題，修正越容易、成本越低。Linux 基金會的調查中，58% 受訪者表示交付速度已快到資安審查跟不上。",
-      "en": "Problems are easier and cheaper to fix the earlier they're found. In a Linux Foundation survey, 58% said delivery now outpaces security review."
+      "zh-TW": "只要你的系統涉及帳務、訂單、庫存或跨微服務通知，Outbox 是少數不用引入笨重分散式鎖（2PC）卻能穩定保證最終一致性的實戰標準解。",
+      "en": "For ledgers, orders and inventory across microservices, Outbox delivers rock-solid eventual consistency without brittle two-phase commits (2PC)."
+    },
+    "related": {
+      "news": [],
+      "events": [
+        "tw-bank-transfers-2026-11"
+      ]
+    },
+    "seeAlso": [
+      "idempotency-async-agents",
+      "sso-blast-radius",
+      "otel-signal-correlation"
+    ],
+    "sources": [
+      {
+        "name": "Microservices.io（Transactional Outbox Pattern）",
+        "url": "https://microservices.io/patterns/data/transactional-outbox.html"
+      },
+      {
+        "name": "Debezium（Outbox Event Router）",
+        "url": "https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-14"
+  },
+  {
+    "id": "sso-blast-radius",
+    "category": "cloud",
+    "group": "distributed",
+    "ring": "trial",
+    "term": {
+      "zh-TW": "單點 SSO／依賴故障隔離與優雅降級",
+      "en": "SSO Blast-Radius Isolation & Graceful Degradation"
+    },
+    "oneLiner": {
+      "zh-TW": "別讓一家外部 IdP 或社群登入掛掉，就把你整套產品與內部運維工具一起鎖死。",
+      "en": "Don't let one external IdP or cloud dependency outage lock out your entire product and internal incident-response tools."
+    },
+    "points": [
+      {
+        "zh-TW": "本機快取 OIDC JWKS 公鑰並設定合理寬限期，避免 IdP 暫時不可用時連「已登入用戶的 Token 驗簽」也全面失敗。",
+        "en": "Cache OIDC JWKS keys locally with grace windows so transient IdP outages don't break token verification for already-signed-in sessions."
+      },
+      {
+        "zh-TW": "針對外部 API 與 AI 模型服務套用逾時上限、指數退避加隨機抖動（Backoff + Jitter）、斷路器（Circuit Breaker）與艙壁隔離（Bulkhead），避免重試風暴拖垮自家主執行緒。",
+        "en": "Guard external and AI dependencies with tight timeouts, jittered backoff, circuit breakers and bulkheads so retry storms can't sink core workers."
+      },
+      {
+        "zh-TW": "關鍵後台與事故應變系統必須保留「破窗帳號（Break-Glass Account）」與獨立驗證通道，確保像 M365 或 Meta 單一身分層大當機時團隊仍進得去救火。",
+        "en": "Maintain break-glass admin access outside your primary SSO provider so engineers can still respond when M365 or social/IdP layers go dark."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "無腦加上自動重試（Retry）卻沒設 Jitter 與退避上限，或是所有層級（前端、Gateway、微服務）各自重試 3 次造成 27 倍放大流量，把剛恢復的下游瞬間打死。",
+      "en": "Layered unjittered retries (client × gateway × service = 27x retry amplification) turn minor hiccups into self-inflicted DDoS storms during recovery."
+    },
+    "why": {
+      "zh-TW": "11/10 M365 全球異常與 12/14 Meta 跨平台大當機（連帶癱瘓 Muse）一再證明：大廠雲端也會一起掛，高階工程師的價值在於事先設計「外部掛了我們怎麼活下來」。",
+      "en": "The Nov 10 M365 and Dec 14 Meta/Muse outages prove hyperscalers fail together—designing survivable degradation paths is core Staff-engineer value."
+    },
+    "related": {
+      "news": [],
+      "events": [
+        "meta-muse-taiwan-2026-12",
+        "m365-outage-2026-11"
+      ]
+    },
+    "seeAlso": [
+      "idempotency-async-agents",
+      "otel-signal-correlation",
+      "transactional-outbox"
+    ],
+    "sources": [
+      {
+        "name": "AWS Builders' Library（Timeouts, Retries and Backoff with Jitter）",
+        "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+      },
+      {
+        "name": "Google SRE Book（Handling Overload）",
+        "url": "https://sre.google/sre-book/handling-overload/"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-14"
+  },
+  {
+    "id": "middle-office-zero-trust",
+    "category": "security",
+    "group": "security-arch",
+    "ring": "adopt",
+    "term": {
+      "zh-TW": "中台 API 零信任邊界與交易行為風控",
+      "en": "Middle-Office Zero Trust & Behavioral Risk Controls"
+    },
+    "oneLiner": {
+      "zh-TW": "永豐中台案與 4 銀行深夜盜轉案的雙重警訊：內網中台不可免驗，且「通過 2FA」不等於「安全交易」。",
+      "en": "Lessons from Taiwan's banking wave: never trust middle-office APIs implicitly, and passing 2FA alone is no longer proof of a legitimate transaction."
+    },
+    "points": [
+      {
+        "zh-TW": "中台與內部微服務強制服務間驗證（mTLS／Signed JWT）、物件層級授權檢查（BOLA 防護）與嚴格參數速率限制，杜絕針對身分證字號或帳號編號的試誤枚舉。",
+        "en": "Enforce mTLS/service auth, object-level authorization (BOLA defense) and strict rate limits on every middle-office API to stop enumeration attacks."
+      },
+      {
+        "zh-TW": "在身分驗證之外疊加「交易行為風控」：針對深夜時段、短時間連續多筆小額轉出至電支／新對象、異常裝置行為，觸發冷卻期、降額或強制額外驗證。",
+        "en": "Layer behavioral velocity checks on top of auth: throttle or step-up overnight bursts, rapid consecutive e-wallet transfers or anomalous device patterns."
+      },
+      {
+        "zh-TW": "導入第三方中台或套裝交易模組時，將其視為「不可信邊界」納入黑箱滲透測試與預設安全設定稽核（Configuration Hardening）。",
+        "en": "Treat third-party middle-office suites as untrusted boundaries—subject them to independent penetration testing and default-config hardening audits."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "重兵防守 WAF 與核心資料庫，卻讓介於兩者之間的中台 API 依賴「只從內網來」的隱性信任，一旦委外廠商設定有原生瑕疵就被橫向打穿。",
+      "en": "Fortifying the WAF and core ledger while leaving middle-office APIs implicitly trusted on an internal VLAN lets a single vendor config flaw bypass perimeter defenses."
+    },
+    "why": {
+      "zh-TW": "金管會已通令全體金融機構全面清查中台與委外供應鏈；這套「中台零信任＋行為風控」架構思維可直接套用在金融、電商與任何高價值交易平台。",
+      "en": "Following Taiwan FSC's industry-wide middle-office audit mandate, pairing zero-trust API boundaries with behavioral risk engines applies directly to fintech and e-commerce."
     },
     "related": {
       "news": [
-        "n04"
+        "n40"
+      ],
+      "events": [
+        "tw-bank-transfers-2026-11"
+      ]
+    },
+    "seeAlso": [
+      "phishing-resistant-passkeys",
+      "vendor-blast-radius",
+      "human-in-the-loop-auth"
+    ],
+    "sources": [
+      {
+        "name": "NIST SP 800-207（Zero Trust Architecture）",
+        "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+      },
+      {
+        "name": "OWASP API Security Top 10",
+        "url": "https://owasp.org/API-Security/"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-14"
+  },
+  {
+    "id": "vendor-blast-radius",
+    "category": "security",
+    "group": "security-arch",
+    "ring": "adopt",
+    "term": {
+      "zh-TW": "委外供應商權限隔離與個資最小化架構",
+      "en": "Vendor Blast-Radius Containment & PII Minimization"
+    },
+    "oneLiner": {
+      "zh-TW": "主站固若金湯沒用——只要一家委外訂位、物流或發票商被駭，全公司就會發重訊；用架構把外洩半徑壓到最小。",
+      "en": "Your core stack can stay intact and you still make breach headlines if one outsourced booking, delivery or e-invoice vendor gets popped—minimize what they ever hold."
+    },
+    "points": [
+      {
+        "zh-TW": "資料去識別與代幣化（Tokenization）：只傳給外部開店、訂位或寄件廠商完成業務所需的最小欄位，歷史訂單與會員主檔不應全量鏡像落地在廠商端。",
+        "en": "Tokenize and minimize: pass only fields strictly needed for the workflow to external vendors; never mirror full member tables onto third-party backends."
+      },
+      {
+        "zh-TW": "強制設定資料留存期限（Retention TTL）與自動清除排程：5 個月前的歷史訂位或已完成配送的收件個資，不該永久留在委外資料庫裡當定時炸彈。",
+        "en": "Enforce strict retention TTLs and automated purging so months-old booking or shipping PII doesn't sit indefinitely in vendor databases."
+      },
+      {
+        "zh-TW": "為每家委外廠商配發獨立、可秒級撤銷的憑證與 IP 白名單，並建立「廠商通報異常時 15 分鐘內切斷同步＋啟動防詐通知」的演練劇本。",
+        "en": "Issue isolated, instantly revocable credentials and IP allowlists per vendor, backed by a 15-minute kill-switch and customer anti-scam playbook."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "為了串接方便，直接開一組高權限帳號或把整包會員個資（姓名、手機、地址、訂單明細）全同步給第三方 SaaS，出事時連「到底外洩了多少人」都查不出來。",
+      "en": "Syncing full customer tables (name, phone, address, order history) to third-party SaaS for convenience leaves you unable to scope impact when the vendor is breached."
+    },
+    "why": {
+      "zh-TW": "11 月底台灣短短一週連爆 BVShop、統一資訊、摩奇創意、PayNow、inline 等委外事件；在評估廠商或設計資料流時主動把關「個資最小化＋撤權開關」，是極具含金量的架構師貢獻。",
+      "en": "Taiwan's late-November vendor breach wave hit major brands exclusively through outsourced tools—championing PII minimization and kill-switches is high-impact architecture leadership."
+    },
+    "related": {
+      "news": [
+        "n37"
+      ],
+      "events": [
+        "tw-vendor-breach-wave-2026-11"
+      ]
+    },
+    "seeAlso": [
+      "middle-office-zero-trust",
+      "oidc-pinned-cicd",
+      "indirect-prompt-injection"
+    ],
+    "sources": [
+      {
+        "name": "CISA（Securing the Software Supply Chain）",
+        "url": "https://www.cisa.gov/resources-tools/resources/securing-software-supply-chain-recommended-practices-guide"
+      },
+      {
+        "name": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-14"
+  },
+  {
+    "id": "phishing-resistant-passkeys",
+    "category": "security",
+    "group": "security-arch",
+    "ring": "adopt",
+    "term": {
+      "zh-TW": "抗釣魚驗證：從簡訊 OTP 升級 Passkey／WebAuthn",
+      "en": "Phishing-Resistant Auth: Migrating from SMS OTP to Passkeys"
+    },
+    "oneLiner": {
+      "zh-TW": "簡訊 OTP 與傳統驗證碼已擋不住 AiTM 釣魚代理與手機木馬；用來源綁定的 WebAuthn 才算真正抗釣魚。",
+      "en": "SMS OTPs and TOTP codes fall to AiTM phishing proxies and mobile trojans—origin-bound WebAuthn/Passkeys close the gap at the protocol layer."
+    },
+    "points": [
+      {
+        "zh-TW": "WebAuthn／Passkey 會在底層由瀏覽器與作業系統驗證網域來源（Origin Binding），就算用戶被騙進一模一樣的假網站，金鑰也拒絕簽章。",
+        "en": "Origin binding in WebAuthn/Passkeys guarantees the authenticator refuses to sign on lookalike phishing domains—even if the user clicks a convincing spoofed link."
+      },
+      {
+        "zh-TW": "優先在「高風險路徑」導入漸進式升階：內部管理後台、生產環境存取、修改收款帳戶與大額轉帳強制使用 Passkey／FIDO2，不需等全站重寫。",
+        "en": "Roll out progressively on high-risk paths first: admin consoles, production access, beneficiary changes and high-value transfers."
+      },
+      {
+        "zh-TW": "同步收緊「帳號復原流程（Account Recovery）」：若遺失裝置只要靠簡訊就能重設 Passkey，攻擊者就會直接走最弱的那條復原路徑。",
+        "en": "Harden account recovery simultaneously: if an SMS link can downgrade or reset a Passkey, attackers simply target the weakest fallback."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "花力氣上線了 Passkey，卻保留「簡訊 OTP 可隨時登入並關閉 Passkey」的後門，導致整體安全水位依然停留在簡訊層級。",
+      "en": "Shipping Passkeys while keeping SMS OTP as an always-available fallback leaves your effective security floor stuck at SMS."
+    },
+    "why": {
+      "zh-TW": "NIST SP 800-63-4 與各大金融監理皆明確指向抗釣魚多因素驗證；能主導團隊平滑導入 WebAuthn 且不傷轉化率，是後端與全端工程師的硬實力。",
+      "en": "NIST SP 800-63-4 and financial regulators increasingly push phishing-resistant MFA—leading a smooth WebAuthn rollout without hurting conversion is a standout engineering win."
+    },
+    "related": {
+      "news": [
+        "n40"
+      ],
+      "events": [
+        "tw-bank-transfers-2026-11",
+        "tw-vendor-breach-wave-2026-11"
+      ]
+    },
+    "seeAlso": [
+      "middle-office-zero-trust",
+      "human-in-the-loop-auth"
+    ],
+    "sources": [
+      {
+        "name": "W3C WebAuthn Specification",
+        "url": "https://w3c.github.io/webauthn/"
+      },
+      {
+        "name": "NIST SP 800-63-4（Digital Identity Guidelines）",
+        "url": "https://pages.nist.gov/800-63-4/"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-14"
+  },
+  {
+    "id": "vex-kev-triage",
+    "category": "security",
+    "group": "security-arch",
+    "ring": "trial",
+    "term": {
+      "zh-TW": "VEX × KEV × EPSS 漏洞降噪排程",
+      "en": "VEX × KEV × EPSS Vulnerability Triage"
+    },
+    "oneLiner": {
+      "zh-TW": "別再盲目依 CVSS 分數修漏洞——用「已遭利用＋可達性分析＋VEX 聲明」把 80% 誤報濾掉，專修真正會被打的洞。",
+      "en": "Stop patching blindly by CVSS score—combine KEV exploitation status, EPSS probability and VEX reachability to cut 80% of scanner noise."
+    },
+    "points": [
+      {
+        "zh-TW": "優先級公式升級：**CISA KEV（已確認在野利用）＞ 高 EPSS（30 天內被利用機率高）＞ 實際可達（Reachable）的高 CVSS**；例如 Outlook 零時差漏洞 CVSS 僅 6.5，但因已遭攻擊仍必須第一時間修。",
+        "en": "Upgrade triage priority: CISA KEV (exploited in the wild) > high EPSS probability > reachable high-CVSS flaws. A CVSS 6.5 exploited zero-day beats an unreachable 9.8."
+      },
+      {
+        "zh-TW": "用 VEX（Vulnerability Exploitability eXchange）搭配 SBOM 正式記錄「本產品有含該套件但未呼叫漏洞函式（not_affected）」，避免每次稽核與掃描重複解釋。",
+        "en": "Pair SBOMs with machine-readable VEX statements (e.g., not_affected / vulnerable_code_not_in_execute_path) so scanners and auditors stop reopening resolved false positives."
+      },
+      {
+        "zh-TW": "在 CI 管線設定差異化門檻：新引入的 KEV 或可達 Critical 直接阻斷合併，不可達的低風險間接依賴轉為排程升級票，不拖垮開發節奏。",
+        "en": "Gate CI smartly: block merges on newly introduced KEV or reachable Criticals, while routing unreachable transitive noise to scheduled maintenance."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "在 CI 直接設「任何 CVSS ≥ 7.0 就擋部署」：開發團隊每天被根本打不到的間接套件警告轟炸，最後乾脆全面關掉掃描或把告警靜音。",
+      "en": "Blocking deploys on every CVSS >= 7.0 floods teams with unreachable transitive alerts until engineers disable the scanner or ignore every warning."
+    },
+    "why": {
+      "zh-TW": "歐盟 CRA 與企業供應鏈合規已要求交付 SBOM，懂如何用 KEV＋EPSS＋VEX 建立「高訊噪比」修補流程，能幫團隊省下大量無效加班並直接應對合規稽核。",
+      "en": "With EU CRA and enterprise SBOM mandates rising, building a high-signal KEV+EPSS+VEX pipeline saves teams from alert fatigue while passing compliance audits."
+    },
+    "related": {
+      "news": [
+        "n22",
+        "n27",
+        "n33",
+        "n45"
+      ],
+      "events": [
+        "outlook-zero-day-2026-11"
+      ]
+    },
+    "seeAlso": [
+      "oidc-pinned-cicd",
+      "vendor-blast-radius"
+    ],
+    "sources": [
+      {
+        "name": "CISA（SBOM & VEX Resources）",
+        "url": "https://www.cisa.gov/sbom"
+      },
+      {
+        "name": "FIRST（EPSS Exploit Prediction Scoring System）",
+        "url": "https://www.first.org/epss/"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-14"
+  },
+  {
+    "id": "oidc-pinned-cicd",
+    "category": "cloud",
+    "group": "modern-delivery",
+    "ring": "adopt",
+    "term": {
+      "zh-TW": "CI/CD 無金鑰 OIDC、SHA 鎖定與發佈冷卻期",
+      "en": "Keyless OIDC CI/CD, SHA Pinning & Release Cooldowns"
+    },
+    "oneLiner": {
+      "zh-TW": "別再把長期雲端 Secret 塞進 GitHub、也別盲信 `@v4` 標籤——四招直接封死自動化管線供應鏈投毒。",
+      "en": "Eliminate long-lived cloud secrets and mutable @v4 tags—four concrete controls that shut down CI/CD supply-chain hijacks."
+    },
+    "points": [
+      {
+        "zh-TW": "用 OIDC Federated Identity 取代靜態 AWS／GCP／Azure Access Key：每次 Workflow 只簽發幾分鐘短效憑證，且嚴格綁定 Repo、Branch 與 Environment。",
+        "en": "Replace static cloud keys with OIDC federated identity: mint short-lived tokens bound strictly to repo, branch and protected environment."
+      },
+      {
+        "zh-TW": "所有第三方 GitHub Actions 鎖定 40 碼完整 Commit SHA（搭配 Dependabot／Renovate 更新），防止上游 Tag 被竄改偷走發佈金鑰。",
+        "en": "Pin third-party GitHub Actions to full 40-char commit SHAs (updated via Dependabot/Renovate) so moved version tags cannot hijack build secrets."
+      },
+      {
+        "zh-TW": "為自動套件更新（Dependabot／Renovate）加上 3–7 天「冷卻期（Minimum Release Age）」與 Lockfile 雜湊校驗，避開剛被投毒發布的惡意套件黃金窗口。",
+        "en": "Set a 3–7 day cooldown (minimumReleaseAge) on automated dependency PRs plus lockfile hash verification to sidestep fresh malicious package publishes."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "Workflow 權限維持預設 `permissions: write-all`，或把建置、測試與正式發佈簽章塞在同一個未隔離的 Runner Job 裡，只要一個惡意測試套件就能偷光簽章金鑰。",
+      "en": "Leaving default write-all workflow permissions or running untrusted test code in the same job as release signing lets one compromised devDependency steal signing keys."
+    },
+    "why": {
+      "zh-TW": "像 12 月 HashiCorp CI 機器人帳號遭駭（HCSEC-2026-64）這類事件顯示攻擊者正全力瞄準自動化帳號；這份檢查清單半天就能在團隊落地，安全效益極高。",
+      "en": "Incidents like HashiCorp's CI automation hijack (HCSEC-2026-64) show attackers target release bots first—these controls take half a day to land and pay off immediately."
+    },
+    "related": {
+      "news": [
+        "n04",
+        "n44"
       ],
       "events": []
     },
     "seeAlso": [
-      "ci-cd",
-      "sast-dast",
-      "supply-chain"
+      "vex-kev-triage",
+      "vendor-blast-radius"
     ],
     "sources": [
       {
-        "name": "Fortinet",
-        "url": "https://www.fortinet.com/uk/resources/cyberglossary/devsecops"
+        "name": "GitHub Docs（Security Hardening for GitHub Actions）",
+        "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"
       },
       {
-        "name": "Mend",
-        "url": "https://www.mend.io/breaking-down-devsecops-na"
-      },
-      {
-        "name": "AppSec Santa",
-        "url": "https://appsecsanta.com/application-security/shift-left-security"
+        "name": "SLSA（Supply-chain Levels for Software Artifacts）",
+        "url": "https://slsa.dev/"
       }
     ],
     "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "pipeline"
+    "verifiedOn": "2026-12-14"
   },
   {
-    "id": "sast-dast",
-    "category": "security",
-    "term": {
-      "zh-TW": "SAST／DAST 應用程式安全測試",
-      "en": "SAST and DAST"
-    },
-    "oneLiner": {
-      "zh-TW": "兩種找程式漏洞的方法：一個看原始碼，一個測執行中的程式。",
-      "en": "Two ways to find app vulnerabilities: one reads the source code, the other tests the running app."
-    },
-    "points": [
-      {
-        "zh-TW": "SAST（靜態測試）在程式執行前分析原始碼，寫程式時就能提早發現問題。",
-        "en": "SAST (static testing) analyzes source code before the app runs, catching problems while code is written."
-      },
-      {
-        "zh-TW": "DAST（動態測試）測試執行中的程式，能找出只有實際運作時才出現的問題。",
-        "en": "DAST (dynamic testing) probes the running app and finds issues that only show up at runtime."
-      },
-      {
-        "zh-TW": "兩者互補，不是二選一。",
-        "en": "They complement each other; it isn't either-or."
-      }
-    ],
-    "why": {
-      "zh-TW": "SAST 是「左移」的實際做法之一：整合進開發工具和 CI/CD 後，每次提交程式碼都會自動掃描。",
-      "en": "SAST is one practical way to shift left: built into editors and CI/CD, it scans every commit automatically."
-    },
-    "related": {
-      "news": [],
-      "events": []
-    },
-    "seeAlso": [
-      "devsecops",
-      "cve"
-    ],
-    "sources": [
-      {
-        "name": "Cycode",
-        "url": "https://cycode.com/blog/sast-vs-dast-guide/"
-      },
-      {
-        "name": "Wildnet Edge",
-        "url": "https://www.wildnetedge.com/blogs/devsecops-merging-security-into-devops-pipelines"
-      }
-    ],
-    "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "pipeline"
-  },
-  {
-    "id": "mfa",
-    "category": "security",
-    "term": {
-      "zh-TW": "MFA 多因素驗證",
-      "en": "MFA (multifactor authentication)"
-    },
-    "oneLiner": {
-      "zh-TW": "登入時除了密碼，還要用另一種方式證明是你。",
-      "en": "Proving it's you with something beyond a password when you sign in."
-    },
-    "points": [
-      {
-        "zh-TW": "即使密碼被偷或被猜到，MFA 仍能擋下對方登入。",
-        "en": "Even if a password is stolen or guessed, MFA can still stop the sign-in."
-      },
-      {
-        "zh-TW": "並非所有 MFA 都一樣：美國 CISA 把抗網路釣魚的 MFA（例如 FIDO／WebAuthn）稱為「黃金標準」。",
-        "en": "Not all MFA is equal: the US agency CISA calls phishing-resistant MFA, such as FIDO/WebAuthn, the gold standard."
-      },
-      {
-        "zh-TW": "暫時做不到時，CISA 建議至少採用「數字比對」，避免使用者被大量推播轟炸而誤按同意。",
-        "en": "Where that isn't possible yet, CISA recommends number matching so users aren't worn down into approving a flood of push prompts."
-      }
-    ],
-    "why": {
-      "zh-TW": "服務中斷時常出現假冒「請重新登入」的釣魚信。抗網路釣魚的 MFA 會綁定真正的網域，被騙走的登入資訊無法拿到假網站使用。",
-      "en": "Outages often bring fake \"sign in again\" phishing. Phishing-resistant MFA is bound to the real domain, so captured credentials can't be replayed on a fake site."
-    },
-    "related": {
-      "news": [],
-      "events": []
-    },
-    "seeAlso": [
-      "zero-trust",
-      "oauth-sso"
-    ],
-    "sources": [
-      {
-        "name": "CISA",
-        "url": "https://cisa.gov/mfa"
-      },
-      {
-        "name": "National Cybersecurity Alliance",
-        "url": "https://www.staysafeonline.org/articles/multi-factor-authentication"
-      },
-      {
-        "name": "HIPAA Journal",
-        "url": "https://www.hipaajournal.com/cisa-urges-organizations-to-implement-phishing-resistant-multifactor-authentication/"
-      },
-      {
-        "name": "Infosecurity Magazine",
-        "url": "https://www.infosecurity-magazine.com/news/cisa-mfa-guidelines-to-tackle/"
-      },
-      {
-        "name": "Adaptive Security",
-        "url": "https://www.adaptivesecurity.com/blog/phishing-resistant-mfa-guide"
-      }
-    ],
-    "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "identity"
-  },
-  {
-    "id": "zero-trust",
-    "category": "security",
-    "term": {
-      "zh-TW": "零信任（Zero Trust）",
-      "en": "Zero Trust"
-    },
-    "oneLiner": {
-      "zh-TW": "不因為「在公司網路裡」就信任，每次存取都要驗證。",
-      "en": "Never trusting a request just because it's inside the network; verifying every access."
-    },
-    "points": [
-      {
-        "zh-TW": "口號是「永不信任，持續驗證」（never trust, always verify）。",
-        "en": "The motto is never trust, always verify."
-      },
-      {
-        "zh-TW": "每個存取請求都要經過身分驗證與授權，而且只給完成工作所需的最小權限。",
-        "en": "Every request is authenticated and authorized, and access is limited to the minimum the task needs."
-      },
-      {
-        "zh-TW": "美國 NIST 在 2020 年 8 月發布 SP 800-207，為零信任架構提供正式定義。",
-        "en": "In August 2020, NIST published SP 800-207, giving zero trust architecture a formal definition."
-      }
-    ],
-    "why": {
-      "zh-TW": "雲端與遠端工作讓「公司內網」的邊界越來越模糊。零信任假設入侵難免發生，在設計上讓損害範圍盡量縮小。",
-      "en": "Cloud and remote work blur the old network perimeter. Zero trust assumes breaches will happen and is designed to keep the damage small."
-    },
-    "related": {
-      "news": [],
-      "events": []
-    },
-    "seeAlso": [
-      "mfa",
-      "oauth-sso"
-    ],
-    "sources": [
-      {
-        "name": "CyberDefenders",
-        "url": "https://cyberdefenders.org/cybersecurity-glossary/zero-trust-security/"
-      },
-      {
-        "name": "Red River",
-        "url": "https://redriver.com/security/nist-zero-trust"
-      },
-      {
-        "name": "Ivanti",
-        "url": "https://www.ivanti.com/blog/nist-zero-trust"
-      }
-    ],
-    "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "identity"
-  },
-  {
-    "id": "oauth-sso",
-    "category": "security",
-    "term": {
-      "zh-TW": "OAuth／SSO",
-      "en": "OAuth and SSO"
-    },
-    "oneLiner": {
-      "zh-TW": "SSO 讓你登入一次就能用多個系統；OAuth 讓 App 不拿你的密碼也能取得授權。",
-      "en": "SSO lets you sign in once for many apps; OAuth lets an app get permission without your password."
-    },
-    "points": [
-      {
-        "zh-TW": "SSO（單一登入）：向身分提供者驗證一次，就能使用多個應用程式。",
-        "en": "SSO (single sign-on): authenticate once with an identity provider and use many apps."
-      },
-      {
-        "zh-TW": "OAuth 2.0 是「授權」協定：讓一個 App 取得你在另一個服務上的有限權限，而不需要你的密碼。",
-        "en": "OAuth 2.0 is an authorization protocol: it gives one app limited access to your data in another service without your password."
-      },
-      {
-        "zh-TW": "OAuth 本身不負責確認「你是誰」；要做登入驗證，應使用建立在 OAuth 之上的 OpenID Connect。",
-        "en": "OAuth doesn't confirm who you are; for sign-in, use OpenID Connect, which is built on top of OAuth."
-      }
-    ],
-    "why": {
-      "zh-TW": "「用 Google 帳號登入」背後就是 OpenID Connect。把 OAuth 誤當成登入驗證來用，是常見的設計風險。",
-      "en": "\"Sign in with Google\" runs on OpenID Connect. Using OAuth alone as a login mechanism is a common design risk."
-    },
-    "related": {
-      "news": [],
-      "events": []
-    },
-    "seeAlso": [
-      "mfa",
-      "zero-trust"
-    ],
-    "sources": [
-      {
-        "name": "WorkOS",
-        "url": "https://workos.com/blog/sso-vs-oauth"
-      },
-      {
-        "name": "NHI Mgmt Group",
-        "url": "https://nhimg.org/?p=35007"
-      },
-      {
-        "name": "DEV Community",
-        "url": "https://dev.to/bharathvaj_ganesan/sso-vs-oauth-understand-the-key-difference-4lpp"
-      }
-    ],
-    "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "identity"
-  },
-  {
-    "id": "sla-slo",
+    "id": "otel-signal-correlation",
     "category": "cloud",
+    "group": "modern-delivery",
+    "ring": "trial",
     "term": {
-      "zh-TW": "SLA／SLO 服務水準協議與目標",
-      "en": "SLA and SLO"
+      "zh-TW": "OpenTelemetry 全鏈路關聯與尾端取樣",
+      "en": "OpenTelemetry Signal Correlation & Tail Sampling"
     },
     "oneLiner": {
-      "zh-TW": "SLO 是內部訂的可靠度目標；SLA 是對客戶的承諾，做不到要補償。",
-      "en": "An SLO is an internal reliability target; an SLA is a promise to customers, with compensation if it's missed."
+      "zh-TW": "微服務與 AI Agent 多步呼叫出事時，把 Trace、Metric、Log 用同一組 `trace_id` 串起來，才能在幾分鐘內定位根因。",
+      "en": "When microservices or multi-step AI agents fail, correlating Traces, Metrics and Logs via a shared trace_id turns hours of guesswork into minutes."
     },
     "points": [
       {
-        "zh-TW": "SLI 是量測值，例如在 300 毫秒內回應的請求比例。",
-        "en": "An SLI is the measurement, such as the share of requests answered within 300 ms."
+        "zh-TW": "跨 HTTP、gRPC、訊息佇列與背景 Job 統一傳遞 W3C `traceparent` 標頭，並在結構化 JSON Log 自動注入 `trace_id` 與 `span_id`。",
+        "en": "Propagate W3C traceparent across HTTP, gRPC, queues and background jobs, and auto-inject trace_id and span_id into every structured JSON log line."
       },
       {
-        "zh-TW": "SLO 是 SLI 要達到的目標值或範圍。",
-        "en": "An SLO is the target value or range that the SLI must meet."
+        "zh-TW": "用 OTel Collector 的「尾端取樣（Tail-based Sampling）」控管儲存帳單：100% 保留錯誤與高延遲（如 P99）Trace，正常成功請求只抽樣 1–5%。",
+        "en": "Use OTel Collector tail-based sampling to control observability bills: keep 100% of error and high-latency traces while sampling healthy traffic at 1–5%."
       },
       {
-        "zh-TW": "SLA 是對客戶的承諾，沒達到通常要提供服務抵免或退款。",
-        "en": "An SLA is a promise to customers; missing it usually means service credits or refunds."
+        "zh-TW": "針對 AI Agent 流程額外記錄 Token 用量、Tool Call 延遲與重試次數作為 Span Attribute，快速抓出是哪個外部工具或模型呼叫卡死整條鏈路。",
+        "en": "Record token usage, tool-call latency and retry counts as span attributes in AI agent workflows to pinpoint exactly which tool or LLM call stalled."
       }
     ],
+    "pitfall": {
+      "zh-TW": "把高基數欄位（如 `user_id`、`order_id`、完整 URL）塞進 Metric Label：Prometheus／監控系統記憶體瞬間爆炸、帳單翻倍；高基數細節應該放在 Trace Span 或 Log，而非 Metric Label。",
+      "en": "Putting high-cardinality fields (user_id, order_id, raw URLs) into metric labels explodes time-series memory and bills—keep high-cardinality context in traces and logs."
+    },
     "why": {
-      "zh-TW": "SLA 決定服務中斷時的補償方式。SLA 通常比內部 SLO 寬鬆，保留緩衝：Google 的說明範例中，SLO 是 99.5%，SLA 是 99%。",
-      "en": "The SLA decides what happens when a service goes down. It's usually looser than the internal SLO to leave a buffer: in Google's example, the SLO is 99.5% and the SLA is 99%."
+      "zh-TW": "OpenTelemetry 已成雲原生事實標準且免綁定單一廠商；能在系統設計早期把「可觀測性＋成本控管」一起做對，是資深工程師在事故中展現掌控力的關鍵。",
+      "en": "OpenTelemetry is the vendor-neutral cloud-native standard; getting signal correlation and sampling right early is how senior engineers cut MTTR without blowing up observability costs."
     },
     "related": {
       "news": [],
@@ -817,209 +708,21 @@
       ]
     },
     "seeAlso": [
-      "incident-response",
-      "postmortem"
+      "sso-blast-radius",
+      "transactional-outbox",
+      "idempotency-async-agents"
     ],
     "sources": [
       {
-        "name": "Google SRE Book",
-        "url": "https://sre.google/sre-book/service-level-objectives?hl=id"
+        "name": "OpenTelemetry Concepts（Signals）",
+        "url": "https://opentelemetry.io/docs/concepts/signals/"
       },
       {
-        "name": "Google Cloud",
-        "url": "https://cloud.google.com/blog/products/devops-sre/sre-fundamentals-sli-vs-slo-vs-sla/"
-      },
-      {
-        "name": "ClickHouse",
-        "url": "https://clickhouse.com/resources/engineering/slo-sli-sla"
-      },
-      {
-        "name": "Google SRE 白皮書",
-        "url": "https://services.google.com/fh/files/misc/sre-it-operations-whitepaper.pdf"
+        "name": "W3C Trace Context Specification",
+        "url": "https://www.w3.org/TR/trace-context/"
       }
     ],
     "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "reliability"
-  },
-  {
-    "id": "incident-response",
-    "category": "security",
-    "term": {
-      "zh-TW": "事故應變（Incident response）",
-      "en": "Incident response"
-    },
-    "oneLiner": {
-      "zh-TW": "發生資安或系統事故時，有計畫地偵測、控制、復原與檢討。",
-      "en": "Handling a security or system incident with a plan: detect, contain, recover and learn."
-    },
-    "points": [
-      {
-        "zh-TW": "美國 NIST SP 800-61 第 2 版把流程分成四個階段：準備、偵測與分析、圍堵／根除／復原、事後活動。",
-        "en": "Revision 2 of NIST SP 800-61 splits the process into four phases: preparation; detection and analysis; containment, eradication and recovery; and post-incident activity."
-      },
-      {
-        "zh-TW": "準備階段最重要：事前訂好政策、角色分工，並定期演練。",
-        "en": "Preparation matters most: set policies and roles in advance, and practice regularly."
-      },
-      {
-        "zh-TW": "如果平常用的電子郵件或通訊系統也受影響，需要事先備妥其他聯絡管道。",
-        "en": "If email or chat systems are affected too, you need other ways to communicate, arranged in advance."
-      }
-    ],
-    "why": {
-      "zh-TW": "Microsoft 365 斷線就是提醒：當 Outlook 和 Teams 同時停擺，團隊要用什麼聯絡？事故應變計畫要事先回答這個問題。",
-      "en": "The Microsoft 365 outage is a reminder: if Outlook and Teams go down together, how does the team stay in touch? An incident response plan answers that ahead of time."
-    },
-    "related": {
-      "news": [],
-      "events": [
-        "m365-outage-2026-11"
-      ]
-    },
-    "seeAlso": [
-      "postmortem",
-      "sla-slo",
-      "ransomware"
-    ],
-    "sources": [
-      {
-        "name": "Petronella Technology",
-        "url": "https://book.petronellatech.com/compliance/nist-800-61-incident-response/"
-      },
-      {
-        "name": "TCM Security",
-        "url": "https://tcm-sec.com/nist-guidelines-for-incident-response-best-practices/"
-      },
-      {
-        "name": "ArmorPoint",
-        "url": "https://www.armorpoint.com/blog/a-step-by-step-guide-to-incident-response-practical-guidance-from-nist-sp-800-61"
-      },
-      {
-        "name": "PDQ",
-        "url": "https://www.adminarsenal.com/blog/how-to-use-incident-response-lifecycle/"
-      }
-    ],
-    "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "reliability"
-  },
-  {
-    "id": "vex",
-    "category": "security",
-    "term": {
-      "zh-TW": "VEX 漏洞可利用性聲明",
-      "en": "VEX (Vulnerability Exploitability eXchange)"
-    },
-    "oneLiner": {
-      "zh-TW": "告訴客戶「這個漏洞到底有沒有影響我們產品」的標準化聲明。",
-      "en": "A standard statement telling customers whether a known vulnerability actually affects a product."
-    },
-    "points": [
-      {
-        "zh-TW": "狀態有四種：不受影響、受影響、已修正、調查中。",
-        "en": "There are four statuses: not affected, affected, fixed and under investigation."
-      },
-      {
-        "zh-TW": "標示「不受影響」時，必須說明理由。",
-        "en": "A not-affected status must come with a justification."
-      },
-      {
-        "zh-TW": "它源自 SBOM：清單列出的元件有漏洞，不代表產品真的能被攻擊，VEX 用來補上這段資訊。",
-        "en": "It grew out of SBOMs: a listed component having a flaw doesn't mean the product is exploitable, and VEX fills that gap."
-      }
-    ],
-    "why": {
-      "zh-TW": "少了 VEX，客戶拿 SBOM 一掃就會冒出大量漏洞警告。VEX 能減少這些干擾，讓雙方把力氣花在真正受影響的地方。",
-      "en": "Without VEX, scanning an SBOM can flood customers with vulnerability alerts. VEX cuts that noise so both sides can focus on what's really affected."
-    },
-    "related": {
-      "news": [],
-      "events": []
-    },
-    "seeAlso": [
-      "sbom",
-      "cve",
-      "kev"
-    ],
-    "sources": [
-      {
-        "name": "CISA",
-        "url": "https://www.cisa.gov/sites/default/files/2023-09/Vulnerability%20Exploitability%20eXchange%20%28VEX%29_508c.pdf"
-      },
-      {
-        "name": "CSO Online",
-        "url": "https://www.csoonline.com/article/3669810/vulnerability-exploitability-exchange-explained-how-vex-makes-sboms-actionable.html"
-      },
-      {
-        "name": "Socket",
-        "url": "https://socket.dev/glossary/vex"
-      },
-      {
-        "name": "TuxCare",
-        "url": "https://tuxcare.com/blog/vex-sbom-audit-evidence/"
-      }
-    ],
-    "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "foundations"
-  },
-  {
-    "id": "ransomware",
-    "category": "security",
-    "term": {
-      "zh-TW": "勒索軟體",
-      "en": "Ransomware"
-    },
-    "oneLiner": {
-      "zh-TW": "把檔案加密鎖住，要求付贖金才解鎖的惡意程式。",
-      "en": "Malware that encrypts files and demands a ransom to unlock them."
-    },
-    "points": [
-      {
-        "zh-TW": "美國 CISA 的定義：一種把裝置上的檔案加密，讓檔案和依賴它們的系統無法使用的惡意程式。",
-        "en": "CISA defines it as malware that encrypts files on a device, making them and the systems that rely on them unusable."
-      },
-      {
-        "zh-TW": "「雙重勒索」是攻擊者先偷走資料再加密，威脅不付錢就公開資料。",
-        "en": "In double extortion, attackers steal data before encrypting it and threaten to publish it unless paid."
-      },
-      {
-        "zh-TW": "因此即使有備份能還原系統，資料外洩的風險依然存在。",
-        "en": "So even when backups restore the systems, the risk of the data leaking remains."
-      }
-    ],
-    "why": {
-      "zh-TW": "勒索軟體事件應同時當成資料外洩事件處理，而不只是系統停擺；英國 NCSC 也建議假設資料可能已被竊取。",
-      "en": "Treat a ransomware incident as a data breach, not just an outage; the UK's NCSC also advises assuming data may have been stolen."
-    },
-    "related": {
-      "news": [],
-      "events": []
-    },
-    "seeAlso": [
-      "incident-response"
-    ],
-    "sources": [
-      {
-        "name": "CISA #StopRansomware",
-        "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
-      },
-      {
-        "name": "iTechGuides",
-        "url": "https://www.itechguides.com/data-extortion-vs-ransomware-whats-the-difference/"
-      },
-      {
-        "name": "Hexnode",
-        "url": "https://www.hexnode.com/blogs/explained/what-is-double-extortion/"
-      },
-      {
-        "name": "TechTarget",
-        "url": "https://www.techtarget.com/searchSecurity/definition/double-extortion-ransomware"
-      }
-    ],
-    "further": [],
-    "verifiedOn": "2026-11-13",
-    "group": "threats"
+    "verifiedOn": "2026-12-14"
   }
 ]

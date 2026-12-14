@@ -42,13 +42,16 @@ export interface TimelineEntry {
   source: Src;
 }
 
+export type RadarRing = 'adopt' | 'trial' | 'assess' | 'hold';
 export interface GlossaryTerm {
   id: string;
   category: 'industry' | 'ai' | 'lang' | 'cloud' | 'security';
   group: GroupId;
+  ring: RadarRing;
   term: T;
   oneLiner: T;
   points: T[];
+  pitfall: T;
   why: T;
   related: { news: string[]; events: string[] };
   seeAlso: string[];
@@ -57,7 +60,7 @@ export interface GlossaryTerm {
   verifiedOn: string;
 }
 
-export type GroupId = 'foundations' | 'threats' | 'pipeline' | 'identity' | 'reliability';
+export type GroupId = 'ai-agents' | 'distributed' | 'security-arch' | 'modern-delivery';
 export interface GlossaryGroup { id: GroupId; name: T; desc: T }
 export interface Conference {
   id: string;

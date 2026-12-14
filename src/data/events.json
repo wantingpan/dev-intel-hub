@@ -174,9 +174,11 @@
       }
     },
     "terms": [
-      "prompt-injection",
-      "oauth-sso",
-      "zero-trust"
+      "mcp-agent-protocol",
+      "indirect-prompt-injection",
+      "human-in-the-loop-auth",
+      "idempotency-async-agents",
+      "sso-blast-radius"
     ]
   },
   {
@@ -416,10 +418,8 @@
       }
     },
     "terms": [
-      "supply-chain",
-      "zero-trust",
-      "mfa",
-      "incident-response"
+      "vendor-blast-radius",
+      "phishing-resistant-passkeys"
     ]
   },
   {
@@ -695,10 +695,10 @@
       }
     },
     "terms": [
-      "mfa",
-      "supply-chain",
-      "zero-trust",
-      "incident-response"
+      "middle-office-zero-trust",
+      "phishing-resistant-passkeys",
+      "transactional-outbox",
+      "human-in-the-loop-auth"
     ]
   },
   {
@@ -1391,10 +1391,7 @@
       }
     },
     "terms": [
-      "zero-day",
-      "kev",
-      "cvss",
-      "cve"
+      "vex-kev-triage"
     ]
   },
   {
@@ -1725,9 +1722,9 @@
       }
     },
     "terms": [
-      "postmortem",
-      "incident-response",
-      "sla-slo"
+      "sso-blast-radius",
+      "idempotency-async-agents",
+      "otel-signal-correlation"
     ]
   }
 ]

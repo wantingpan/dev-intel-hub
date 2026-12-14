@@ -4,7 +4,6 @@ import { t, type Lang } from '../i18n/ui';
 import { safeUrl } from '../lib/url';
 import { actionIds } from '../lib/vulns';
 import CvssMeter from './CvssMeter.astro';
-import InfoTip from './InfoTip.astro';
 
 interface Props { lang: Lang; embedded?: boolean }
 const { lang, embedded = false } = Astro.props;
@@ -22,11 +21,11 @@ const hiddenDup = cves.length - rows.length;
     <table>
       <thead>
         <tr>
-          <th scope="col">{s.thCve}<InfoTip lang={lang} id="cve" /></th>
+          <th scope="col">{s.thCve}</th>
           <th scope="col">{s.thProduct}</th>
           <th scope="col">{s.thStatus}</th>
           <th scope="col">{s.thAction}</th>
-          <th scope="col" class="r">{s.thCvss}<InfoTip lang={lang} id="cvss" /></th>
+          <th scope="col" class="r">{s.thCvss}</th>
         </tr>
       </thead>
       <tbody>

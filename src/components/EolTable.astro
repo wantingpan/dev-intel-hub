@@ -1,6 +1,6 @@
 ---
-// 版本與支援期限：資料由 GitHub Actions 每天 08:00–17:00 每小時同步（scripts/fetch-eol.mjs）
-// Versions and support dates: synced hourly 08:00–17:00 Taiwan time by GitHub Actions (scripts/fetch-eol.mjs)
+// 版本與支援期限：每天 4 次由 GitHub Actions 自動同步（scripts/fetch-eol.mjs）
+// Versions and support dates: auto-synced 4x daily by GitHub Actions (scripts/fetch-eol.mjs)
 import eol from '../data/eol.json';
 import { t, type Lang } from '../i18n/ui';
 import { safeUrl } from '../lib/url';
@@ -18,10 +18,35 @@ const site = safeUrl(eol.sourceUrl);
 const today = new Date().toISOString().slice(0, 10);
 const soonLimit = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
 const soon = (d: string | null) => !!d && d >= today && d <= soonLimit;
+const expiring = products.flatMap((p) =>
+  p.cycles
+    .slice(0, SHOW)
+    .filter((c) => soon(c.eol))
+    .map((c) => ({ label: p.label, cycle: c.cycle, eol: c.eol! })),
+).sort((a, b) => a.eol.localeCompare(b.eol));
 ---
-<section class="panel" id="eol" aria-labelledby="eol-t">
-  <H id="eol-t">{s.eolTitle}</H>
-  <p class="lede">{s.eolSub}</p>
+<section class="panel eol-panel" id="eol" aria-labelledby="eol-t">
+  <div class="eol-head">
+    <div>
+      <H id="eol-t">{s.eolTitle}</H>
+      <p class="lede">{s.eolSub}</p>
+    </div>
+    <span class="auto-pill">{s.radarAutoBadge}</span>
+  </div>
+
+  {expiring.length > 0 ? (
+    <div class="eol-alert" role="status">
+      <strong>{s.eolSoonBanner(expiring.length)}</strong>
+      <ul>
+        {expiring.map((x) => (
+          <li><span class="name">{x.label} {x.cycle}</span> <time datetime={x.eol} class="num">{x.eol}</time></li>
+        ))}
+      </ul>
+    </div>
+  ) : (
+    <p class="eol-ok">{s.eolHintNone}</p>
+  )}
+
   <div class="grid">
     {products.map((p) => {
       const u = safeUrl(p.url);
@@ -58,7 +83,16 @@ const soon = (d: string | null) => !!d && d >= today && d <= soonLimit;
 </section>
 
 <style>
+  .eol-panel { margin-bottom: 2rem; scroll-margin-top: 1rem; }
+  .eol-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
   h1 { margin: 0 0 .35rem; font-size: 1.6rem; }
+  .auto-pill { font-size: .8rem; font-weight: 600; color: var(--accent); background: var(--c-cloud-bg); border-radius: 999px; padding: .2rem .75rem; white-space: nowrap; }
+  .eol-alert { margin: 0 0 1.1rem; padding: .75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--warn-line); background: var(--warn-bg); font-size: .92rem; }
+  .eol-alert strong { display: block; color: var(--warn); margin-bottom: .35rem; }
+  .eol-alert ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem .9rem; }
+  .eol-alert li { display: inline-flex; gap: .4rem; align-items: baseline; }
+  .eol-alert .name { font-weight: 600; }
+  .eol-ok { margin: 0 0 1rem; font-size: .9rem; color: var(--muted); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem 1.25rem; }
   .prod { border-top: 1px solid var(--line); padding-top: .6rem; min-width: 0; }
   h3 { margin: 0 0 .35rem; font-size: 1rem; }

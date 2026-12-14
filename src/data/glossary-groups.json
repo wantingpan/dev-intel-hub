@@ -1,57 +1,46 @@
 [
   {
-    "id": "foundations",
+    "id": "ai-agents",
     "name": {
-      "zh-TW": "資安基礎",
-      "en": "Security basics"
+      "zh-TW": "AI 代理與整合",
+      "en": "AI Agents & Integration"
     },
     "desc": {
-      "zh-TW": "看懂漏洞公告的基本語言。",
-      "en": "The basic vocabulary of vulnerability advisories."
+      "zh-TW": "從聊天機器人進入「自主操作系統」時代：標準介面、沙箱隔離與人工核准邊界。",
+      "en": "Moving from chat UIs to autonomous agents: structured interfaces, sandboxing and approval gates."
     }
   },
   {
-    "id": "threats",
+    "id": "distributed",
     "name": {
-      "zh-TW": "威脅與攻擊",
-      "en": "Threats and attacks"
+      "zh-TW": "高可用與分散式實戰",
+      "en": "Resilience & Distributed Systems"
     },
     "desc": {
-      "zh-TW": "攻擊者常用的手法，以及它們為什麼有效。",
-      "en": "Common attacker techniques, and why they work."
+      "zh-TW": "系統與外部平台必會故障：靠冪等、一致投遞與降級隔離把災情鎖在小範圍。",
+      "en": "Dependencies will fail: contain blast radius with idempotency, outbox delivery and graceful degradation."
     }
   },
   {
-    "id": "pipeline",
+    "id": "security-arch",
     "name": {
-      "zh-TW": "開發流程",
-      "en": "Delivery pipeline"
+      "zh-TW": "企業架構防禦與合規",
+      "en": "Enterprise Security & Compliance"
     },
     "desc": {
-      "zh-TW": "把品質與資安放進每天的開發流程。",
-      "en": "Building quality and security into everyday delivery."
+      "zh-TW": "超越基礎掃描與密碼策略：中台零信任、委外供應商隔離、抗釣魚驗證與漏洞降噪。",
+      "en": "Beyond security 101: middle-office zero trust, vendor isolation, phishing-resistant auth and alert triage."
     }
   },
   {
-    "id": "identity",
+    "id": "modern-delivery",
     "name": {
-      "zh-TW": "身分與存取",
-      "en": "Identity and access"
+      "zh-TW": "平台工程與供應鏈韌性",
+      "en": "Platform & Supply Chain"
     },
     "desc": {
-      "zh-TW": "確認「你是誰」以及「你能做什麼」。",
-      "en": "Establishing who you are and what you may do."
-    }
-  },
-  {
-    "id": "reliability",
-    "name": {
-      "zh-TW": "可靠性",
-      "en": "Reliability"
-    },
-    "desc": {
-      "zh-TW": "服務出問題時，如何承諾、應變與學習。",
-      "en": "How services make promises, respond and learn when things break."
+      "zh-TW": "守住建置發佈管線的最後一哩，並用全鏈路可觀測性把故障排查時間壓到最低。",
+      "en": "Harden release pipelines against supply-chain hijack and cut MTTR with correlated telemetry."
     }
   }
 ]
