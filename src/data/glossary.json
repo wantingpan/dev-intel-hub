@@ -963,5 +963,251 @@
     ],
     "further": [],
     "verifiedOn": "2026-12-14"
+  },
+  {
+    "id": "db-index-lock-tuning",
+    "category": "cloud",
+    "group": "distributed",
+    "ring": "adopt",
+    "term": {
+      "zh-TW": "SQL Server／PostgreSQL 索引設計、執行計畫與鎖定調校",
+      "en": "SQL Server & PostgreSQL: Indexing, Query Plans & Lock Tuning"
+    },
+    "oneLiner": {
+      "zh-TW": "慢查詢與線上死鎖很少是硬體不夠，九成源自複合索引欄位順序錯誤、隱性轉型掃全表，或大交易長時間霸佔鎖與 MVCC 空間。",
+      "en": "Slow queries and production deadlocks rarely come from weak hardware—90% trace back to wrong composite index order, implicit casts or oversized transactions holding locks."
+    },
+    "points": [
+      {
+        "zh-TW": "設計複合索引牢記「等值條件優先、範圍條件在後、INCLUDE 覆蓋查詢欄位（Covering Index）」原則，並以 EXPLAIN (ANALYZE, BUFFERS)（PostgreSQL）或 Actual Execution Plan／Query Store（SQL Server）確認已消滅 Key Lookup 與全表掃描。",
+        "en": "Order composite indexes equality-first, range-last and add INCLUDE columns for covering scans; verify with PostgreSQL EXPLAIN (ANALYZE, BUFFERS) or SQL Server Query Store / Actual Execution Plans."
+      },
+      {
+        "zh-TW": "縮短鎖定與隔離衝擊：將外部 HTTP 呼叫與重運算移出資料庫 Transaction，大批次更新／刪除一律分批（Chunked Batch）避免鎖升級；SQL Server 評估啟用 RCSI（Read Committed Snapshot Isolation）降低讀寫互鎖，PostgreSQL 盯緊長交易阻擋 Autovacuum 導致的 Table Bloat。",
+        "en": "Keep transactions short and free of network calls; chunk bulk writes to avoid lock escalation; evaluate RCSI on SQL Server to prevent reader-writer blocking and watch long PostgreSQL transactions that stall Autovacuum."
+      },
+      {
+        "zh-TW": "線上零停機變更結構：PostgreSQL 建索引務必用 CREATE INDEX CONCURRENTLY 並設 lock_timeout 避免卡住後續全部請求排隊；SQL Server 大表加索引善用 ONLINE = ON 並留意 Parameter Sniffing 造成的執行計畫抖動。",
+        "en": "Run zero-downtime migrations: use CREATE INDEX CONCURRENTLY with lock_timeout on PostgreSQL, and ONLINE = ON plus Parameter Sniffing monitoring on SQL Server."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "看到查詢慢就亂加單欄索引、把函數套在 WHERE 索引欄位上（如 WHERE YEAR(created_at) = 2026 導致索引失效），或在尖峰時段直接對千萬筆大表跑無 lock_timeout 的 ALTER TABLE，一秒鎖死全站連線池。",
+      "en": "Wrapping indexed columns in functions (e.g., WHERE YEAR(created_at) = 2026) silently disables index seeks, and running ALTER TABLE without lock_timeout at peak traffic queues every connection behind it."
+    },
+    "why": {
+      "zh-TW": "資料庫往往是系統最後一個、也最難水平擴展的瓶頸；能直接讀懂執行計畫並解掉死鎖與連線風暴，是資深後端在關鍵事故中最能一錘定音的硬功夫。",
+      "en": "Databases are usually the hardest bottleneck to scale horizontally—reading execution plans fluently to defuse deadlocks and connection storms is peak senior backend leverage."
+    },
+    "related": {
+      "news": [],
+      "events": [
+        "tw-bank-transfers-2026-11"
+      ]
+    },
+    "seeAlso": [
+      "transactional-outbox",
+      "dotnet-zero-alloc-perf",
+      "idempotency-async-agents"
+    ],
+    "sources": [
+      {
+        "name": "PostgreSQL Docs（Using EXPLAIN）",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
+      },
+      {
+        "name": "Microsoft Learn（SQL Server Index Architecture and Design Guide）",
+        "url": "https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide"
+      },
+      {
+        "name": "Use The Index, Luke!",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-15"
+  },
+  {
+    "id": "rag-retrieval-quality",
+    "category": "ai",
+    "group": "ai-agents",
+    "ring": "adopt",
+    "term": {
+      "zh-TW": "RAG 檢索品質優化：混合檢索、Rerank 與權限過濾",
+      "en": "Production RAG Optimization: Hybrid Search, Reranking & ACL Filtering"
+    },
+    "oneLiner": {
+      "zh-TW": "RAG 答非所問或產生幻覺，八成問題出在「根本沒找對段落」而非模型不夠聰明——先把檢索召回與權限邊界做對，再談換大語言模型。",
+      "en": "When RAG hallucinates or misses facts, 80% of the time retrieval fetched the wrong chunks—fix recall, chunking and ACL boundaries before upgrading the LLM."
+    },
+    "points": [
+      {
+        "zh-TW": "別只靠單一向量搜尋（Dense Vector）：專有名詞、料號、錯誤碼與法條編號在純向量下容易失準；務必改用「BM25 關鍵字＋向量混合檢索（Hybrid Search）」搭配 RRF 融合，再由 Cross-Encoder Reranker 精排 Top-K 餵給模型。",
+        "en": "Never rely on dense vector search alone—exact product IDs, error codes and clause numbers miss frequently. Pair BM25 + vector hybrid search with RRF fusion and a cross-encoder reranker."
+      },
+      {
+        "zh-TW": "切塊（Chunking）與上下文保真：依標題與段落語意切塊而非死切固定字數，並把文件標題、章節路徑與生效日期寫進 Contextual Header；長文件善用 Parent-Document Retrieval（小塊精準檢索、回傳完整父段）。",
+        "en": "Chunk along semantic headings rather than blind token counts, prepend document/section context (Contextual Retrieval), and use parent-document retrieval so the model sees full surrounding context."
+      },
+      {
+        "zh-TW": "企業內網必做「檢索前權限過濾（Pre-filtering ACL）」與雙軌指標：依用戶群組在查詢索引當下就過濾無權閱讀的文件（絕不可撈出來再叫 LLM 幫忙遮蔽），並將檢索 Recall@K／MRR 與生成忠實度（Faithfulness）分開評估。",
+        "en": "Enforce pre-retrieval ACL filtering in the index query itself—never retrieve restricted docs and ask the LLM to redact them—and track retrieval Recall@K separately from answer faithfulness."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "把整份 PDF 隨便切成 500 字塞進向量庫、忘記淘汰舊版過期文件，更危險的是將全公司機密混進同一個未做 ACL 過濾的 Index，讓一般員工一問就套出高階薪資或未公開財報。",
+      "en": "Dumping stale PDFs into a shared vector index without document lifecycle cleanup or ACL pre-filtering turns an internal helper into an instant data-leak vector."
+    },
+    "why": {
+      "zh-TW": "幾乎每家企業導入 AI 第一個落地案都是知識庫 RAG，但多數停在 Demo 階段上不了線；能把召回率、權限安全與版本同步管線做成可營運系統，就是團隊最缺的實戰即戰力。",
+      "en": "Knowledge-base RAG is almost every company's first AI project yet most stall in PoC—delivering high-recall, ACL-safe, freshly synced production RAG is immediate senior-engineer impact."
+    },
+    "related": {
+      "news": [
+        "n37"
+      ],
+      "events": [
+        "meta-muse-taiwan-2026-12"
+      ]
+    },
+    "seeAlso": [
+      "llm-eval-driven-dev",
+      "indirect-prompt-injection",
+      "ai-multicloud-finops"
+    ],
+    "sources": [
+      {
+        "name": "Anthropic（Introducing Contextual Retrieval）",
+        "url": "https://www.anthropic.com/news/contextual-retrieval"
+      },
+      {
+        "name": "Microsoft Learn（Retrieval Augmented Generation Architecture）",
+        "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-15"
+  },
+  {
+    "id": "frontend-caching-rsc",
+    "category": "lang",
+    "group": "modern-delivery",
+    "ring": "trial",
+    "term": {
+      "zh-TW": "前端多層快取與 RSC（React Server Components）實戰地雷",
+      "en": "Frontend Multi-Layer Caching & React Server Components Pitfalls"
+    },
+    "oneLiner": {
+      "zh-TW": "現代全端前端同時存在瀏覽器、CDN、框架 Router 與伺服器資料四層快取——沒劃清個人化邊界，不是看到舊資料，就是把別人的帳號頁快取出去。",
+      "en": "Modern full-stack web apps span browser, CDN, router and server data caches—blur the personalization boundary and you ship stale pages or leak one user's data to another."
+    },
+    "points": [
+      {
+        "zh-TW": "明確切分快取層級與所有權：靜態資源用長效 immutable + Content Hash；公開頁面與 API 在 CDN 層善用 Cache-Control（s-maxage + stale-while-revalidate）與 Tag 失效；含 Cookie／Authorization 的個人化回應一律標記 private／no-store，絕不進共用 CDN 快取。",
+        "en": "Separate cache layers cleanly: immutable hashed assets, CDN s-maxage + stale-while-revalidate with tag invalidation for public pages, and strict private/no-store for any authenticated or personalized response."
+      },
+      {
+        "zh-TW": "守住 RSC 邊界與安全契約：只在需要事件監聽或瀏覽器狀態的葉節點元件標記 use client，避免把大型套件拖進 Client Bundle；並把每個 Server Action 當成公開 POST API 做完整身分驗證、授權與 Schema 校驗。",
+        "en": "Push 'use client' to interactive leaf components to keep bundles lean, and treat every Server Action like a public POST endpoint with full auth, authorization and input validation."
+      },
+      {
+        "zh-TW": "消滅資料瀑布流（Request Waterfalls）：在 Server Component 層以 Promise.all 並行抓取獨立資料，搭配 Suspense 分段串流（Streaming SSR）先送出首屏骨架，避免單一慢 API 卡死整頁 TTFB。",
+        "en": "Eliminate server-side waterfalls using Promise.all for independent fetches and Suspense streaming SSR so one slow microservice never stalls the entire page's TTFB."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "誤以為 Server Actions 或 RSC 函式只在伺服器執行就省掉權限檢查，或忘記 CDN 預設不會依自訂 Header 切分快取鍵，導致 A 用戶的個人資料或結帳頁被快取後直接吐給 B 用戶（Cross-User Cache Leak）。",
+      "en": "Assuming Server Actions don't need authorization checks—or forgetting CDN Vary/cache-key rules on personalized routes—causes severe cross-user cache leaks."
+    },
+    "why": {
+      "zh-TW": "從 SPA 過渡到 SSR／RSC／Edge Caching 混合架構後，快取一致性與資訊外洩已成前端進階架構最常踩的大坑；能設計清楚的快取拓撲與串流邊界，是資深前端邁向全端架構師的關鍵門檻。",
+      "en": "As teams adopt hybrid SSR, RSC and edge caching, mastering cache topology and auth boundaries is the hallmark of a senior frontend or full-stack architect."
+    },
+    "related": {
+      "news": [],
+      "events": []
+    },
+    "seeAlso": [
+      "micro-frontends-tradeoffs",
+      "otel-signal-correlation",
+      "sso-blast-radius"
+    ],
+    "sources": [
+      {
+        "name": "React Docs（Server Components）",
+        "url": "https://react.dev/reference/rsc/server-components"
+      },
+      {
+        "name": "MDN Web Docs（HTTP Caching）",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-15"
+  },
+  {
+    "id": "ai-multicloud-finops",
+    "category": "ai",
+    "group": "ai-agents",
+    "ring": "adopt",
+    "term": {
+      "zh-TW": "多雲與 AI 推論成本控管（AI FinOps）：模型分流、Prompt Cache 與帳單防爆",
+      "en": "Multi-Cloud & AI Inference FinOps: Model Routing, Prompt Caching & Spend Guardrails"
+    },
+    "oneLiner": {
+      "zh-TW": "AI 上線後最常發生的不是沒人用，而是某個失控的 Agent 迴圈或全量打頂級模型，一個週末就把整季雲端與 Token 預算燒光。",
+      "en": "The biggest post-launch AI shock isn't low adoption—it's a runaway agent loop or sending trivial prompts to frontier models burning a quarter's budget over one weekend."
+    },
+    "points": [
+      {
+        "zh-TW": "模型分級路由（Model Routing）：用輕量小模型處理意圖分類、摘要、格式轉換與簡單查詢，只有複雜推理或高風險任務才升級呼叫旗艦模型；實務上可砍掉 60%–80% Token 費用並大幅降低延遲。",
+        "en": "Route by complexity: send classification, extraction and routine turns to fast small models, escalating to frontier models only for hard reasoning—often cutting token spend 60%–80% while lowering latency."
+      },
+      {
+        "zh-TW": "吃滿 Prompt Caching 與批次處理（Batch API）：把長 System Prompt、工具定義與靜態文件固定放在訊息最前段以維持高快取命中率，非即時任務（夜間彙整、大規模 Eval）改走 Batch API 直接享半價折扣。",
+        "en": "Maximize Prompt Caching by keeping static system instructions, tool schemas and reference docs at the prefix, and route offline jobs (summaries, batch evals) to 50%-off Batch APIs."
+      },
+      {
+        "zh-TW": "硬性預算護欄與多雲供應商備援：透過統一 AI Gateway 設定每用戶／每 Agent 的 Token 上限、最大迴圈步數（Max Steps）與日額熔斷（Hard Spend Cap），同時抽象化供應商介面，在單一模型商限流、漲價或撤點時秒切備援。",
+        "en": "Enforce hard spend caps, per-agent max steps and token quotas at a central AI gateway while abstracting providers so rate limits, price hikes or vendor pullouts fail over cleanly."
+      }
+    ],
+    "pitfall": {
+      "zh-TW": "把動態時間戳記或隨機 Request ID 塞在 System Prompt 第一行導致 Prompt Cache 命中率歸零，或放任自主 Agent 在工具報錯時無上限重試，一晚打出數百萬 Token 帳單才從告警簡訊驚醒。",
+      "en": "Injecting dynamic timestamps or random request IDs at the top of the system prompt zeroes out prefix cache hits, while uncapped agent retry loops burn millions of tokens overnight."
+    },
+    "why": {
+      "zh-TW": "企業導入 AI 已從「不計成本做 PoC」轉向「看單位任務成本（Cost per Task）」；同時懂系統穩定性與雲端／Token 經濟學的工程師，在團隊與職涯上都極具話語權。",
+      "en": "Enterprise AI has shifted from PoCs to unit economics (cost per resolved task)—engineers who master both reliability and AI/cloud FinOps earn outsized strategic influence."
+    },
+    "related": {
+      "news": [
+        "n37"
+      ],
+      "events": [
+        "meta-muse-taiwan-2026-12"
+      ]
+    },
+    "seeAlso": [
+      "llm-eval-driven-dev",
+      "k8s-finops-rightsizing",
+      "rag-retrieval-quality"
+    ],
+    "sources": [
+      {
+        "name": "FinOps Foundation（FinOps for AI）",
+        "url": "https://www.finops.org/wg/finops-for-ai/"
+      },
+      {
+        "name": "Anthropic Docs（Prompt Caching）",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+      },
+      {
+        "name": "OpenAI Docs（Prompt Caching）",
+        "url": "https://platform.openai.com/docs/guides/prompt-caching"
+      }
+    ],
+    "further": [],
+    "verifiedOn": "2026-12-15"
   }
 ]
